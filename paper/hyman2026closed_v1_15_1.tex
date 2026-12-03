@@ -1,0 +1,846 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, decorations.pathreplacing, shapes.misc}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+% Custom commands
+\newcommand{\GBL}{\mathrm{GBL}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+% --- ESM cross-reference numbers (single source of truth) -------------------
+% These mirror the auto-numbered labels in the ESM (esm.tex). Because the main
+% paper and the ESM are compiled as independent files (PRSA production compiles
+% main.tex standalone), we cannot use \ref across documents without risking
+% "??" output; instead the ESM numbers live here and are verified against
+% esm.aux at build time by scripts/check_esm_refs.py (fails on drift).
+% Pairing with ESM labels (for the checker):
+\newcommand{\esmProofApp}{A}%            esm label: sec:esm_proofs
+\newcommand{\esmLemPNT}{A.1}%            esm label: lem:esm_pnt
+\newcommand{\esmLemDigit}{A.2}%          esm label: lem:esm_digit
+\newcommand{\esmLemBoundary}{A.3}%       esm label: lem:esm_boundary
+\newcommand{\esmSecCorEndpoint}{A4}%    esm label: sec:esm_proof_corollary
+\newcommand{\esmSecUniversality}{A5}%   esm label: sec:esm_proof_universality
+\newcommand{\esmFigRHGap}{1}%            esm label: fig:esm_rh_gap
+\newcommand{\esmSecUASYMP}{A6}%         esm label: sec:esm_proof_uasymp
+\newcommand{\esmPropSecondOrder}{A.8}%   esm label: prop:esm_second_order
+\newcommand{\esmSecAllOrders}{A8}%     esm label: sec:esm_all_orders
+\newcommand{\esmSecRH}{A9}%            esm label: sec:esm_rh
+\newcommand{\esmLemModelTail}{A.9}%     esm label: lem:esm_model_tail
+\newcommand{\esmSecLL}{A10}%            esm label: sec:esm_ll
+\newcommand{\esmTabBaseConstants}{5}%    esm label: tab:base_constants
+\newcommand{\esmTabBaseScaling}{6}%      esm label: tab:base_scaling
+
+\newcommand{\esmSecEndpoint}{A11}%        esm label: sec:esm_endpoint
+\newcommand{\esmSecDivergence}{A12}%      esm label: sec:esm_divergence
+\newcommand{\esmLemDusartTail}{A.10}%      esm label: lem:esm_dusart_tail
+\newcommand{\esmSecCompanion}{E}%          esm label: sec:companion_import
+\newcommand{\esmSecTwoScale}{A13}%         esm label: sec:esm_two_scale
+\newcommand{\esmSecTables}{D2}%            esm label: sec:esm_endpoint_tables
+\newcommand{\esmTabPrimeFreq}{7}%          esm label: tab:esm_prime_frequencies
+\newcommand{\esmFigDuality}{2}%            esm label: fig:esm_duality
+\newcommand{\esmSecDuality}{A14}%          esm label: sec:esm_duality_proof
+\newcommand{\esmTabAlphaComparison}{9}%    esm label: tab:esm_alpha_comparison
+\newcommand{\esmSecMoved}{F}%           esm label: sec:esm_moved
+\newcommand{\esmThmUASYMP}{F.2}%          esm label: thm:uasymp_general
+\newcommand{\esmSecTaxonomy}{F2}%        esm label: sec:taxonomy
+\newcommand{\esmThmClassification}{F.5}%  esm label: thm:classification
+\newcommand{\esmSecImplications}{F7}%    esm label: sec:conclusion
+\newcommand{\esmSecUnivSharp}{A15}%      esm label: sec:esm_univ_sharp
+\newcommand{\esmRemUnivSharp}{A.22}%       esm label: rem:univ_sharp
+\newcommand{\esmCorTwin}{A.23}%            esm label: cor:twin
+\newcommand{\esmPropBiasScaling}{F.12}%    esm label: prop:bias_scaling
+% ----------------------------------------------------------------------------
+
+\title{Leading Digits of Primes: Closed Forms to All Orders, Divergence and the Riemann Hypothesis}
+\author{James M.\ Hyman\\
+Department of Mathematics\\
+Tulane University\\
+New Orleans, LA 70118\\
+\texttt{mhyman@tulane.edu}\\
+ORCID: 0000-0001-5247-5794}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The leading digits of the primes do not follow Benford's law. Ohkubo and Strauch found their limit laws and Berger and Rahmatidehkordi the first-order term; we expand the proportions to every order in closed form, at every cutoff $N$. At decade endpoints $N = 10^K$ the expansion diverges: its coefficients are asymptotic to $(\log_{10}(1+1/d) - 1/9)\,n!/(\ln 10)^n$, so Benford's law minus the uniform law sets the size of the divergent tail. What the expansion leaves over is arithmetic. The digit proportions stay within $O(N^{-1/2+\varepsilon})$, for every $\varepsilon > 0$, of the expansion's logarithmic-integral model at every real cutoff if and only if the Riemann hypothesis holds; the converse uses cutoffs between decade endpoints, and at the endpoints alone we prove a partial converse. Without any hypothesis, $\max_d |\pi_d(10^K)/\pi(10^K) - 1/9| < 0.06/K$ for every $K \geq 15$, and the bound fails at $K = 14$. For the size-dependent law that Luque and Lacasa fitted in this journal, we derive the decade-endpoint limits of both constants, for primes and for zeta zeros, and prove that they differ by exactly $\ln 2\pi$ for every fixed nondegenerate moment estimator. Exact counts up to $9 \cdot 10^{18}$ confirm the expansion.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Significance:} Prime leading digits are a classical test case for Benford's law. Their limit laws and first-order behaviour are known. This paper expands the digit proportions in closed form at every order and every cutoff and proves that the expansion diverges at decade endpoints, at a rate set by the difference between Benford's law and the uniform law. What it leaves over is an arithmetic remainder controlled by the zeta zeros, whose square-root bound at every cutoff is equivalent to the Riemann hypothesis. Exact counts, Johnston's partial verification of the hypothesis and Dusart's explicit bounds for $\pi(x)$ together give a sharp digit bound for every $K \geq 15$ without any hypothesis, and the expansion yields the decade-endpoint limits of the two constants that Luque and Lacasa fitted in this journal in 2009.
+
+\medskip
+\noindent\textbf{Keywords:} prime numbers, Benford's law, leading digits, asymptotic expansion, Riemann hypothesis, generalized Benford law
+
+\medskip
+\noindent\textbf{Subject Areas:} number theory, equidistribution, applied mathematics
+
+%------------------------------------------------------------------
+% HERO FIGURE: Visual summary of main result
+%------------------------------------------------------------------
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+
+% === LEFT PANEL: exact prime digit proportions at decade endpoints (S27; hero_coords.py) ===
+\begin{scope}[xshift=0cm]
+\begin{axis}[
+    at={(0,-0.3cm)}, width=7.3cm, height=6.4cm,
+    xmin=2.5, xmax=18.5, ymin=0.085, ymax=0.153,
+    xtick={3,6,9,12,15,18}, ytick={0.09,0.10,0.11,0.12,0.13,0.14,0.15},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize},
+    xlabel={$K = \log_{10} N$}, ylabel={$\pi_d(10^K)/\pi(10^K)$},
+    ylabel style={yshift=-4pt},
+    title={(a) Exact counts at $N = 10^K$}, title style={font=\footnotesize\bfseries},
+    legend style={font=\scriptsize, at={(0.97,0.97)}, anchor=north east, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+    legend cell align=left,
+]
+\addplot[gray, dashed, domain=2.5:18.5, samples=2, forget plot] {1/9};
+\addplot[blue!70!black, densely dotted, forget plot] coordinates {(3,0.12996) (4,0.12525) (5,0.12242) (6,0.12054) (7,0.11919) (8,0.11818) (9,0.11740) (10,0.11677) (11,0.11625) (12,0.11582) (13,0.11546) (14,0.11515) (15,0.11488) (16,0.11465) (17,0.11444) (18,0.11425)};
+\addplot[green!50!black, densely dotted, forget plot] coordinates {(3,0.10878) (4,0.10936) (5,0.10971) (6,0.10995) (7,0.11011) (8,0.11024) (9,0.11033) (10,0.11041) (11,0.11048) (12,0.11053) (13,0.11057) (14,0.11061) (15,0.11064) (16,0.11067) (17,0.11070) (18,0.11072)};
+\addplot[red!70!black, densely dotted, forget plot] coordinates {(3,0.09997) (4,0.10276) (5,0.10443) (6,0.10554) (7,0.10634) (8,0.10693) (9,0.10740) (10,0.10777) (11,0.10807) (12,0.10833) (13,0.10854) (14,0.10872) (15,0.10888) (16,0.10902) (17,0.10915) (18,0.10925)};
+\addplot[blue!70!black, thick, mark=*, mark size=1.5pt] coordinates {(3,0.14881) (4,0.13019) (5,0.12437) (6,0.12211) (7,0.12041) (8,0.11908) (9,0.11807) (10,0.11730) (11,0.11669) (12,0.11619) (13,0.11577) (14,0.11541) (15,0.11511) (16,0.11484) (17,0.11461) (18,0.11441)};
+\addlegendentry{$d = 1$}
+\addplot[green!50!black, thick, mark=square*, mark size=1.4pt] coordinates {(3,0.10119) (4,0.10659) (5,0.10999) (6,0.10975) (7,0.10977) (8,0.11003) (9,0.11019) (10,0.11030) (11,0.11039) (12,0.11045) (13,0.11051) (14,0.11056) (15,0.11060) (16,0.11063) (17,0.11066) (18,0.11069)};
+\addlegendentry{$d = 5$}
+\addplot[red!70!black, thick, mark=triangle*, mark size=1.8pt] coordinates {(3,0.08929) (4,0.10334) (5,0.10488) (6,0.10484) (7,0.10581) (8,0.10671) (9,0.10724) (10,0.10764) (11,0.10797) (12,0.10824) (13,0.10846) (14,0.10866) (15,0.10883) (16,0.10897) (17,0.10910) (18,0.10922)};
+\addlegendentry{$d = 9$}
+\node[font=\scriptsize, gray, anchor=south west] at (axis cs:2.7,0.1113) {$1/9$};
+\end{axis}
+\end{scope}
+
+% === RIGHT PANEL (S35): data collapse onto Phi_1 from exact counts (fig_hero_collapse.py) ===
+\node[anchor=south west, inner sep=0pt] at (7.6, -1.05) {\includegraphics[width=8.0cm]{fig_hero_collapse.pdf}};
+
+\end{tikzpicture}
+\caption{\textbf{Prime leading digits: uniform at decade endpoints, a closed-form correction everywhere.} (a)~Exact proportions $\pi_d(10^K)/\pi(10^K)$ for $d = 1, 5, 9$ at decade endpoints $N = 10^K$, $3 \leq K \leq 18$ (markers), with the first-order law $1/9 + c_d/K$ of Corollary~\ref{cor:constants} (dotted) and the uniform value $1/9$ (dashed). Between decade endpoints the proportions follow the sawtooth $P_d(\eta)$ of Theorem~\ref{thm:prime_main} (Figures~\ref{fig:sawtooth} and~\ref{fig:sawtooth_exact}). (b)~Between decade endpoints, at $N = \eta \cdot 10^K$ with $\eta = 1, \ldots, 9$, the rescaled digit-1 deviation $K(\pi_1(N)/\pi(N) - P_1(\eta))$ from exact counts at $K = 6, 9, 12, 18$ falls on the closed-form correction $\Phi_1(\eta)$ of Theorem~\ref{thm:prime_main} (solid). Four scales collapse onto one curve, so $P_d$ and $\Phi_d$ describe the counts at every cutoff (Figure~\ref{fig:sawtooth_exact} shows digits 1 and 9 and the unscaled proportions).}
+\label{fig:hero}
+\end{figure}
+
+
+%==================================================================
+\section{Introduction}
+\label{sec:intro}
+%==================================================================
+
+\subsection{Prime Digits and What Is Known}
+
+Prime numbers do not follow Benford's Law when they are counted in the ordinary way. Among primes up to $10^6$, digit~1 leads only 12\% of the time, against Benford's 30.1\%, and digit~9 leads 10.5\% of the time, more than double Benford's 4.6\%. (Under logarithmic density the primes are Benford, as Whitney~\cite{whitney1972initial} showed in 1972.) At decade endpoints $N = 10^K$ the proportions tend instead to the uniform value $1/9$ (Table~\ref{tab:primes_intro} and Figure~\ref{fig:hero}a). Between endpoints they follow a sawtooth in the significand $\eta = N/10^K$ that does not decay.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Prime leading digit frequencies converge to uniform, not Benford.} Empirical frequencies $\pi_d(N)/\pi(N)$ for selected digits at sample sizes $N = 10^3$, $10^6$, $10^9$, compared with the uniform limit ($1/9 \approx 0.111$) and Benford predictions. At $N = 10^3$, digit~1 is overrepresented (0.149 vs.\ uniform 0.111) while digit~9 is underrepresented (0.089). By $N = 10^9$, all digits are within 0.007 of uniform, and by $N = 10^{18}$ within 0.0033. Every observed proportion in this paper's prime tables is a ratio of exact counts: $\pi(x)$ at all digit boundaries $d \cdot 10^k \leq 9 \cdot 10^{18}$ was computed with the \texttt{primecount} library. Prediction, fit and limit columns are labelled as such.}
+\label{tab:primes_intro}
+\begin{tabular}{c|cccccc}
+\toprule
+Digit & $N = 10^3$ & $N = 10^6$ & $N = 10^9$ & $N = 10^{18}$ & Uniform & Benford \\
+\midrule
+1 & 0.149 & 0.122 & 0.118 & 0.114 & 0.111 & 0.301 \\
+5 & 0.101 & 0.110 & 0.110 & 0.111 & 0.111 & 0.079 \\
+9 & 0.089 & 0.105 & 0.107 & 0.109 & 0.111 & 0.046 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ohkubo and Strauch~\cite{ohkubo2016distribution} found these limit laws, with an error of order $1/\ln N$, and Berger and Rahmatidehkordi~\cite{berger2025primes} found the exact first-order term and its sign. Exact counts show that term (Table~\ref{tab:discovery}). Write $\Delta_d(N) = \pi_d(N)/\pi(N) - 1/9$. Along decade endpoints the product $\Delta_d(N) \log_{10} N$ settles slowly toward a constant $c_d$: for digit~1 it is $0.064$ at $N = 10^8$ and still $0.059$ at $N = 10^{18}$, above $c_1 = 0.057$, because the second-order term is positive (Proposition~\ref{prop:second_order}).
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Deviations from uniform scale as $1/\log_{10} N$.} The product $\Delta_d(N) \cdot \log_{10} N$ changes slowly as $N$ grows, as a convergence rate $O(1/\log N)$ with digit-dependent coefficients requires. It approaches its limit $c_d$ only at rate $1/\log_{10} N$, because of the second-order term (Proposition~\ref{prop:second_order}). Rows with finite $N$ are computed from exact counts (\texttt{primecount}); the last row gives the limits $c_d$.}
+\label{tab:discovery}
+\small
+\begin{tabular}{c|cc|cc|c}
+\toprule
+$N$ & $\Delta_1(N)$ & $\Delta_1 \cdot \log_{10} N$ & $\Delta_9(N)$ & $\Delta_9 \cdot \log_{10} N$ & $\log_{10} N$ \\
+\midrule
+$10^3$ & $+0.0377$ & $0.113$ & $-0.0218$ & $-0.065$ & 3 \\
+$10^4$ & $+0.0191$ & $0.076$ & $-0.0078$ & $-0.031$ & 4 \\
+$10^6$ & $+0.0110$ & $0.066$ & $-0.0063$ & $-0.038$ & 6 \\
+$10^8$ & $+0.0080$ & $0.064$ & $-0.0044$ & $-0.035$ & 8 \\
+$10^{10}$ & $+0.0062$ & $0.062$ & $-0.0035$ & $-0.035$ & 10 \\
+$10^{12}$ & $+0.0051$ & $0.061$ & $-0.0029$ & $-0.035$ & 12 \\
+$10^{15}$ & $+0.0040$ & $0.060$ & $-0.0023$ & $-0.034$ & 15 \\
+$10^{18}$ & $+0.0033$ & $0.059$ & $-0.0019$ & $-0.034$ & 18 \\
+\midrule
+$\infty$ & $0$ & $c_1 \approx 0.057$ & $0$ & $c_9 \approx -0.033$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Results}
+
+We prove that the proportions depend on two scales, the decade $K = \lfloor\log_{10} N\rfloor$ and the significand $\eta$. Writing $N = \eta \cdot 10^K$ and letting $\pi_d(N)$ count primes up to $N$ with leading digit $d$,
+\begin{equation}\label{eq:main_intro}
+\frac{\pi_d(N)}{\pi(N)} = P_d(\eta) + \frac{\Phi_d(\eta)}{K} + O\!\left(\frac{1}{K^2}\right),
+\end{equation}
+where $P_d$ and $\Phi_d$ are elementary closed forms (Theorem~\ref{thm:prime_main}). At decade endpoints $P_d(1) = 1/9$ and $\Phi_d(1) = c_d$. Between them $P_d$ dominates: at $N = 2 \cdot 10^6$ the digit-1 proportion is $0.54$, and the two-scale value $P_1(2) + \Phi_1(2)/6 = 0.538$ predicts it (Table~\ref{tab:two_scale_validation}). Figure~\ref{fig:hero}(b) shows exact counts at four scales collapsing onto $\Phi_1$. The leading term $P_d$ is Ohkubo and Strauch's limit law, restated for a cutoff $N$ rather than a count of primes, and at first order the theorem is Berger and Rahmatidehkordi's result; at decade endpoints their Theorem~1.2 gives our constants $c_d$ as the slope of the GBL curve at $\alpha = 1$. What is new at this order is the closed form of $\Phi_d$ between decade endpoints, which evaluates their convolution term, and the $O(1/K^2)$ remainder. The results beyond this order are where the digits show their own structure.
+
+\textbf{Divergence, and what is specific to digits.} The expansion continues to every order with closed-form coefficients and a two-line recursion, uniformly in $\eta$ (Theorem~\ref{thm:all_orders}). At decade endpoints it diverges for every digit: the coefficient of $K^{-n}$ is asymptotic to $\tau_d\, n!/(\ln 10)^n$, with $\tau_d = \log_{10}(1 + 1/d) - 1/9$ (Proposition~\ref{prop:divergence}). The factorial comes from the logarithmic integral, whose own asymptotic series carries no digit information. The digits set the size. The constant $\tau_d$ is Benford's probability of digit~$d$ minus the uniform one: the difference between Whitney's relative logarithmic density of the digit-$d$ primes and the limit of their relative counting proportion along decade endpoints. The divergent tail of the expansion thus records how far these two ways of sampling the primes disagree.
+
+\textbf{The arithmetic remainder and the Riemann hypothesis.} The expansion is the asymptotic series of a logarithmic-integral model $\rho_d(N)$ (defined before Theorem~\ref{thm:all_orders}). The gap between the true proportions and that model is $O(N^{-1/2+\varepsilon})$, for every $\varepsilon > 0$, at every cutoff exactly when the Riemann hypothesis holds (Theorem~\ref{thm:rh}). One direction applies Schoenfeld's bound. The converse is not von Koch's theorem read through the digits, since a bound on one digit's proportion does not obviously bound $\pi(x) - \operatorname{li}(x)$. On blocks of cutoffs where the digit-$d$ count is frozen or growing, a power saving for that proportion pins the ratio $\pi(N)/\operatorname{li}(N)$ and so transfers the saving to $\pi(x) - \operatorname{li}(x)$; the classical equivalence, whose forward direction is von Koch's~\cite{koch1901distribution}, then finishes the proof. The blocks lie between decade endpoints. Whether the endpoint proportions alone, which average over complete decades, determine the Riemann hypothesis is open; we prove a partial converse (Proposition~\ref{prop:endpoint}).
+
+\textbf{An effective bound.} Without any hypothesis, every digit proportion at $N = 10^K$ lies within $0.06/K$ of $1/9$ for every $K \geq 15$, and not at $K = 14$ (Corollary~\ref{cor:effective}). The leading constant alone does not say where such a bound starts. The proof combines exact counts, Johnston's partial verification of the Riemann hypothesis~\cite{johnston2021improving} and Dusart's explicit bounds for $\pi(x)$~\cite{dusart2018explicit}.
+
+\textbf{The Luque--Lacasa constants.} Luque and Lacasa~\cite{luque2009first} fitted prime and zeta-zero digits in this journal with a size-dependent Generalized Benford Law (GBL, Definition~\ref{def:gbl}). Its parameter tends to uniform like $1/(\ln N - a)$, with one empirical constant for primes and one for zeros. They supported the prime fit by an asymptotic comparison with $\operatorname{Li}(N)$ whose error term is smallest for $a = 1$~\cite[\S5(a), eq.~(5.5)]{luque2009first}, and reached the difference $\ln 2\pi$ between the constants by a scaling argument. The second step of our expansion gives the decade-endpoint limits of both, $a_p = 1 - \kappa$ for primes and $a_\zeta = 1 + \ln 2\pi - \kappa$ for zeros, where $\kappa = -0.1423$ is an explicit ratio of GBL derivatives. They hold for every fixed weighted-moment estimator with nonzero derivative at the uniform law, and the difference $\ln 2\pi$ is exact (Theorem~\ref{thm:ll_constants} and Corollary~\ref{cor:ll_any_estimator}). For the zeros we use Ohkubo and Strauch's digit law~\cite{ohkubo2025distribution}, written in a form that shows it lies on the tangent of the GBL curve (Proposition~\ref{prop:zero_law}). At first order it gives the zeros digit biases of exactly opposite sign to those of the primes (Corollary~\ref{thm:duality}).
+
+\textbf{Other sequences.} For any sequence whose counting function is $C\int_2^x dt/(\log t)^\beta + o(x/(\log x)^{\beta+1})$ the corrections are $\beta \cdot c_d$ (Theorem~\ref{thm:universality}). At decade endpoints, zero-density sequences fall under three mechanisms, each with its own hypothesis (ESM Theorem~\esmThmClassification). Regular variation of index $\theta \in (0,1)$ gives $\GBL(\theta)$; a counting function $x/L(x)$ with $L$ slowly varying gives the uniform law; and equidistributed log-significands give Benford's law in all significant digits, which growth alone does not decide.
+
+\subsection{Prior Work}
+
+The study of leading digits began with Newcomb~\cite{newcomb1881note} in 1881 and Benford~\cite{benford1938law} in 1938. Hill proved that Benford's Law is the unique scale-invariant law of significands (see Berger and Hill~\cite[Thm.~5.3]{berger2015introduction}), and his statistical derivation~\cite{hill1995statistical,hill1995significant} explains its ubiquity; recent work refines its foundations~\cite{wang2024concise,berger2021mathematics} and surveys it in dynamical systems~\cite{berger2025brief}. Raimi~\cite{raimi1976first} documented its breadth.
+
+For primes the answer depends on how they are counted. Whitney~\cite{whitney1972initial} proved that the relative logarithmic density of the primes with leading digit $d$ is $\log_{10}(1 + 1/d)$. Diaconis~\cite{diaconis1977distribution} showed in 1977 that the sequences $\{P_i\}$ and $\{\log P_i\}$ are not strong Benford, and Cohen and Katz~\cite{cohen1984prime} showed that relative natural density does not exist for primes with leading digit~$1$, while any density satisfying a few basic axioms gives $\log_{10} 2$. Eliahou, Massé and Schneider~\cite{eliahou2013mantissa} gave rates of convergence for the logarithmic- and log-log-density laws of $n$ and of $p_n$, and showed that for integer $r$ the first $\lfloor e^r \rfloor$ terms of $p_n^r$ are within $O(1/r)$ of Benford in discrepancy. Berger and Hill treat the primes as a standard example of a sequence that is not Benford~\cite{berger2015introduction}.
+
+Under natural density the frequencies do not converge. Ohkubo and Strauch~\cite{ohkubo2016distribution}, building on a distribution-function theorem of Ohkubo~\cite{ohkubo2011sequences}, found their limit points for every leading block of digits and for all powers $p_n^r$. For the primes themselves the limit points form a one-parameter family indexed by the significand of $p_N$, and the frequencies stay within an explicit error of order $1/\ln p_N$ of that family~\cite[Thm.~6 and Cor.~2]{ohkubo2016distribution}; a sequel gives effective discrepancy bounds of the same order~\cite{ohkubo2019distribution}. Berger and Rahmatidehkordi~\cite{berger2025primes} described the same limit points as a closed curve of laws, each the first-digit law of a rescaled uniform significand~\cite[eq.~(2.9)]{berger2025primes}. They found the exact first-order term: the frequencies approach the curve at the rate $1/\ln N$, with an explicit correction given as a convolution on the significand circle~\cite[eq.~(3.8)]{berger2025primes}, which they evaluate at decade endpoints through the derivative of their generalized Benford law~\cite[eq.~(1.3) and \S2(iv)]{berger2025primes}. Glunz~\cite{glunz2023significant} extended digit-frequency results to subsets of primes. For the zeta zeros, Ohkubo and Strauch~\cite{ohkubo2022distribution,ohkubo2025distribution} found the limiting digit law and then a first correction with an explicit error bound. The classification gathers limits that are known in part, such as generalized Benford limits for power-law sequences~\cite{hurlimann2015first}; other recent studies of digit distributions include those of Kossler et al.~\cite{kossler2024new} and Balado and Silvestre~\cite{balado2024general}.
+
+\textbf{Relation to the companion paper.} A companion paper~\cite{hyman2026leading}, submitted separately, studies a single scalar summary: the maximum-likelihood parameter $\alpha^{c}_N$ of a different one-parameter family ($P_\alpha(d) \propto d^{-\alpha}$, uniform at $\alpha = 0$). The companion also calls that family a generalized Benford law; here GBL always means the family of Definition~\ref{def:gbl}, which runs the other way. The companion proves two-sided bounds of order $1/\ln N$ for $\alpha^{c}_N$ at decade endpoints and derives its limiting constant and second-order correction. The two papers overlap in three places. The companion re-derives the general-cutoff limit $P_d(\eta)$, for fixed $\eta$, with an $O(1/\ln N)$ error, and uses the within-decade digit profile from which the constants $c_d$ follow, carried to the second-order term that also enters Proposition~\ref{prop:second_order}. Under a density hypothesis it derives the factor $m$ in its scalar constant for prime subsets of density $(\ln t)^{-m}$; Theorem~\ref{thm:universality} and its twin-prime case (ESM Corollary~\esmCorTwin) are the digit-resolved form, for real $\beta$ and with an explicit hypothesis on the error term. And it gives the scalar rate in every base $b \geq 3$, where the ESM gives the digit constants $c_{d,b}$. The following are in this paper only: the closed form of $\Phi_d$ with its $O(1/K^2)$ remainder, the coefficients $c_d^{(n)}$ for $n \geq 3$, the expansion to all orders and its divergence, the Riemann hypothesis equivalence and the effective bound, and the Luque--Lacasa constants. The ESM (Section~\esmSecCompanion) restates, without proof, the companion results that we quote.
+
+\noindent\textbf{Summary of results.} Table~\ref{tab:summary} lists the results of the paper and of its supplement.
+\begin{table}[tbp]
+\centering
+\caption{Principal results for prime leading digits: the cutoff expansion, the endpoint divergence, the arithmetic remainder and the extensions.}
+\label{tab:summary}
+\small
+\begin{tabular}{lll}
+\toprule
+Result & Content & Location \\
+\midrule
+Two-scale theorem & $\pi_d(N)/\pi(N) = P_d(\eta) + \Phi_d(\eta)/K + O(1/K^2)$ & Theorem~\ref{thm:prime_main} \\
+Decade-endpoint constants & $1/9 + c_d/K$; closed-form $c_d$ & Corollary~\ref{cor:constants} \\
+Second-order expansion & $c_d^{(2)}/K^2$ correction & Proposition~\ref{prop:second_order} \\
+Complete expansion & closed form at every order, every $\eta$ & Theorem~\ref{thm:all_orders} \\
+Divergence & $c_d^{(n)} \sim (\log_{10}(1+1/d) - 1/9)\, n!/\ell^n$ & Proposition~\ref{prop:divergence} \\
+Digit law and RH & square-root gap to $\rho_d$ $\Leftrightarrow$ RH & Theorem~\ref{thm:rh} \\
+Effective bound & $\max_d|\Delta_d(10^K)| < 0.06/K$ for every $K \geq 15$ & Corollary~\ref{cor:effective} \\
+U-ASYMP criterion & Uniform limit at decade endpoints, $A(x) \sim x/L(x)$ & ESM Theorem~\esmThmUASYMP \\
+Universality & $c_d[\beta] = \beta \cdot c_d$ in the integral-form class & Theorem~\ref{thm:universality} \\
+Zero law (Ohkubo--Strauch) & $1/9 + p_d'/\ln(T/2\pi e) + O(K \cdot 10^{-K})$ & Proposition~\ref{prop:zero_law} \\
+Prime-zero duality & $c_d^{(\zeta)} = -c_d^{(p)}$, the case $n = 1$ & Corollary~\ref{thm:duality} \\
+Three-class classification & B/S/U limits at decade endpoints & ESM Theorem~\esmThmClassification \\
+Luque--Lacasa constants & $a_p = 1 - \kappa$, $a_\zeta - a_p = \ln 2\pi$ & Theorem~\ref{thm:ll_constants} \\
+Any estimator, $W_1 \neq 0$ & $a_\zeta - a_p = \ln 2\pi$ & Corollary~\ref{cor:ll_any_estimator} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paper Organization and Notation}
+
+Section~\ref{sec:main_results} states the two-scale theorem and its extension to all orders, proves the divergence and introduces the GBL. Section~\ref{sec:rh} proves the Riemann hypothesis equivalence and the effective bound. Section~\ref{sec:verification} checks the theory against exact counts up to $9 \cdot 10^{18}$. Section~\ref{sec:extensions} treats other sequences, the zeta zeros and the Luque--Lacasa constants, and Section~\ref{sec:discussion} lists open problems and limitations. The ESM holds the proofs that the main text sketches and (Section~\esmSecMoved) the classification and further applications. Table~\ref{tab:notation} collects the notation.
+
+\begin{table}[tbp]
+\centering
+\caption{Notation for the cutoff, the digit-count expansions, the arithmetic remainder and the GBL estimators.}
+\label{tab:notation}
+\begin{tabular}{lp{0.74\textwidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$D, D_1$ & Leading (first) digit of a positive number \\
+$S$ & Significand: $S = 10^{\{\log_{10} x\}} \in [1,10)$ \\
+$\GBL(\alpha)$ & Generalized Benford Law, $\alpha \in \mathbb{R}$ (Benford at $0$, uniform at $1$) \\
+$p_d(\alpha)$ & Probability of leading digit $d$ under $\GBL(\alpha)$ \\
+$\alpha_{\mathrm{LL}}$ & Luque and Lacasa's parameter: $1 - \alpha$ for primes, $\alpha - 1$ for zeros (Section~\ref{sec:luque_lacasa}) \\
+
+$\pi(x)$ & Prime counting function \\
+$\pi_d(N)$ & Count of primes $\leq N$ with leading digit $d$ \\
+$K$ & Decade count: $K = \lfloor \log_{10} N \rfloor$ \\
+$\eta$ & Significand of $N$: $\eta = N/10^K \in [1,10)$ \\
+$\ell, \Lambda_k$ & $\ell = \ln 10$; decade logarithm $\Lambda_k = k\ell$ \\
+$\Lambda_T, \lambda$ & $\Lambda_T = \ln(T/(2\pi e))$ for zeta zeros; at $T = 10^K$ it differs from $K\ln 10$ by $1 + \ln 2\pi$; $\lambda = \ln N$ (Section~\ref{sec:extensions}) \\
+$P_d(\eta)$ & Leading term in two-scale expansion (Theorem~\ref{thm:prime_main}) \\
+$\Phi_d(\eta)$ & Decade-scale correction in two-scale expansion \\
+$A(x)$ & Counting function of a sequence: $\#\{n : a_n \leq x\}$ \\
+$L(x)$ & Slowly varying function \\
+$\theta$ & S-class exponent: $A(x) = x^\theta v(x)$, $v$ slowly varying, $0 < \theta < 1$ \\
+$c_d$ & Convergence constants for prime digit distribution \\
+$c_d[\beta]$ & Universality constants: $c_d[\beta] = \beta \cdot c_d$ \\
+$c_d^{(\zeta)}$ & Digit constants for Riemann zeta zeros: $c_d^{(\zeta)} = -c_d$ \\
+$\Delta_d(N)$ & Deviation from uniform: $\pi_d(N)/\pi(N) - 1/9$ \\
+$\rho_d(N)$ & li-model of the digit law: $I_d(N)/I(N)$ (Section~\ref{sec:main_results}) \\
+$G_d(N)$ & Arithmetic part: $\pi_d(N)/\pi(N) - \rho_d(N)$ (Theorem~\ref{thm:rh}) \\
+$c_d^{(n)}$ & Coefficient of $K^{-n}$ at decade endpoints (Theorem~\ref{thm:all_orders}) \\
+$\tau_d$ & $\log_{10}(1+1/d) - 1/9$: Benford minus uniform (Proposition~\ref{prop:divergence}) \\
+$E(x)$ & $\pi(x) - \operatorname{li}(x)$ (Section~\ref{sec:rh}); $E_A$ is the error term of a general counting function $A$ (Theorem~\ref{thm:universality}) \\
+$\kappa$; $a_p$, $a_\zeta$ & Ratio of GBL derivatives; Luque--Lacasa limit constants (Theorem~\ref{thm:ll_constants}) \\
+$\log, \ln$ & Natural logarithm; $\log_{10}$ denotes base-10 logarithm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%==================================================================
+\section{Main Results}
+\label{sec:main_results}
+%==================================================================
+
+Every result in this paper rests on two scales: the \emph{decade scale} $K = \lfloor\log_{10} N\rfloor$, which governs the slow drift toward uniformity, and the \emph{significand scale} $\eta = N/10^K \in [1,10)$, which governs large oscillations within each decade. Once both scales are resolved, the constants show universality of the correction shape across sequences with a logarithmic-integral counting function and an exact first-order sign reversal for the Riemann zeta zeros.
+
+\subsection{Two-Scale Prime Digit Asymptotic}
+
+The prime digit distribution at an arbitrary cutoff $N$ depends not only on how many decades have elapsed but also on where $N$ sits within the current decade. Writing $N = \eta \cdot 10^K$ with $K = \lfloor \log_{10} N \rfloor$ and $\eta \in [1,10)$, the leading-digit proportions separate into a dominant significand-dependent term and a slowly decaying decade-scale correction.
+
+\begin{theorem}[Two-Scale Prime Digit Asymptotic]
+\label{thm:prime_main}
+Let $\pi_d(N)$ denote the count of primes $p \leq N$ with leading digit $d$. Write $N = \eta \cdot 10^K$ where $K = \lfloor \log_{10} N \rfloor$ and $\eta \in [1, 10)$, and set $m = \lfloor \eta \rfloor$, $f = \eta - m$. Then for each $d \in \{1, \ldots, 9\}$, uniformly in $\eta \in [1, 10)$,
+\begin{equation}\label{eq:two_scale}
+\frac{\pi_d(N)}{\pi(N)} = P_d(\eta) + \frac{\Phi_d(\eta)}{K} + O\!\left(\frac{1}{K^2}\right),
+\end{equation}
+where the significand-scale leading term is
+\begin{equation}\label{eq:Pd}
+P_d(\eta) = \frac{1 + 9\cdot\mathbf{1}(d < m) + 9f\cdot\mathbf{1}(d = m)}{9\eta},
+\end{equation}
+which is the limit law of Ohkubo and Strauch~\cite[\S1 and Thm.~6, $r = 1$, $w = \log_{10}\eta$]{ohkubo2016distribution} and of Berger and Rahmatidehkordi~\cite[eq.~(2.9)]{berger2025primes} at $s = \eta$,
+and the decade-scale correction $\Phi_d(\eta)$ is an explicit piecewise-smooth function (given in closed form below) satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item $P_d(1) = 1/9$ and $\Phi_d(1) = c_d$ for all $d$, recovering the decade-endpoint expansion;
+\item $P_d(\eta) \to 1/9$ and $\Phi_d(\eta) \to c_d$ as $\eta \to 10^-$;
+\item $\sum_{d=1}^{9} P_d(\eta) = 1$ and $\sum_{d=1}^{9} \Phi_d(\eta) = 0$ for all $\eta$;
+\item $P_d$ and $\Phi_d$ are continuous on $[1,10]$ and smooth between consecutive integers; at an interior integer $m$ only the components $d = m - 1$ and $d = m$ change branch, and their $\eta$-derivatives jump there.
+\end{enumerate}
+\end{theorem}
+
+At first order, Theorem~\ref{thm:prime_main} is the result of Berger and Rahmatidehkordi~\cite[eq.~(3.8)]{berger2025primes}. They index by the number $N$ of primes, and write the first-digit law of $p_1, \ldots, p_N$ as $g_1(s) + g_2(s)/\ln N + o(1/\ln N)$, where $s$ is the significand of $p_N$, $g_1(s) = \lfloor s \ast U\rfloor$ and $g_2(s) = \lfloor s \ast U \ast U\rfloor - \lfloor s \ast U\rfloor$, with $U$ the uniform law on $[1, 10)$, whose distribution function is $(s - 1)/9$. Taking the cutoff $p_N$ in place of $N$ changes $\ln N$ only by $O(\ln K)$, so their $g_1$ and $g_2$ are our $P_d$ and $(\ln 10)\,\Phi_d$. Both sides are elementary, and the identity holds to $10^{-60}$ in 60-digit arithmetic at twelve values of $\eta$, integer and non-integer (\texttt{berger\_g2\_check.py}). The new content of Theorem~\ref{thm:prime_main} is the closed form of the second term, which evaluates their $g_2$, and the $O(1/K^2)$ remainder.
+
+The significand term $P_d(\eta)$ captures an $O(1)$ effect (Figure~\ref{fig:sawtooth}): for $N = 2 \cdot 10^6$, all primes in the partial decade $[10^6, 2 \cdot 10^6)$ have leading digit~1, inflating $\pi_1(N)/\pi(N)$ to approximately $5/9 \approx 0.556$. Omitting $P_d(\eta)$, that is, applying the decade-endpoint formula at an arbitrary cutoff, produces errors of up to 42 percentage points in a single digit's proportion (Table~\ref{tab:two_scale_validation}). The correction $\Phi_d(\eta)/K$ refines this at order $1/K$ within each significand region.
+
+\textbf{Closed form of $\Phi_d(\eta)$.} Define the digit-interval log-widths $\mathcal{A}_j = (j+1)\ln(j+1) - j\ln(j)$ and the partial-interval correction $\mathcal{B}(\eta) = \eta\ln\eta - m\ln m$. Then
+\begin{equation}\label{eq:Phi_d}
+\Phi_d(\eta) = \frac{P_d(\eta)}{\ln 10}\left(\frac{E_d}{D_d} - (1-\ln\eta)\right),
+\end{equation}
+where $D_d = 1/9 + g_d$ with $g_d = \mathbf{1}(d < m) + f\cdot\mathbf{1}(d = m)$, and
+\[
+E_d = \tfrac{1}{9} + c_d \ln 10 + (1 - \mathcal{A}_d)\cdot\mathbf{1}(d < m) + (f - \mathcal{B}(\eta))\cdot\mathbf{1}(d = m).
+\]
+\textbf{Sketch of the proof} (ESM Section~\esmSecTwoScale). Split $\pi_d(N)$ into the complete decades below $10^K$ and the partial decade $[10^K, N]$. On each digit interval $[d \cdot 10^k, (d+1) \cdot 10^k)$ the two-term Prime Number Theorem gives $(10^k/\Lambda_k)\bigl(1 + (1 - \mathcal{A}_d)/\Lambda_k\bigr) + O(10^k/k^3)$, with $\Lambda_k = k\ln 10$. The complete decades hold a fraction $1/\eta + O(1/K)$ of the primes below $N$. Their weights grow geometrically, so their digit mix is an average dominated by the last few decades, and it carries the slow drift $c_d/K$. The partial decade holds the remaining fraction $1 - 1/\eta + O(1/K)$, which does not shrink, and fills the digits $1, \ldots, m$ in order. That produces the sawtooth $P_d(\eta)$ and the term $\mathcal{B}(\eta)$ in $E_d$. Dividing by $\pi(N) \geq \pi(10^K)$ keeps the error uniform in $\eta$. Remark~\ref{rem:effective_bounds} below says when the decade-endpoint deviation obeys an explicit bound, and Figure~\ref{fig:sawtooth_exact} in Section~\ref{sec:verification} tests the expansion against exact prime counts up to $9 \cdot 10^{18}$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{Pd_sawtooth.pdf}
+\caption{\textbf{The sawtooth structure of $P_d(\eta)$.} The significand-dependent leading term $P_d(\eta)$ from Theorem~\ref{thm:prime_main}, plotted for all nine digits across $\eta \in [1, 10)$. At each integer $\eta = m$, digit $d = m$ begins to receive primes from the partial decade, so its curve turns upward with a kink; every curve is continuous. Between integers, the proportions of all other digits decay as $1/\eta$, so the curves coincide in two groups: every digit already passed lies on $10/(9\eta)$ and every digit not yet reached on $1/(9\eta)$. The three highlighted curves ($d = 1, 5, 9$) illustrate the extremes: $P_1$ peaks at $5/9$ at $\eta = 2$ (when more than half of all counted primes have leading digit~1), while $P_9$ falls on $[1, 9)$ and climbs back to $1/9$ only on $[9, 10)$. All nine curves begin and end at $1/9$ (decade endpoints), confirming properties~(i) and~(ii) of Theorem~\ref{thm:prime_main}. This $O(1)$ oscillation is invisible to the decade-endpoint analysis alone.}
+\label{fig:sawtooth}
+\end{figure}
+
+\begin{corollary}[Decade-Endpoint Constants]\label{cor:constants}
+At decade endpoints $N = 10^K$ (equivalently, $\eta = 1$), the two-scale expansion~\eqref{eq:two_scale} reduces to
+\begin{equation}\label{eq:decade_endpoint}
+\frac{\pi_d(10^K)}{\pi(10^K)} = \frac{1}{9} + \frac{c_d}{K} + O\!\left(\frac{1}{K^2}\right),
+\end{equation}
+where the constants $c_d$ satisfy $\sum_{d=1}^{9} c_d = 0$ and have the closed form
+\[
+c_d = \frac{1}{9}\left(\frac{10}{9} - (d+1)\log_{10}(d+1) + d\log_{10} d\right).
+\]
+In particular, $c_1 \approx 0.057 > 0$ and $c_9 \approx -0.033 < 0$: digit~1 is overrepresented and digit~9 underrepresented at every decade endpoint with $2 \leq K \leq 18$ (exact counts) and for all large~$K$. At $K = 1$ no prime below 10 begins with~1.
+\end{corollary}
+
+Equivalently $c_d = -p_d'/\ln 10$, where $p_d'$ is the derivative at $\alpha = 1$ of the GBL probability of Definition~\ref{def:gbl}. In this form the constants follow from Berger and Rahmatidehkordi's Theorem~1.2~\cite{berger2025primes}.
+
+\subsection{Explicit Constants and Interpretation}
+
+The decade-endpoint constants $c_d$ control the rate of convergence to uniform at scales $N = 10^K$ (Table~\ref{tab:constants}).
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Convergence constants $c_d$ for prime leading digit distribution.} These constants determine the first-order correction to uniformity at decade endpoints. Positive values indicate overrepresentation (digits 1--4); negative values indicate underrepresentation (digits 5--9). The constraint $\sum_{d=1}^{9} c_d = 0$ ensures normalization.}
+\label{tab:constants}
+\begin{tabular}{c|ccc}
+\toprule
+Digit $d$ & $c_d$ (3 decimal) & $c_d$ (6 decimal) & Interpretation \\
+\midrule
+1 & $+0.057$ & $+0.056561$ & Most overrepresented \\
+2 & $+0.031$ & $+0.031312$ & Moderately over \\
+3 & $+0.015$ & $+0.014915$ & Slightly over \\
+4 & $+0.003$ & $+0.002722$ & Near neutral \\
+5 & $-0.007$ & $-0.006994$ & Slightly under \\
+6 & $-0.015$ & $-0.015074$ & Moderately under \\
+7 & $-0.022$ & $-0.021991$ & Moderately under \\
+8 & $-0.028$ & $-0.028039$ & Substantially under \\
+9 & $-0.033$ & $-0.033412$ & Most underrepresented \\
+\midrule
+$\sum$ & $0.000$ & $0.000000$ & (Verification) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The constants are monotonically decreasing from $c_1$ to $c_9$, with the sign change between $d = 4$ and $d = 5$. The pattern is intuitive: small digits (1--4) start overrepresented and decrease toward $1/9$; large digits (5--9) start underrepresented and increase. At $N = 10^6$, digit~1 appears at frequency $1/9 + 0.057/6 \approx 0.121$, consistent with the observed 0.122; by $N = 10^{12}$, the deviation shrinks to $0.057/12 \approx 0.005$. Even at $N = 10^{300}$, the deviation is approximately 0.02\%. The convergence is extraordinarily slow: measurable bias persists at scales far beyond computational reach.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Two-scale formula validation against exact prime counts.} For $N = \eta \cdot 10^6$ ($K = 6$), the two-scale formula~\eqref{eq:two_scale} matches actual digit-1 proportions to within 0.002, while the decade-endpoint formula $1/9 + c_d/\log_{10} N$ fails by up to 0.42 at $\eta = 2$. The actual proportions are from exact counts; the predicted columns are the formulas. The max error column reports $\max_{d=1,\ldots,9}|\text{actual} - \text{predicted}|$.}
+\label{tab:two_scale_validation}
+\small
+\begin{tabular}{cc|ccc|cc}
+\toprule
+$N$ & $\eta$ & Actual $\pi_1/\pi$ & $P_1(\eta)$ & $P_1 + \Phi_1/K$ & \multicolumn{2}{c}{Max error (all digits)} \\
+ & & & & & Two-scale & Decade only \\
+\midrule
+$10^6$ & 1 & 0.1221 & 0.1111 & 0.1205 & 0.0016 & 0.0016 \\
+$1.5 \cdot 10^6$ & 1.5 & 0.3963 & 0.4074 & 0.3963 & 0.0006 & 0.276 \\
+$2 \cdot 10^6$ & 2 & 0.5373 & 0.5556 & 0.5380 & 0.0007 & 0.417 \\
+$3 \cdot 10^6$ & 3 & 0.3691 & 0.3704 & 0.3695 & 0.0005 & 0.249 \\
+$5 \cdot 10^6$ & 5 & 0.2296 & 0.2222 & 0.2299 & 0.0007 & 0.110 \\
+$9 \cdot 10^6$ & 9 & 0.1328 & 0.1235 & 0.1330 & 0.0006 & 0.093 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Effective Bounds]\label{rem:effective_bounds}
+Because $\max_d |c_d| = c_1 \approx 0.0566$, one might expect the bound $|\pi_d(10^K)/\pi(10^K) - 1/9| \leq 0.06/K$ to hold for all moderate~$K$. Exact counts show where it starts. The product $K \max_d |\Delta_d(10^K)|$, attained at $d = 1$ for $3 \leq K \leq 18$, is $0.0660$ at $K = 6$, $0.0619$ at $K = 10$, $0.0602$ at $K = 14$, $0.05997$ at $K = 15$, $0.0597$ at $K = 16$ and $0.0594$ at $K = 18$. So the bound fails for every $K \leq 14$ and holds for $15 \leq K \leq 18$; by Corollary~\ref{cor:effective} it holds for every $K \geq 15$. It approaches $c_1$ from above because $c_1^{(2)} > 0$ (Proposition~\ref{prop:second_order}). For general $N = \eta \cdot 10^K$, the full two-scale formula~\eqref{eq:two_scale} must be used: a bound of the form $0.06/\log_{10} N$ fails badly between decade endpoints (Table~\ref{tab:two_scale_validation}). Away from decade endpoints the explicit content is therefore the closed-form functions $P_d(\eta)$ and $\Phi_d(\eta)$, which describe digit proportions at every~$N$ up to an error of order $1/K^2$; the constant in that error is not computed.
+\end{remark}
+
+The companion paper~\cite{hyman2026leading} gives effective two-sided bounds for its scalar parameter $\alpha^{c}_N$ (ESM Section~\esmSecCompanion).
+
+\begin{proposition}[Second-Order Expansion at Decade Endpoints]\label{prop:second_order}
+At decade endpoints $N = 10^K$, the prime digit proportions admit a refined expansion
+\[
+\frac{\pi_d(10^K)}{\pi(10^K)} = \frac{1}{9} + \frac{c_d}{K} + \frac{c_d^{(2)}}{K^2} + O\!\left(\frac{1}{K^3}\right),
+\]
+where, with $\mathcal{A}_d$ as in~\eqref{eq:Phi_d} and $\mathcal{Q}_d = (d+1)\ln^2(d+1) - d\ln^2 d$,
+\[
+c_d^{(2)} = \frac{110}{729} + \frac{10 - 20\mathcal{A}_d}{81\ln 10} + \frac{\mathcal{Q}_d - \mathcal{A}_d}{9\ln^2 10}, \qquad \sum_{d=1}^{9} c_d^{(2)} = 0.
+\]
+Numerically,
+\[
+\begin{array}{c|ccccccccc}
+d & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \hline
+c_d^{(2)} & +.0469 & +.0155 & +.0014 & -.0059 & -.0098 & -.0117 & -.0124 & -.0123 & -.0117
+\end{array}
+\]
+The derivation is in the ESM (Proposition~\esmPropSecondOrder).
+\end{proposition}
+
+The second term matters at every scale we can compute. At $K = 6$, $c_d^{(2)}/K^2$ is 14\% of $c_d/K$ for $d = 1$ and 6\% for $d = 9$. It also has the same sign as $c_d$ for both digits, which is why $K\Delta_1$ approaches $c_1$ from above in Table~\ref{tab:discovery}: $K\Delta_d \approx c_d + c_d^{(2)}/K$. Against exact counts, adding the second term reduces the error for $d = 1$ to $2.6 \times 10^{-4}$ at $K = 7$ and $1.0 \times 10^{-5}$ at $K = 18$, close to the size of the next term. The second-order sign change falls between $d = 3$ and $d = 4$, one digit earlier than for $c_d$.
+
+Proposition~\ref{prop:second_order} is the second step of an expansion that continues to every order and holds at every cutoff. The expansion is cleanest when it is stated for a smooth model of the digit counts. For a digit $d$ and a cutoff $N > 2$, let $I_d(N)$ be the integral of $1/\ln t$ over the points $t \in [2, N]$ with leading digit~$d$, and let $I(N) = \operatorname{li}(N) - \operatorname{li}(2)$ be the same integral over all of $[2,N]$. The \emph{li-model} of the digit law is $\rho_d(N) = I_d(N)/I(N)$.
+
+\begin{theorem}[Complete Expansion]\label{thm:all_orders}
+Fix $d \in \{1, \ldots, 9\}$ and write $N = \eta \cdot 10^K$ as in Theorem~\ref{thm:prime_main}. Then $\pi_d(N)/\pi(N) = \rho_d(N) + O(e^{-c\sqrt{K}})$ for an absolute constant $c > 0$, and as $K \to \infty$,
+\begin{equation}\label{eq:all_orders}
+\frac{\pi_d(\eta \cdot 10^K)}{\pi(\eta \cdot 10^K)} \sim \sum_{n \geq 0} \frac{C_{d,n}(\eta)}{K^n},
+\end{equation}
+an asymptotic expansion to all orders whose remainder after the $K^{-n}$ term is $O(K^{-n-1})$ uniformly in $\eta \in [1,10)$. Here $C_{d,0} = P_d$, $C_{d,1} = \Phi_d$, and every coefficient has closed form. With $\ell = \ln 10$, put $m_{d,j} = \int_d^{d+1} (\ln s)^j\, ds$, $\nu_{d,j}(\eta) = \int_{[d,d+1) \cap [1,\eta)} (\ln s)^j\, ds$ and $\sigma_r = \sum_{i \geq 1} i^r\, 10^{-i}$, so that $\sigma_0 = 1/9$, $\sigma_1 = 10/81$ and $\sigma_2 = 110/729$. Define
+\[
+a_{d,n}(\eta) = \sum_{j=0}^{n-1} \binom{n-1}{j} \frac{(-1)^j\, m_{d,j}\, \sigma_{n-1-j}}{\ell^{j+1}} + \frac{(-1)^{n-1}\, \nu_{d,n-1}(\eta)}{\ell^n}, \qquad T_n(\eta) = \sum_{d=1}^{9} a_{d,n}(\eta).
+\]
+Then $T_1(\eta) = \eta/\ell$ and
+\begin{equation}\label{eq:recursion}
+C_{d,n}(\eta) = \frac{1}{T_1(\eta)}\Bigl(a_{d,n+1}(\eta) - \sum_{j=0}^{n-1} C_{d,j}(\eta)\, T_{n+1-j}(\eta)\Bigr).
+\end{equation}
+At decade endpoints, $C_{d,n}(1) = c_d^{(n)}$ with $c_d^{(0)} = 1/9$, $c_d^{(1)} = c_d$, and $c_d^{(2)}$ as in Proposition~\ref{prop:second_order}.
+\end{theorem}
+
+The ESM (Section~\esmSecAllOrders) gives the proof in three steps. First, the de la Vall\'ee Poussin form of the Prime Number Theorem at the at most $2K+2$ endpoints of the digit intervals gives $\pi_d(N) = I_d(N)(1 + O(e^{-c\sqrt{K}}))$, an error smaller than every power of $1/K$. Second, the substitution $t = s \cdot 10^k$ writes $I_d(N)/10^K$ as $\sum_{k<K} 10^{k-K} \int_d^{d+1} ds/(k\ell + \ln s)$ plus a partial-decade integral over $[d,d+1) \cap [1,\eta)$. Expanding $1/(k\ell + \ln s)$ in powers of $\ln s/(k\ell)$ and summing $\sum_{k<K} 10^{k} k^{-m}$ in powers of $1/K$ produces the coefficients $a_{d,n}(\eta)$, and the $\sigma_r$ come from the weights $10^{-i}$ of the decades $k = K - i$. Third, the ratio of the two power series gives~\eqref{eq:recursion}. At $\eta = 1$ the recursion reproduces $c_d$ and Proposition~\ref{prop:second_order}, and at every $\eta$ it reproduces $P_d$ and $\Phi_d$ to machine precision.
+
+The third coefficients $c_d^{(3)}$ are $+0.0549$, $+0.0145$, $-0.00001$, $-0.0066$, $-0.0099$, $-0.0118$, $-0.0129$, $-0.0137$ and $-0.0144$ for $d = 1$ to $9$. At decade endpoints the series diverges, for every digit.
+
+\begin{proposition}[Divergence at decade endpoints]\label{prop:divergence}
+Let $\tau_d = \log_{10}(1 + 1/d) - 1/9$. Then $\tau_d \neq 0$ for every digit $d$, and
+\[
+\frac{c_d^{(n)}\, \ell^n}{n!} = \tau_d - \frac{\tau_d + \ell c_d}{n} + O\!\left(\frac{1}{n^2}\right) \qquad (n \to \infty).
+\]
+In particular $\sum_n c_d^{(n)} K^{-n}$ diverges for every $K$.
+\end{proposition}
+
+The constant $\tau_d$ is the Benford probability of digit $d$ minus the uniform one: the difference between Whitney's relative logarithmic density of the digit-$d$ primes~\cite{whitney1972initial} and the limit of their relative counting proportion along decade endpoints. The proof (ESM Section~\esmSecDivergence) writes the numerator coefficients at $\eta = 1$ as Gamma moments, $a_{d,n+1}(1) = \ell^{-n-1}\int_0^\infty \mathbf{1}(e^{-u} \text{ has leading digit } d)\,u^n e^{-u}\,du$, and the denominator coefficients as $T_{n+1}(1) = n!/\ell^{n+1}$. The Gamma density of order $n$ sits near $u = n$ with width $\sqrt{n}$, much wider than the period $\ell$ of the digit pattern in $u$, so the moment is $n!/\ell^{n+1}$ times the logarithmic density $\log_{10}(1+1/d)$ up to a factor $1 + O(0.35^n)$. The recursion~\eqref{eq:recursion} then passes this growth to the $c_d^{(n)}$, and the $1/n$ term comes from its two end terms. For $d = 1$, $c_1^{(8)} = 7.25$ and the ratio is $0.130$, $0.142$, $0.165$ and $0.179$ at $n = 1$, $8$, $14$ and $30$, against the limit $\tau_1 = 0.190$. By these asymptotics the terms $c_d^{(n)} K^{-n}$ shrink until $n$ is about $\ell K$ and then grow. This locates the least term only heuristically, since the $O(1/n^2)$ term is not explicit; the li-model $\rho_d$ is the function the divergent series describes. In this example the divergence costs nothing. At $K = 6$ the maximum over $d$ of the residual against $\rho_d$ falls until $n = 10$, where it is $6.4 \times 10^{-6}$, and then grows, while the arithmetic fluctuation of the prime counts at $K = 6$ is about $5 \times 10^{-4}$. Away from decade endpoints the truncations are as accurate (whether the series diverges there is not proved): at $\eta = 2.5$ and $\eta = 7.3$ the residual after the $K^{-n}$ term falls by a factor close to $2^{n+1}$ (observed orders $n + 0.98$ to $n + 1.06$) from $K = 40$ to $K = 80$ for every $n \leq 5$. Figure~\ref{fig:expansion} compares the first three truncations with exact counts at decade endpoints.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_expansion.pdf}
+\caption{\textbf{The expansion of Theorem~\ref{thm:all_orders} against exact counts.} Points: $K\Delta_d(10^K)$ for $d = 1$ (left) and $d = 9$ (right), from exact prime counts for $3 \leq K \leq 18$. Lines: the truncations $c_d$, $c_d + c_d^{(2)}/K$ and $c_d + c_d^{(2)}/K + c_d^{(3)}/K^2$. The first-order constant alone misses the slow approach from above for $d = 1$; the two- and three-term truncations track the data from $K \approx 8$ on. The scatter at small $K$, above and below the curves for $d = 9$, is the arithmetic fluctuation of $\pi(x) - \operatorname{li}(x)$, which Section~\ref{sec:rh} bounds. The point $K = 3$ lies off scale in both panels.}
+\label{fig:expansion}
+\end{figure}
+
+\subsection{The Generalized Benford Law}
+\label{sec:gbl}
+
+The classification of digit distributions requires a one-parameter family that interpolates between Benford and uniform. Luque and Lacasa~\cite{luque2009first} fitted this family to prime digit counts; we use it in the following form.
+
+\begin{definition}[Generalized Benford Law]
+\label{def:gbl}
+Let $\alpha \in \mathbb{R}$. A positive random variable $X$ follows $\GBL(\alpha)$ if its significand $S = 10^{\{\log_{10} X\}}$ has density $f_\alpha(s) = \alpha s^{\alpha - 1}/(10^\alpha - 1)$ for $s \in [1, 10)$ when $\alpha \neq 0$, and density $1/(s \ln 10)$, its limit, when $\alpha = 0$. The leading digit probabilities are
+\[
+p_d(\alpha) = \frac{(d+1)^\alpha - d^\alpha}{10^\alpha - 1}, \quad d = 1, \ldots, 9.
+\]
+\end{definition}
+
+At $\alpha = 0$, L'H\^opital yields $p_d(0) = \log_{10}((d+1)/d)$, recovering Benford, and at $\alpha = 1$ the law is uniform, $p_d(1) = 1/9$. Pietronero et al.~\cite{pietronero2001explaining} derived the GBL family from power-law scaling of the significand density, and Barabesi and Pratelli~\cite{barabesi2020generalized} later studied its properties. The segment $0 \leq \alpha \leq 1$ runs from Benford to uniform; the zeta zeros need $\alpha > 1$ (Section~\ref{sec:luque_lacasa}). Further structural properties are in the ESM.
+
+
+
+%==================================================================
+\section{Digit Statistics and the Riemann Hypothesis}
+\label{sec:rh}
+%==================================================================
+
+Theorem~\ref{thm:all_orders} separates two sources of error. The expansion in $1/K$ describes the li-model $\rho_d$, and its remainder is a matter of analysis. The gap between the true proportion and the model is arithmetic: it comes from the error term $\pi(x) - \operatorname{li}(x)$ at the endpoints of the digit intervals, and so from the zeros of the Riemann zeta function. This section shows that the control runs in both directions: the digit proportions of the primes agree with the li-model to within a square root at every cutoff exactly when the Riemann hypothesis holds.
+
+Write
+\[
+G_d(N) = \frac{\pi_d(N)}{\pi(N)} - \rho_d(N)
+\]
+for the arithmetic part of the digit law.
+
+\begin{theorem}[Digit Law and the Riemann Hypothesis]\label{thm:rh}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item Unconditionally, $\max_d |G_d(N)| \ll \exp(-c\sqrt{\ln N})$ for some absolute constant $c > 0$.
+\item If the Riemann hypothesis holds, then for every real $N \geq 10^4$,
+\begin{equation}\label{eq:rh_bound}
+\max_{1 \leq d \leq 9} |G_d(N)| \leq 0.27\, \frac{(\ln N)^2}{\sqrt{N}}.
+\end{equation}
+\item Conversely, suppose that for one digit $d$ and some $b \in (0, 1/2]$ we have $G_d(N) \ll N^{-b}$ for all real $N \geq 3$. Then $\pi(x) - \operatorname{li}(x) \ll x^{1-b}$, and $\zeta(s) \neq 0$ for $\operatorname{Re} s > 1 - b$.
+\end{enumerate}
+In particular, the Riemann hypothesis holds if and only if, for one digit $d$ (equivalently, for every digit), $G_d(N) \ll_\varepsilon N^{-1/2+\varepsilon}$ for every $\varepsilon > 0$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The ESM (Section~\esmSecRH) gives the full proof. Let $E(x) = \pi(x) - \operatorname{li}(x)$. For $k \geq 1$ both ends of each digit interval $[d \cdot 10^k, (d+1) \cdot 10^k)$ are composite. It follows that $\pi_d(N) - I_d(N)$ is a signed sum of $E$ over the interval endpoints below $N$ and over $N$ itself, plus a bounded term from the interval $[d, d+1)$. The total count satisfies $\pi(N) - I(N) = E(N) + \operatorname{li}(2)$, and
+\[
+G_d(N) = \frac{\bigl(\pi_d(N) - I_d(N)\bigr) - \rho_d(N)\bigl(\pi(N) - I(N)\bigr)}{\pi(N)}.
+\]
+For~(i), insert the de la Vall\'ee Poussin bound $E(x) \ll x\exp(-c\sqrt{\ln x})$. For~(ii), Schoenfeld~\cite[eq.~(6.18)]{schoenfeld1976sharper} showed that the Riemann hypothesis implies $|E(x)| < \sqrt{x}\ln x/(8\pi)$ for $x \geq 2657$. The square roots of the endpoints form a geometric series. Their sum is at most $S_d\sqrt{N}$ with $S_d = 2 + (\sqrt{d} + \sqrt{d+1})/(\sqrt{10} - 1) \leq 4.85$, and the endpoints below $2657$ are evaluated directly. The same bound gives $\pi(N) \geq N/\ln N$ for $N \geq 10^4$. Collecting terms gives the constant $0.27$.
+
+For~(iii), the digit-$d$ count is piecewise simple. For $N \in [(d+1)10^K, d \cdot 10^{K+1}]$ no new prime has leading digit $d$, so $\pi_d(N) = Y$ and $I_d(N) = Y'$ are constant. Then $G_d(N) = Y/\pi(N) - Y'/I(N)$, and the hypothesis pins $q(N) = \pi(N)/I(N)$ to within $O(M^{-b})$ of $Y/Y'$ across the block, where $M$ is its left end. For $N \in [d \cdot 10^K, (d+1)10^K]$ every new prime has leading digit $d$, so $\pi(N) - \pi_d(N)$ and $I(N) - I_d(N)$ are constant, and the same argument applies. Since the two kinds of block tile $[d \cdot 10, \infty)$ and their endpoints grow geometrically, $q(N)$ converges, with $|q(N) - q_\infty| \ll N^{-b}$, and the Prime Number Theorem forces $q_\infty = 1$. Hence $\pi(x) = I(x)(1 + O(x^{-b}))$. The zero-free half-plane follows from the Mellin transform of $\psi(x)$. Combining~(ii) and~(iii), with $b = 1/2 - \varepsilon$, gives the equivalence.
+\end{proof}
+
+Statement~(iii) uses every cutoff $N$, not only decade endpoints. It is a digit form of the classical equivalence of the Riemann hypothesis with $\pi(x) = \operatorname{li}(x) + O(x^{1/2+\varepsilon})$, whose forward direction von Koch proved~\cite{koch1901distribution}: on each frozen or growing block the digit law pins $\pi(N)/I(N)$. This is where the two-scale view of Section~\ref{sec:main_results} enters: within a decade the digit-$d$ count switches between frozen and growing at the integer values of $\eta$, and each switch exposes the ratio $\pi(N)/I(N)$ directly. What~(iii) adds to the classical theory is this transfer: a power saving for one digit's proportion at all real cutoffs gives the same saving for $\pi(x) - \operatorname{li}(x)$, and with it a zero-free half-plane. At decade endpoints alone the digit proportions are averages over complete decades. There $\pi_d(10^K) - I_d(10^K)$ is a signed sum of $E = \pi - \operatorname{li}$ over the grid points $d \cdot 10^k$ and $(d+1) \cdot 10^k$ with $k < K$, plus a bounded term. The endpoint proportions see even less than these sums. If $\pi_d(10^K) = \rho_d(10^K)\,\pi(10^K)$ for every $d$ and $K$, then $G_d(10^K) = 0$ whatever the totals $\pi(10^K)$ are, so the size of $E(10^K)$ itself is not visible directly at the endpoints. Proposition~\ref{prop:endpoint} below settles part of this endpoint form of the converse.
+
+ESM Figure~\esmFigRHGap{} shows the arithmetic part at decade endpoints, from exact counts. The quantity $\sqrt{N}\max_d|G_d(10^K)|$ stays between $0.29$ and $0.72$ for $4 \leq K \leq 18$, while the bound~\eqref{eq:rh_bound} is $61$ to $1227$ times larger. The data show no trace of the factor $(\ln N)^2$, as one expects when oscillating terms $x^{1/2 + i\gamma}$ from the zeros dominate the endpoint errors and partly cancel. A model built on Riemann's function $R(x)$ removes the prime-power bias $\sqrt{x}/\ln x$ but does not consistently reduce the gap. On the same scale its gap lies between $0.31$ and $0.76$: smaller than the li-model's at nine of the fifteen values of $K$, and larger in the worst case. The bias does not cancel in the proportions, but it is small beside the gap: for $4 \leq K \leq 18$ it moves each scaled proportion by at most $0.13$, most for $d = 1$.
+
+
+With Dusart's explicit bounds for $\pi(x)$, the theorem settles the effective bound left open in Remark~\ref{rem:effective_bounds}, with no hypothesis.
+
+\begin{corollary}[Effective Decade-Endpoint Bound]\label{cor:effective}
+The inequality $\max_d |\Delta_d(10^K)| < 0.06/K$ holds for every $K \geq 15$ and fails for every $K \leq 14$.
+\end{corollary}
+
+\begin{proof}
+The range of $K$ splits into four parts, and none uses the Riemann hypothesis.
+
+\emph{(a) $K \leq 18$.} Exact counts.
+
+\emph{(b) $19 \leq K \leq 26$.} We use $|\Delta_d(10^K)| \leq |\rho_d(10^K) - 1/9| + |G_d(10^K)|$. The bound of Theorem~\ref{thm:rh}(ii) needs no hypothesis here, because its proof uses $|E(x)| < \sqrt{x}\ln x/(8\pi)$ only for $2657 \leq x \leq N$, and Johnston~\cite[Corollary~3.3]{johnston2021improving} proved this inequality for $2657 \leq x \leq 1.101 \times 10^{26}$ from a verification of the Riemann hypothesis to height $3 \times 10^{12}$. The model term is enclosed in interval arithmetic: the integrand of each decade integral is convex, so the midpoint and trapezoid rules bound the integral from below and above. The certified margin below $0.06$ is at least $7.9 \times 10^{-4}$ on this range, where Johnston's result makes it unconditional.
+
+\emph{(c) $27 \leq K \leq 10^4$.} We enclosed $\pi_d(10^K)$ and $\pi(10^K)$ in interval arithmetic, from the exact counts at the digit boundaries up to $9 \cdot 10^{18}$ and, above them, Dusart's inequalities~\cite[Thm.~5.1 and Cor.~5.2]{dusart2018explicit}
+\[
+\frac{x}{\ln x}\Bigl(1 + \frac{1}{\ln x} + \frac{2}{\ln^2 x}\Bigr) \leq \pi(x) \leq \frac{x}{\ln x}\Bigl(1 + \frac{1}{\ln x} + \frac{2.53816}{\ln^2 x}\Bigr),
+\]
+the lower bound for $x \geq 88789$ and the upper for $x > 1$. On this range the certified upper bound for $K\max_d|\Delta_d(10^K)|$ is largest at $K = 27$, where it is $0.05928$, a margin of $7.2 \times 10^{-4}$; at $K = 10^4$ it is $0.05657$.
+
+\emph{(d) $K > 10^4$.} ESM Lemma~\esmLemDusartTail\ combines Dusart's inequalities with the explicit first-order bound of ESM Lemma~\esmLemModelTail\ and gives $K\max_d|\Delta_d(10^K)| < c_1 + 0.0018 < 0.059$.
+\end{proof}
+
+The threshold $K = 15$ is sharp, since the bound fails at $K = 14$. The Riemann hypothesis is not needed: a bound of the form $0.06/K$ asks only for explicit control of the terms beyond $c_d/K$, which Dusart's inequalities and the interval certificates supply at $K = 19$ and from $K = 22$ on. They fail only at $K = 20$ and $K = 21$, where the certified bounds are $0.0602$ and $0.0601$, and Johnston's verification covers those scales (part~(b) uses it on all of $19 \leq K \leq 26$).
+
+\begin{proposition}[Endpoint converse, partial]\label{prop:endpoint}
+Suppose that for one digit $d$ and some $b \in (0, 1/2]$ we have $G_d(10^K) \ll 10^{-Kb}$ for all integers $K \geq 1$. Let $\Theta$ be the supremum of the real parts of the zeros of $\zeta(s)$, and suppose $\Theta > 1 - b$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item for every $\delta > 0$ there is a zero with real part in $(\Theta - \delta, \Theta)$;
+\item for every zero $\beta + i\gamma$ with $\beta > 1 - b$ and every $\delta > 0$, the points $10^{i\gamma'}$ of the zeros $\beta' + i\gamma'$ with $\beta' > \beta - \delta$ and $10^{i\gamma'} \neq 10^{i\gamma}$ accumulate at $10^{i\gamma}$.
+\end{enumerate}
+In particular, if $\zeta$ has only finitely many zeros off the critical line, then $G_d(10^K) \ll_\varepsilon 10^{-K(1/2 - \varepsilon)}$ for every $\varepsilon > 0$ and one digit $d$ implies the Riemann hypothesis.
+\end{proposition}
+
+\textbf{Sketch of the proof} (ESM Section~\esmSecEndpoint). Fix $\sigma$ with $\max(1 - b, 1/2) < \sigma < \Theta$. The explicit formula writes the scaled decade errors $Y_d(K)$ of digit $d$ as an absolutely convergent sum over the zeros with $\beta \geq \sigma$, plus $O_\sigma(10^{K\sigma})$; only these zeros matter below. For each zero $\rho = \beta + i\gamma$ the sum over decades becomes an integral over $t \in [0, 1/2]$ of $10^{K(\rho - t)}$, so in the generating function $\Psi(\xi) = \sum_K Y_d(K)\xi^{-K}$ each zero contributes a term carried by a radial segment that ends at the point $10^{\rho}$. The leading coefficient of that term is $(p_d(\rho) - 1/9)/\rho$, where $p_d$ is the GBL probability of Definition~\ref{def:gbl} at the complex index $\rho$. The hypothesis makes $\Psi$ analytic outside the disc of radius $10^{\sigma}$, so every segment that reaches outside it must be cancelled. Zeros with the same real part whose ordinates differ by multiples of $2\pi/\ln 10$ share the point $10^{\rho}$ and the segment; decade endpoints cannot tell them apart, and their leading terms can cancel. Their full contributions cannot: the li-model carries the frequencies $1 + 2\pi i j/\ln 10$ of the pole of $\zeta$ at $s = 1$, and no single alias class can cancel the singularities they produce. The zeros of largest real part are then handled through mean values of $10^{iK\gamma}$, and the jump of a Cauchy integral across a ray shows that a segment can be cancelled only if segments of other angles accumulate at it. This gives (i) and (ii). What the proposition leaves open is a conspiracy among infinitely many zeros off the line whose real parts and whose points $10^{i\gamma}$ both accumulate. We do not know how to exclude it; Open Problem~2 asks whether endpoint accuracy implies the Riemann hypothesis without it.
+
+
+
+%==================================================================
+\section{Computational Verification}
+\label{sec:verification}
+%==================================================================
+
+The theorems of Sections~\ref{sec:main_results} and~\ref{sec:rh} are asymptotic in $K$, and this section asks how large $K$ must be before they describe the primes. The scripts behind the numbers here were written and run with AI assistance, and the proofs were checked and re-derived with it (see Use of AI Technologies). The exact prime counts up to $10^{12}$, the constants of Theorem~\ref{thm:rh} and the coefficients $c_d^{(n)}$ for $n \leq 4$ were cross-checked by a second program written separately, with a different prime-counting routine. The data behind each table and figure come from deposited scripts (Data Accessibility). Tables~\ref{tab:primes_intro} and~\ref{tab:discovery} and Figure~\ref{fig:expansion} follow the decade-endpoint frequencies from $10^3$ to $10^{18}$ (ESM Section~\esmSecTables\ adds the full digit table and a digit-by-digit comparison with the first-order law), and Figure~\ref{fig:sawtooth_exact} tests the two-scale theorem between decade endpoints with exact counts at four scales.
+
+
+
+
+
+
+
+Figure~\ref{fig:sawtooth_exact} carries the test of Table~\ref{tab:two_scale_validation} from $K = 6$ to $K = 18$ at the nine integer significands. In panel~(a) the exact proportions of digit~1 lie close to both curves at this scale, so the test is in the rescaled panels. When the limit is subtracted and the difference is multiplied by $K$, the points from all four scales fall onto the single curve $\Phi_d$ (panels~b and~c). For digits 1 and~9 the largest gap between the exact counts and the two-scale formula falls from $1.6 \times 10^{-3}$ at $K = 6$ to $1.6 \times 10^{-4}$ at $K = 18$, so that $K^2$ times the gap stays between $0.050$ and $0.057$, as the $O(1/K^2)$ remainder requires. The gap to the limit law falls only from $1.8 \times 10^{-2}$ to $6.0 \times 10^{-3}$, with $K$ times the gap near $0.11$ at every scale. So the exact counts confirm the closed forms this paper adds: at decade endpoints the constants $c_d$ and $c_d^{(2)}$ (Corollary~\ref{cor:constants} and Proposition~\ref{prop:second_order}), and at arbitrary $N$ the correction $\Phi_d(\eta)$ with an $O(1/K^2)$ remainder (Theorem~\ref{thm:prime_main}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_sawtooth_exact.pdf}
+\caption{\textbf{Exact prime counts collapse onto the two-scale correction.} (a)~The proportion $\pi_1(N)/\pi(N)$ at $N = m \cdot 10^K$, $m = 1, \ldots, 9$, from exact counts at $K = 6, 9, 12, 18$ (markers), with the limit $P_1(\eta)$ (dashed) and the two-scale curves $P_1(\eta) + \Phi_1(\eta)/K$ of Theorem~\ref{thm:prime_main} (solid, same shade as the markers). (b, c)~The rescaled deviation $K(\pi_d(N)/\pi(N) - P_d(\eta))$ for $d = 1$ and $d = 9$ against the closed form $\Phi_d(\eta)$. The four scales fall on one curve. Across both digits the largest gap to the two-scale formula is $1.6 \times 10^{-3}$, $6.7 \times 10^{-4}$, $3.6 \times 10^{-4}$ and $1.6 \times 10^{-4}$ at $K = 6, 9, 12, 18$, which scales as $1/K^2$; the gap to the limit law scales as $1/K$.}
+\label{fig:sawtooth_exact}
+\end{figure}
+
+
+\medskip
+
+
+
+%==================================================================
+\section{Structural Extensions}
+\label{sec:extensions}
+%==================================================================
+
+The explicit constants have three consequences. The correction shape is shared by every sequence whose counting function has the logarithmic-integral form; the first-order corrections for primes and Riemann zeta zeros are exact mirror images; and the second step of the expansion gives the constants of the Luque--Lacasa law. A classification theorem that organizes digit distributions into three growth-rate regimes is in the ESM (Section~\esmSecMoved).
+
+\subsection{Universality of Digit Corrections}
+
+The prime digit constants $c_d$ are not special to primes. They describe the correction shape of every sequence whose counting function has the logarithmic-integral form below: the same nine constants govern digit bias across this class, with only the amplitude $\beta$ varying. The hypothesis on the error term matters, and ESM Remark~\esmRemUnivSharp shows why.
+
+\begin{theorem}[Universality of Digit Corrections]\label{thm:universality}
+Let $\{a_n\}$ be a sequence whose counting function satisfies
+\[
+A(x) = C\int_2^x \frac{dt}{(\log t)^\beta} + E_A(x), \qquad E_A(x) = o\!\left(\frac{x}{(\log x)^{\beta+1}}\right),
+\]
+for constants $C > 0$ and $\beta > 0$. Then at decade endpoints $N = 10^K$:
+\[
+\frac{A_d(10^K)}{A(10^K)} = \frac{1}{9} + \frac{\beta \cdot c_d}{K} + o\!\left(\frac{1}{K}\right),
+\]
+where $c_d$ are the prime constants from Corollary~\ref{cor:constants}. If $E_A(x) = O(x/(\log x)^{\beta+2})$, the remainder is $O(1/K^2)$. Within this class the correction shape is universal; only the amplitude scales with $\beta$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The idea is that the exponent $\beta$ enters only through the first-order expansion of $(\log t)^{-\beta}$, so it scales the prime constants and nothing else. Substitute $t = 10^k u$ on each digit interval and expand $(k\log 10 + \log u)^{-\beta}$ to first order. Every $\log u$ term of the prime computation then carries the factor $\beta$, and the digit-independent term cancels on normalization within the decade, so $c_d[\beta] = \beta c_d$. The error term contributes $o(1/K)$ after the weighted averaging of Theorem~\ref{thm:prime_main}, and $O(1/K^2)$ under the stronger bound. The full proof is in ESM Section~\esmSecUniversality{}, with a numerical check for $\beta = 1/2, 1, 2$ in \texttt{s17\_checks.py}.
+\end{proof}
+
+Two consequences are in the ESM (Section~\esmSecUnivSharp): the error term cannot be relaxed to order $x/(\log x)^{\beta+1}$ (ESM Remark~\esmRemUnivSharp), and under a quantitative Hardy--Littlewood hypothesis twin primes carry twice the prime constants, $c_d^{(\mathrm{twin})} = 2c_d$ (ESM Corollary~\esmCorTwin).
+
+
+\subsection{Prime-Zero Duality}
+
+When we apply the same analysis to the Riemann zeta zeros, their first-order digit corrections turn out to be exact mirror images of the prime corrections (ESM Figure~\esmFigDuality). Luque and Lacasa saw this mirror empirically, fitting the zeros with the reciprocal of their prime law \cite[eq.~(3.4)]{luque2009first} (Section~\ref{sec:luque_lacasa}).
+
+
+
+
+For the zeros the expansion stops after one step. The smooth part of the Riemann--von Mangoldt formula is $T/2\pi$ times a linear function of $\ln T$, so the decade sums in the proof below can be done exactly, and the rational term of the zero law supplies every coefficient of its expansion in $1/\Lambda_T$, with remainder $O(K \cdot 10^{-K})$. The duality of Corollary~\ref{thm:duality} is a first-order statement: the higher zero constants, given below, are not the negatives of the prime constants $c_d^{(2)}, c_d^{(3)}, \ldots$ of Theorem~\ref{thm:all_orders}. Ohkubo and Strauch~\cite[Corollary~1.3]{ohkubo2025distribution} proved this law, for leading blocks of any length and with an explicit error bound, in the form $1/9 + (\mathcal{A}_d - 10\ln 10/9)(10^K - 10)/(18\pi N(10^K))$. Since $N(T) = (T/2\pi)\ln(T/(2\pi e)) + O(\log T)$, their form and the one below agree up to $O(K \cdot 10^{-K})$. We state it in the variable $\Lambda_T = \ln(T/(2\pi e))$, which shows its place on the GBL curve and gives the constants at every order.
+
+\begin{proposition}[Zero Digit Law, after Ohkubo and Strauch]\label{prop:zero_law}
+Let $N_d(T)$ count, with multiplicity, the nontrivial zeros of $\zeta$ whose ordinate $\gamma$ satisfies $0 < \gamma \leq T$ and has leading digit~$d$; no assumption on their real parts is needed. At $T = 10^K$,
+\begin{equation}\label{eq:zero_law}
+\frac{N_d(T)}{N(T)} = \frac{1}{9} + \frac{p_d'}{\ln\bigl(T/(2\pi e)\bigr)} + O\bigl(K \cdot 10^{-K}\bigr),
+\end{equation}
+where $p_d' = (9\mathcal{A}_d - 10\ln 10)/81 = -c_d \ln 10$ is the derivative of the GBL probability $p_d(\alpha)$ at $\alpha = 1$. Consequently the zero constants at every order are $c_d^{(\zeta, n)} = -c_d\, \bigl((1 + \ln 2\pi)/\ln 10\bigr)^{n-1}$, and $n = 1$ is Corollary~\ref{thm:duality}.
+\end{proposition}
+
+\begin{proof}
+The idea is to apply the smooth Riemann--von Mangoldt count to each digit interval and average over decades, as for the primes; the $O(\ln T)$ error then costs only $O(K \cdot 10^{-K})$. Put $C_\zeta = 1 + \ln 2\pi$. Then, the smooth count $\bar N(T) = (T/2\pi)\ln(T/2\pi) - T/2\pi$ gives each digit interval exactly $(10^k/2\pi)(k\ln 10 + \mathcal{A}_d - C_\zeta)$. Summing over $1 \leq k < K$ and using $\sum_{k<K} k\,10^k \big/ \sum_{k<K} 10^k = K - 10/9 + O(K \cdot 10^{-K})$, the proportion becomes $(\Lambda_T - 10\ln 10/9 + \mathcal{A}_d)/(9\Lambda_T)$ with $\Lambda_T = K\ln 10 - C_\zeta = \ln(T/(2\pi e))$. This equals $1/9 + p_d'/\Lambda_T$. The remainder $N(T) - \bar N(T) = O(\log T)$ of the Riemann--von Mangoldt formula~\cite[Thm.~9.4]{titchmarsh1986theory} at the $2K$ endpoints changes the proportion by $O(K \cdot 10^{-K})$. The same bound covers zeros whose ordinate equals a digit boundary: $N(T)$ counts $(0, T]$, so $N(b) - N(a)$ counts $(a, b]$ rather than $[a, b)$, and each jump of $N$ is $O(\log T)$, which again changes the proportion by $O(K \cdot 10^{-K})$. Expanding $1/\Lambda_T$ in powers of $1/K$ gives the constants.
+\end{proof}
+
+Since $p_d(1 + \delta) = 1/9 + \delta p_d' + O(\delta^2)$, equation~\eqref{eq:zero_law} says that the zeros leave the uniform law exactly along the tangent line of the GBL curve, at the rate $1/\Lambda_T$. The primes leave it along the same tangent in the opposite direction, but only to first order (Section~\ref{sec:luque_lacasa}). Against the smooth count the remainder in~\eqref{eq:zero_law} is $1.2 \times 10^{-7}$ at $K = 6$ and $3 \times 10^{-22}$ at $K = 20$. Against the actual zeros, Ohkubo and Strauch's count of the first $1{,}747{,}146$ ordinates (all below $10^6$) differs from~\eqref{eq:zero_law} by at most $8.6 \times 10^{-7}$ for every digit, allowing for the rounding of the published frequencies~\cite{ohkubo2025distribution}.
+
+\begin{corollary}[Prime-Zero Digit Duality]\label{thm:duality}
+Let $c_d^{(\zeta)}$ denote the digit convergence constants, defined as in Corollary~\ref{cor:constants}, for the positive ordinates $\gamma$ of the nontrivial zeros of $\zeta$, counted with multiplicity. Then
+\[
+c_d^{(\zeta)} = -c_d^{(p)},
+\]
+where $c_d^{(p)}$ are the prime constants. The duality is exact at leading order.
+\end{corollary}
+
+\begin{proof}
+This is the case $n = 1$ of Proposition~\ref{prop:zero_law}. ESM Section~\esmSecDuality\ derives it directly from the digit-interval decomposition, which shows where the sign comes from: the logarithm sits in the denominator of $\pi(x) \sim x/\log x$ and in the numerator of $N(T) \sim (T/2\pi)\log T$, so the first-order digit corrections have opposite signs. No assumption on the real parts of the zeros is needed.
+\end{proof}
+
+
+The duality uses only the Riemann--von Mangoldt formula, so it needs no hypothesis on the zeros. Whether it can be derived from the explicit formula $\psi(x) = x - \sum_\rho x^\rho/\rho + \ldots$ is Open Problem~3. The proof of Theorem~\ref{thm:universality} with $\beta$ replaced by $-\beta$ gives the sign-reversed constants $-\beta c_d$ for every counting function $C\int_1^x (\log t)^\beta\,dt + o(x(\log x)^{\beta-1})$ (ESM Section~\esmSecImplications). The zero count $N(T)$ is not of this form, since its term $-(\ln 2\pi)\,T/(2\pi)$ is not $o(T)$, which is why Proposition~\ref{prop:zero_law} treats the zeros directly.
+
+
+
+
+
+
+\subsection{Theoretical Foundation for Luque--Lacasa Observations}
+\label{sec:luque_lacasa}
+
+Luque and Lacasa~\cite{luque2009first}, publishing in this journal in 2009, fitted the GBL to prime digit counts at decade endpoints and found $\alpha_{\mathrm{LL}}(N) = 1/(\ln N - a)$ with $a = 1.1 \pm 0.1$ \cite[eq.~(3.2)]{luque2009first}; the least-squares line of their Figure~2(a) has $a = 1.10$. Their parameter runs the other way from ours: $\alpha_{\mathrm{LL}} = 1$ is Benford and $\alpha_{\mathrm{LL}} \to 0$ is uniform. In our convention their law reads
+\[
+\alpha_N = 1 - \frac{1}{\ln N - 1.10}.
+\]
+They estimated $\alpha$ at each $N$ by the method of moments, matching the mean leading digit \cite[App.~A(b)]{luque2009first}, for primes up to $N = 10^{11}$. For the ordinates of the zeta zeros, whose density increases with height, they fitted the mirror law, with significand density proportional to $s^{\alpha_{\mathrm{LL}}}$ \cite[eq.~(3.4)]{luque2009first}, and found the same functional form with $a = 2.92 \pm 0.05$ from zeros up to height $10^7$ \cite[\S3(b)]{luque2009first}. A scaling argument led them to expect $a = \ln 2\pi + 1.1$ for the zeros, which they give as $\approx 2.93$; its value is $2.938$ \cite[\S5(b), eq.~(5.9)]{luque2009first}. In our convention the zero law is $\alpha_T = 1 + 1/(\ln T - 2.92)$, with the formula for $p_d(\alpha)$ continued to $\alpha > 1$. We first recall the leading term at decade endpoints and then derive both constants.
+
+
+At first order, since $p_d(1 - \varepsilon) = 1/9 - \varepsilon p_d' + O(\varepsilon^2)$ and $c_d = -p_d'/\ln 10$, Corollary~\ref{cor:constants} gives $\alpha_N = 1 - 1/\ln N + O((\ln N)^{-2})$ at decade endpoints for every estimator of Corollary~\ref{cor:ll_any_estimator}. At first order this is Berger and Rahmatidehkordi's Theorem~1.2~\cite{berger2025primes}, which they state in the number of primes $\pi(10^K)$ with remainder $o(1/\ln N)$; in that variable the second-order term differs, which is why we index by the cutoff, as Luque and Lacasa did. The Luque--Lacasa law differs from it only through the constant $a$, at order $1/(\ln N)^2$. From $N = 10^6$ on, their law matches a least-squares fit to the exact counts to within $0.002$ (ESM Table~\esmTabAlphaComparison).
+
+
+The first-order law derives the leading term of the Luque--Lacasa law from the Prime Number Theorem. Their constant $a$ enters at order $1/(\ln N)^2$, which Theorem~\ref{thm:all_orders} reaches for the primes and Proposition~\ref{prop:zero_law} reaches for the zeros. Because the value of $a$ depends on how $\alpha$ is estimated, we use their estimator.
+
+\begin{theorem}[The Luque--Lacasa Constants]\label{thm:ll_constants}
+Let $\hat\alpha(N)$ be the method-of-moments GBL parameter of the prime digit law at $N = 10^K$, that is, the solution near $\alpha = 1$ of $\sum_d d\, p_d(\alpha) = \sum_d d\, \pi_d(N)/\pi(N)$. Let $\hat\alpha^{\zeta}(T)$ be the same parameter for the zeros at $T = 10^K$, with $N_d(T)/N(T)$ on the right. Let $p_d'$ and $p_d''$ be the first two $\alpha$-derivatives of $p_d(\alpha)$ at $\alpha = 1$, and put
+\[
+\kappa = \frac{\sum_d d\, p_d''}{2\sum_d d\, p_d'} = -0.142274798786\ldots
+\]
+Then, as $K \to \infty$,
+\[
+1 - \hat\alpha(N) = \frac{1}{\ln N - a_p} + O\bigl((\ln N)^{-3}\bigr), \qquad \hat\alpha^{\zeta}(T) - 1 = \frac{1}{\ln T - a_\zeta} + O\bigl((\ln T)^{-3}\bigr),
+\]
+with
+\[
+a_p = 1 - \kappa = 1.142275\ldots, \qquad a_\zeta = 1 + \ln 2\pi - \kappa = 2.980152\ldots
+\]
+In particular $a_\zeta - a_p = \ln 2\pi$ exactly.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The ESM (Section~\esmSecLL) gives the details. The GBL mean digit near $\alpha = 1$ is $5 + (\alpha - 1)\sum_d d\,p_d' + \tfrac12(\alpha-1)^2 \sum_d d\,p_d'' + O(|\alpha - 1|^3)$, and $\sum_d d\, p_d' > 0$, so $\hat\alpha$ is well defined for large $K$. For the zeros, Proposition~\ref{prop:zero_law} gives the mean digit $5 + \sum_d d\,p_d'/\Lambda_T$ up to $O(K \cdot 10^{-K})$, with $\Lambda_T = \ln(T/(2\pi e))$. Matching the two means gives $\hat\alpha^\zeta - 1 = 1/(\Lambda_T + \kappa) + O(\Lambda_T^{-3})$, and $\Lambda_T + \kappa = \ln T - a_\zeta$. For the primes, Theorem~\ref{thm:all_orders} gives the mean digit $5 + \sum_d d\,c_d/K + \sum_d d\,c_d^{(2)}/K^2 + O(K^{-3})$, and $c_d = -p_d'/\ln 10$. Matching gives $1 - \hat\alpha = 1/(K\ln 10) + a_p/(K\ln 10)^2 + O(K^{-3})$ with
+\[
+a_p = \frac{\tfrac12\sum_d d\,p_d'' - (\ln 10)^2 \sum_d d\,c_d^{(2)}}{\sum_d d\,p_d'}.
+\]
+An identity makes the last step short. Substituting the closed forms of $p_d'$ and $p_d''$ into Proposition~\ref{prop:second_order} gives
+\begin{equation}\label{eq:c2_identity}
+c_d^{(2)} = \frac{p_d'' - p_d'}{(\ln 10)^2} \qquad (d = 1, \ldots, 9).
+\end{equation}
+Hence the numerator equals $\sum_d d\,p_d' - \tfrac12 \sum_d d\,p_d'' = (1 - \kappa)\sum_d d\,p_d'$, and $a_p = 1 - \kappa$.
+\end{proof}
+
+The 2009 values are fits over finite ranges of $N$, while the theorem gives limits as $K \to \infty$, so the comparison is indicative only. Both derived constants lie within about $0.06$ of the fitted centres. The prime limit $a_p = 1.142$ lies inside $1.1 \pm 0.1$; the zero limit $a_\zeta = 2.980$ lies $0.010$ above $2.92 \pm 0.05$. The relation $a_\zeta - a_p = \ln 2\pi$, which Luque and Lacasa reached by a scaling argument, holds exactly. At finite $K$ the method-of-moments constant $a(K) = \ln N - 1/(1 - \hat\alpha)$ approaches its limit slowly from above for $K \geq 7$ (Figure~\ref{fig:ll_constants}). From exact counts it is $1.319$ at $K = 6$, $1.200$ at $K = 15$ and $1.189$ at $K = 18$, and the li-model continues the descent to $1.150$ at $K = 100$ and $1.144$ at $K = 400$. The theorem derives these limits. Pointwise it does not reproduce the 2009 prime fit: for $6 \leq K \leq 18$ the exact-count values lie above $1.10$. The fit takes its value from small $K$, where the pointwise values are $1.015$ at $K = 4$ and $0.859$ at $K = 5$ (open markers in Figure~\ref{fig:ll_constants}). Luque and Lacasa fitted $N = 10^4$ to $10^{11}$ \cite[Fig.~2(a) and Table~3]{luque2009first}. Over that range, $K = 4, \ldots, 11$, a least-squares fit of $1/(\ln N - a)$ to the method-of-moments values gives $a = 1.048$, inside $1.1 \pm 0.1$. The fit depends on where its range starts: over $K = 5, \ldots, 11$ it gives $1.092$, over $K = 6, \ldots, 11$ it gives $1.322$ and over $K = 3, \ldots, 11$ it gives $1.688$. Their zeros run from height $10^3$ to $10^7$ \cite[Fig.~2(b) and Table~4]{luque2009first}, and the same test can be made on actual zeros over that range. The method-of-moments values from actual zeros agree with the smooth count to within $2 \times 10^{-5}$ at $K = 6$ and $7$ (Figure~\ref{fig:ll_constants}, right). A fit over $K = 3, \ldots, 7$ gives $a = 2.962$, inside $2.92 \pm 0.05$, and a fit over $K = 4, \ldots, 7$ gives $2.983$, close to the limit. On the decade ranges of their Figure~2 and Tables~3--4, then, our least-squares fits to independently computed method-of-moments values fall inside the published uncertainty bands, while both limiting constants lie above the fitted centres.
+
+\begin{remark}[Primes Are GBL Only to First Order]\label{rem:gbl_first_order}
+With $\lambda = \ln N$, $c_d = -p_d'/\ln 10$ and~\eqref{eq:c2_identity}, the prime digit law at $N = 10^K$ reads
+\[
+\frac{\pi_d(N)}{\pi(N)} = \frac19 - \frac{p_d'}{\lambda} + \frac{p_d'' - p_d'}{\lambda^2} + O(\lambda^{-3}),
+\qquad
+p_d\Bigl(1 - \frac1\lambda - \frac{a}{\lambda^2}\Bigr) = \frac19 - \frac{p_d'}{\lambda} + \frac{p_d''/2 - a\,p_d'}{\lambda^2} + O(\lambda^{-3}).
+\]
+Like the zeros, the primes leave the uniform law along the tangent of the GBL curve, but they carry twice its curvature. No choice of $a$ makes the difference $(p_d''/2 - (1 - a)p_d')/\lambda^2$ vanish for all nine digits, because $(p_d'')_d$ is not proportional to $(p_d')_d$. The least-squares choice $a = 1 - \sum_d p_d' p_d''/(2\sum_d p_d'^2) = 1.216$, a limit as $\lambda \to \infty$ and not the finite-$K$ value of Figure~\ref{fig:ll_constants}, leaves a residual of $18\%$ of the norm of $(c_d^{(2)})_d$, and the method of moments, which weights digit $d$ by $d$, gives $1 - \kappa$. The constant therefore depends on the estimator, and a single parameter $\alpha$ summarizes the prime digit law faithfully to first order only.
+\end{remark}
+
+For every weighted estimator with $W_1 \neq 0$ the difference between the two constants is the same.
+
+\begin{corollary}[Estimator-free difference]\label{cor:ll_any_estimator}
+Let $w \in \mathbb{R}^9$ be fixed, with $W_1 = \sum_d w_d\, p_d' \neq 0$ (we call such an estimator nondegenerate), put $W_2 = \sum_d w_d\, p_d''$ and $\kappa_w = W_2/(2W_1)$, and define $\hat\alpha_w(N)$ near $\alpha = 1$ by $\sum_d w_d\, p_d(\hat\alpha_w) = \sum_d w_d\, \pi_d(N)/\pi(N)$, and $\hat\alpha_w^\zeta(T)$ in the same way with $N_d(T)/N(T)$. Then the conclusion of Theorem~\ref{thm:ll_constants}, at decade endpoints $N = T = 10^K$, holds with $a_p = 1 - \kappa_w$ and $a_\zeta = 1 + \ln 2\pi - \kappa_w$. In particular $a_\zeta - a_p = \ln 2\pi$ for every such estimator. The method of moments is $w_d = d$, with $\kappa_w = \kappa$.
+\end{corollary}
+
+\begin{proof}
+For the zeros, Proposition~\ref{prop:zero_law} gives $\sum_d w_d N_d(T)/N(T) = \sum_d w_d/9 + W_1/\Lambda_T$ up to $O(K \cdot 10^{-K})$. With $\hat\alpha_w^\zeta = 1 + \delta$ the defining equation reads $\delta W_1 + \delta^2 W_2/2 + O(\delta^3) = W_1/\Lambda_T$, so $\delta = 1/(\Lambda_T + \kappa_w) + O(\Lambda_T^{-3})$, and $\Lambda_T + \kappa_w = \ln T - (1 + \ln 2\pi - \kappa_w)$. For the primes, Remark~\ref{rem:gbl_first_order} gives $\sum_d w_d\, \pi_d(N)/\pi(N) = \sum_d w_d/9 - W_1/\lambda + (W_2 - W_1)/\lambda^2 + O(\lambda^{-3})$. With $\hat\alpha_w = 1 - \varepsilon$ and $\varepsilon = 1/\lambda + b/\lambda^2 + O(\lambda^{-3})$, the defining equation $-\varepsilon W_1 + \varepsilon^2 W_2/2 = -W_1/\lambda + (W_2 - W_1)/\lambda^2 + O(\lambda^{-3})$ gives $b = 1 - \kappa_w$. So $\varepsilon = 1/(\lambda - a_p) + O(\lambda^{-3})$ with $a_p = 1 - \kappa_w$.
+\end{proof}
+
+A least-squares fit has weights $p_d'(\hat\alpha)$, which equal $p_d'$ at this order, so it gives $a_p = 1.216$ (Remark~\ref{rem:gbl_first_order}) and $a_\zeta = a_p + \ln 2\pi$. The condition $W_1 \neq 0$ cannot be dropped: for suitable weights on the digits $1$ to $3$ with $W_1 = W_2 = 0$ no constant $a_\zeta$ exists (ESM Section~\esmSecLL).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_ll_constants.pdf}
+\caption{\textbf{The Luque--Lacasa constants.} Left: the method-of-moments constant $a(K) = \ln N - 1/(1 - \hat\alpha)$ for the primes at $N = 10^K$, from exact counts (points; open markers at $K = 4, 5$) and from the li-model (line), converging to $1 - \kappa$ (dashed). Right: the same constant for the zeta zeros, $a(K) = \ln T - 1/(\hat\alpha^\zeta - 1)$, from the smooth zero count (line) and from actual zeros for $3 \leq K \leq 7$ (points), converging to $1 + \ln 2\pi - \kappa$. Shaded bands: the fits of Luque and Lacasa with their stated uncertainties~\cite{luque2009first}.}
+\label{fig:ll_constants}
+\end{figure}
+
+
+
+%==================================================================
+\section{Discussion}
+\label{sec:discussion}
+%==================================================================
+
+\subsection{Open Problems}
+\label{sec:open_problems}
+
+The framework developed here raises questions at several levels of difficulty, and the problems that remain point toward deeper connections.
+
+\textit{Accessible problems} (graduate-level):
+\begin{enumerate}
+\item \textbf{An explicit two-scale band.} Corollary~\ref{cor:effective} uses only decade endpoints. Between them the remainder in Theorem~\ref{thm:prime_main} is $O(1/K^2)$ with an uncomputed constant. Can Dusart's inequalities~\cite{dusart2018explicit}, or the sharper explicit error terms of~\cite{platt2021error,broadbent2021sharper,johnston2023explicit}, give that constant uniformly in $\eta$, and so a certified band $P_d(\eta) + \Phi_d(\eta)/K \pm C/K^2$ for every $N \geq 10^{19}$?
+
+\medskip
+\textit{Deeper problems} (require new ideas):
+
+\item \textbf{The endpoint converse.} Does $G_d(10^K) \ll_\varepsilon 10^{-K(1/2 - \varepsilon)}$, for every $\varepsilon > 0$ and one digit $d$, imply the Riemann hypothesis? Proposition~\ref{prop:endpoint} reduces the question to excluding infinitely many off-line zeros whose real parts accumulate and whose points $10^{i\gamma}$ accumulate as well (ESM Section~\esmSecEndpoint).
+
+\item \textbf{Duality via the explicit formula.} Corollary~\ref{thm:duality} derives the sign reversal $c_d^{(\zeta)} = -c_d^{(p)}$ from the reciprocal counting-function structures of primes and zeros. Can this duality be recovered as a consequence of the explicit formula $\psi(x) = x - \sum_\rho x^\rho/\rho + \ldots$ directly, perhaps via a digit-resolved version?
+
+\medskip
+\textit{Extensions:}
+
+\item \textbf{$k$-digit extension and optimal detection base.} Extend the theory to $k$-digit blocks: what is the convergence rate for the first two digits of primes~\cite{balado2024general}? Separately, the tradeoff between per-digit signal $c_{1,b} \sim 1/b$ (ESM Proposition~\esmPropBiasScaling) and total variation $\mathrm{TV}(b)$ suggests an optimization problem for Benford testing across bases.
+
+\item \textbf{Dynamical systems connection.} Does the U-class convergence rate have a dynamical interpretation via mixing rates?
+\end{enumerate}
+
+\subsection{Limitations}
+
+Each result holds within stated limits. The two-scale theorem (Theorem~\ref{thm:prime_main}) is proved for primes; the analogous result for general U-class sequences would require tracking partial-decade contributions through the slowly varying function $L(x)$, which we leave to future work. The classification theorem (ESM Theorem~\esmThmClassification) holds under its stated hypotheses (equidistribution for B-class, regular variation for S-class, a slowly varying factor for U-class), its U-class limit is a limit at decade endpoints, and its S-class limit has the $\eta$-dependent form of part~(ii). The expansion of Theorem~\ref{thm:all_orders} diverges at decade endpoints (Proposition~\ref{prop:divergence}), and the constants in its fixed-order remainders are not computed; only the first-order step has an explicit constant (ESM Lemma~\esmLemModelTail). The Luque--Lacasa constants are limits: from exact counts the method-of-moments constant is $1.319$ at $K = 6$ and $1.189$ at $K = 18$, still above its limit $1.142$. The threshold $0.06$ in Corollary~\ref{cor:effective} is a convenient round number just above $c_1$. The paper quotes results of the companion paper~\cite{hyman2026leading}, which is a separate submission. The formulas cost almost nothing to evaluate: computing $P_d(\eta)$, $\Phi_d(\eta)$ or $c_d[\beta]$ takes a fixed number of arithmetic operations, independent of $N$.
+
+%------------------------------------------------------------------
+\subsection{Concluding Perspective}
+
+Primes are not failing to satisfy Benford's Law; at decade endpoints they are succeeding in reaching their proper destination: the uniform distribution. Between endpoints they follow a sawtooth in the significand $\eta$. Starting from the limit laws of Ohkubo and Strauch and the first-order term of Berger and Rahmatidehkordi, we have carried the expansion of the digit proportions to every order in closed form. It diverges at decade endpoints, with coefficients that grow like $n!/(\ln 10)^n$ (Theorem~\ref{thm:all_orders} and Proposition~\ref{prop:divergence}). What it leaves over is arithmetic. Square-root accuracy at every cutoff is equivalent to the Riemann hypothesis (Theorem~\ref{thm:rh}), and the bound $0.06/K$ holds from $K = 15$ on with no hypothesis. The second step of the same expansion yields the limits of the constants that Luque and Lacasa fitted for primes and for zeta zeros, and the exact difference $\ln 2\pi$ between them (Theorem~\ref{thm:ll_constants}). Nearly fifty years after Diaconis showed that primes depart from Benford, the expansion of their digit proportions is known in closed form at every order.
+
+\section*{Acknowledgments}
+%------------------------------------------------------------------
+
+The author thanks Arno Berger and Theodore Hill for foundational work on Benford's law that shaped this investigation, and colleagues at Tulane University for helpful discussions. He thanks Arno Berger for sending the final version of~\cite{berger2025primes}.
+
+%------------------------------------------------------------------
+\section*{Author Contributions}
+%------------------------------------------------------------------
+
+J.M.H.: conceptualization, methodology, formal analysis, software, writing--original draft, writing--review and editing, visualization.
+
+%------------------------------------------------------------------
+\section*{Competing Interests}
+%------------------------------------------------------------------
+
+The author declares no competing interests.
+
+%------------------------------------------------------------------
+\section*{Ethics Statement}
+%------------------------------------------------------------------
+
+This work did not require ethical approval. No human subjects, animals, or sensitive data were involved.
+
+%------------------------------------------------------------------
+\section*{Use of AI Technologies}
+%------------------------------------------------------------------
+
+During this work (November 2025 to November 2026), the author primarily used Claude (Anthropic; Opus models 5.1--5.5). Claude wrote and ran the Python code for the exact counts, interval certificates, tables and figures; all of this code is deposited, and no figure was made by an image-generating model. It searched the literature, checked citations against the sources, and drafted and substantively edited text, which the author checked and revised. Several results began as proposals and proof sketches in AI reviews. The author and Claude wrote the proofs given here for these and the other results. Claude checked them by computation and interval arithmetic where possible. ChatGPT (OpenAI; GPT 6.2), Gemini (Google; Neon), DeepSeek, Kimi (Moonshot AI; K3.1), GLM (Zhipu AI; GLM model) and Grok (xAI; 4.7) reviewed the manuscript independently in separate conversations and cross-checked literature claims. The author directed the work, made all decisions about what to state, prove and include, checked the mathematics and the computations, and takes full responsibility for the article. Records of the verification steps and outputs are deposited with the code.
+
+%------------------------------------------------------------------
+\section*{Funding}
+%------------------------------------------------------------------
+
+No external funding was received for this research.
+
+%------------------------------------------------------------------
+\section*{Data Accessibility}
+%------------------------------------------------------------------
+
+The code (Python~3.10+) and data behind every table and figure are available at:
+\begin{itemize}[nosep]
+\item GitHub: \url{https://github.com/machyman/hyman2026closed}
+\item Zenodo: archived release, DOI [to be inserted at submission]
+\end{itemize}
+Closed-form constants and GBL probabilities use only the Python standard library (\texttt{math}, \texttt{json}). The li-model, the coefficients of Theorem~\ref{thm:all_orders}, the constants of Theorems~\ref{thm:rh} and~\ref{thm:ll_constants} and the model values behind Corollary~\ref{cor:effective} are computed with \texttt{mpmath} at 40 to 50 significant digits (\texttt{asymptotics.py}, \texttt{rh\_constants.py}, \texttt{ll\_constants\_s12.py}, \texttt{e1\_offendpoint.py}); the identity $a_p = 1 - \kappa$ is checked symbolically with \texttt{sympy}. The model values behind Corollary~\ref{cor:effective} are certified in interval arithmetic (\texttt{cor32\_certificate.py}), and so are the Dusart enclosures for $K = 19$ and $22 \leq K \leq 10^4$ (\texttt{cor32\_dusart\_certificate.py}). The identity with Berger and Rahmatidehkordi's $g_2$ is checked in closed form at 60 digits (\texttt{berger\_g2\_check.py}), and the coefficient asymptotics of Proposition~\ref{prop:divergence} with incomplete Gamma functions (\texttt{coeff\_asymptotics.py}). The finite-range fits of Section~\ref{sec:luque_lacasa}, with the zeros counted by \texttt{mpmath.nzeros}, are in \texttt{ll\_fits\_s34.py}, and the singular weights after Corollary~\ref{cor:ll_any_estimator} in \texttt{check\_singular.py} and \texttt{check\_singular2.py}. The exact counts up to $10^{12}$, the constants of Theorem~\ref{thm:rh} and the coefficients for $n \leq 4$ are recomputed by \texttt{s13\_crosschecks.py}, which uses \texttt{sympy.primepi}. Package versions are pinned in \texttt{requirements.txt}. The repository README lists each deposited output with the script and inputs that produce it, and the driver \texttt{regen\_all.sh} runs every generator in turn and logs the result. A second program written independently (\texttt{s13\_crosschecks.py}) reproduces the exact counts to $10^{12}$ with \texttt{sympy}, the constants of Theorem~\ref{thm:rh}, the coefficients of Theorem~\ref{thm:all_orders} through fourth order and the constants of ESM Lemma~\esmLemModelTail. Exact prime counts $\pi(d \cdot 10^k)$ at every digit boundary up to $9 \cdot 10^{18}$ were computed with the \texttt{primecount} library (Python binding \texttt{primecountpy}~0.2.1). Figure~\ref{fig:expansion} and ESM Figure~\esmFigRHGap{} are generated by \texttt{make\_figs\_s12.py}, Figure~\ref{fig:ll_constants} by \texttt{make\_fig\_ll\_s34.py} from the outputs of \texttt{ll\_constants\_s12.py} and \texttt{ll\_fits\_s34.py}, Figure~\ref{fig:sawtooth} by \texttt{fig\_Pd\_sawtooth.py} and Figure~\ref{fig:sawtooth_exact} by \texttt{fig\_sawtooth\_exact.py}, all with \texttt{matplotlib}; the coordinates of Figure~\ref{fig:hero}(a) come from \texttt{hero\_coords.py}.
+No primary experimental data were collected. The exact counts (\texttt{exact\_counts.json}) are in the same repository, with the records of the verification steps and their outputs: the interval certificates, the outputs of the second program and the claim map. The decade-endpoint tables are built from them by \texttt{tables\_v1\_1\_0.py}; the values between decade endpoints (Table~\ref{tab:two_scale_validation} and Figure~\ref{fig:sawtooth_exact}) come from \texttt{two\_scale\_check.py}, which calls \texttt{primecount} directly, and \texttt{fig\_sawtooth\_exact.py}, which reads \texttt{exact\_counts.json}. Figure~\ref{fig:hero}(a) is drawn in the \LaTeX{} source from the output of \texttt{hero\_coords.py}. The gap ranges and the $R(x)$-model comparison of Section~\ref{sec:rh} come from \texttt{models\_gap.py} and \texttt{rmodel\_shift.py}. Scripts kept only as a record of earlier versions are marked as legacy in the repository and are not needed to regenerate any number or figure. No observed entry in any table is generated from the asymptotic formula; the prediction and fit columns are. The companion paper~\cite{hyman2026leading} extends the computation of digit counts to $N = 10^{20}$.
+
+%------------------------------------------------------------------
+% References
+%------------------------------------------------------------------
+\begingroup
+\footnotesize
+\bibliographystyle{plain}
+\bibliography{main}
+\endgroup
+
+\end{document}

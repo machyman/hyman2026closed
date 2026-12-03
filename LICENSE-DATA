@@ -1,0 +1,19 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 James M. Hyman
+
+The data and verification records in this repository (the folders data/ and
+records/) are licensed under the Creative Commons Attribution 4.0 International
+License. You may share and adapt them for any purpose, including commercially,
+provided you give appropriate credit, provide a link to the licence, and indicate
+if changes were made.
+
+Licence summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution: J. M. Hyman, data for "Leading Digits of Primes: Closed Forms
+to All Orders, Divergence and the Riemann Hypothesis", arXiv:2612.00674,
+https://github.com/machyman/hyman2026closed.
+
+The code is under the MIT licence in LICENSE. The manuscript in paper/ is covered
+by neither licence (see README.md).

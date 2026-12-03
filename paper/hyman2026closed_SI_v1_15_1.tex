@@ -1,0 +1,1639 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, decorations.pathreplacing}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Custom commands
+\newcommand{\GBL}{\mathrm{GBL}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+% Main-paper numbers used in this supplement. The two files compile separately, so the
+% numbers are hard-coded here and checked against main.aux at build time:
+%   python3 check_esm_refs.py --main esm.tex --aux main.aux --tag "main label"
+\newcommand{\mainThmTwoScale}{2.1}%      main label: thm:prime_main
+\newcommand{\mainCorConstants}{2.2}%     main label: cor:constants
+\newcommand{\mainPropSecondOrder}{2.4}%  main label: prop:second_order
+\newcommand{\mainThmAllOrders}{2.5}%     main label: thm:all_orders
+\newcommand{\mainEqRecursion}{7}%        main label: eq:recursion
+\newcommand{\mainDefGBL}{2.7}%           main label: def:gbl
+\newcommand{\mainPropDivergence}{2.6}%   main label: prop:divergence
+\newcommand{\mainEqRHBound}{8}%          main label: eq:rh_bound
+\newcommand{\mainSecRH}{3}%              main label: sec:rh
+\newcommand{\mainSecLL}{5.3}%             main label: sec:luque_lacasa
+\newcommand{\mainFigLL}{5}%              main label: fig:ll_constants
+\newcommand{\mainThmRH}{3.1}%            main label: thm:rh
+\newcommand{\mainCorEffective}{3.2}%     main label: cor:effective
+\newcommand{\mainPropEndpoint}{3.3}%      main label: prop:endpoint
+\newcommand{\mainThmLL}{5.4}%             main label: thm:ll_constants
+
+\newcommand{\mainThmUniversality}{5.1}%  main label: thm:universality
+\newcommand{\mainSecDiscussion}{6}%    main label: sec:discussion
+\newcommand{\mainCorDuality}{5.3}%       main label: thm:duality
+\newcommand{\mainTabDiscovery}{2}%      main label: tab:discovery
+\newcommand{\mainTabConstants}{5}%      main label: tab:constants
+\newcommand{\mainFigHero}{1}%           main label: fig:hero
+\newcommand{\mainCorLLAny}{5.6}%        main label: cor:ll_any_estimator
+\newcommand{\mainPropZeroLaw}{5.2}%      main label: prop:zero_law
+
+
+\title{Electronic Supplementary Material\\[0.5em]
+\large Leading Digits of Primes: Closed Forms to All Orders, Divergence and the Riemann Hypothesis}
+\author{James M.\ Hyman\\
+Department of Mathematics, Tulane University}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+\section*{Notation}
+
+Throughout, $\GBL(\alpha)$ denotes the Generalized Benford Law with parameter $\alpha \in \mathbb{R}$, defined in the main paper (Definition~\mainDefGBL): the leading digit probabilities are $p_d(\alpha) = [(d+1)^\alpha - d^\alpha]/(10^\alpha - 1)$, with $\alpha = 0$ recovering Benford's Law and $\alpha = 1$ giving the uniform distribution. Section~\ref{sec:esm_moved} states the B/S/U classification (Theorem~\ref{thm:classification}).
+% Switch to appendix-style numbering for technical proofs
+\appendix
+\renewcommand{\thesubsection}{\thesection\arabic{subsection}}
+\section{Technical Proofs}
+\label{sec:esm_proofs}
+%==============================================================================
+
+This section contains complete proofs of the lemmas and theorems stated in the main paper.
+
+\subsection{Proof of Lemma A.1 (PNT with Two-Term Asymptotic)}
+
+\begin{lemma}[Two-Term PNT Across Digit Intervals]
+\label{lem:esm_pnt}
+For $x \geq 599$ and $d \in \{1, \ldots, 10\}$, the prime counting function satisfies
+\[
+\pi(d \cdot x) = \frac{d \cdot x}{\log(d \cdot x)} + \frac{d \cdot x}{(\log(d \cdot x))^2} + E_d^{(2)}(x),
+\]
+where the second-order error term satisfies $0 \leq E_d^{(2)}(x) \leq C_0 \cdot dx / (\log(dx))^3$ uniformly in $d$, with $C_0 = 4$.
+\end{lemma}
+
+\begin{proof}
+It suffices to show $0 \leq \pi(y) - y/\lambda  - y/\lambda ^2 \leq 4y/\lambda ^3$ for every $y \geq 599$, where $\lambda  = \log y$, and then to put $y = dx$. Dusart~\cite[Corollary~5.2]{dusart2018explicit} proves
+\[
+\pi(y) \geq \frac{y}{\lambda}\Bigl(1 + \frac{1}{\lambda}\Bigr) \quad (y \geq 599), \qquad \pi(y) \leq \frac{y}{\lambda}\Bigl(1 + \frac{1}{\lambda} + \frac{2.53816}{\lambda^2}\Bigr) \quad (y > 1).
+\]
+The lower bound gives $E \geq 0$, and the upper bound gives $E \leq 2.53816\,y/\lambda ^3 \leq 4y/\lambda ^3$.
+
+\end{proof}
+
+\subsection{Proof of Lemma A.2 (Digit Interval Counting)}
+
+\begin{lemma}[Digit Interval Counting]
+\label{lem:esm_digit}
+Let $\pi_{k,d} = \pi((d+1) \cdot 10^k) - \pi(d \cdot 10^k)$ denote the count of primes with exactly $k+1$ digits and leading digit $d$. For $k \geq 3$ (i.e., primes with four or more digits),
+\[
+\pi_{k,d} = \frac{10^k}{k \log 10}\left(1 + \frac{1 - \mathcal{A}_d}{k \log 10}\right) + O\!\left(\frac{10^k}{k^3}\right),
+\]
+where $\mathcal{A}_d = (d+1)\log(d+1) - d \log d$ and the implied constant is uniform in $d$. The $d$-independent term $10^k/(k\log 10)^2$ comes from the second-order PNT. In the digit proportion $\pi_{k,d}/\sum_{d'}\pi_{k,d'}$ it cancels to first order and shifts the proportion only at order $1/k^2$.
+\end{lemma}
+
+\begin{proof}
+From Lemma A.1 (two-term PNT), we write
+\[
+\pi_{k,d} = \left[ \frac{(d+1) \cdot 10^k}{\Lambda_{k,d+1}} + \frac{(d+1) \cdot 10^k}{\Lambda_{k,d+1}^2} + E^{(2)}_{d+1}(10^k) \right] - \left[ \frac{d \cdot 10^k}{\Lambda_{k,d}} + \frac{d \cdot 10^k}{\Lambda_{k,d}^2} + E^{(2)}_d(10^k) \right],
+\]
+where $\Lambda_{k,m} := \log(m \cdot 10^k) = k \log 10 + \log m$.
+
+\textbf{Error terms.}
+By Lemma A.1, $|E^{(2)}_{d+1}(10^k)| + |E^{(2)}_d(10^k)| \leq C_0 \cdot (2d+1) \cdot 10^k / (k \log 10)^3$. Since $2d+1 \leq 19$ for $d \leq 9$, this gives an $O(10^k/k^3)$ contribution.
+
+\textbf{Main terms: first order.}
+Expanding $\Lambda_{k,m}^{-1} = (k\log 10)^{-1}(1 + \log m/(k\log 10))^{-1}$:
+\[
+\frac{1}{\Lambda_{k,m}} = \frac{1}{k \log 10} - \frac{\log m}{(k \log 10)^2} + O(k^{-3}).
+\]
+Thus the first-order main terms contribute
+\[
+\frac{10^k}{k \log 10} - \frac{[(d+1)\log(d+1) - d\log d] \cdot 10^k}{(k \log 10)^2} + O\!\left(\frac{10^k}{k^3}\right).
+\]
+
+\textbf{Main terms: second order.}
+Expanding $\Lambda_{k,m}^{-2} = (k\log 10)^{-2}(1 + \log m/(k\log 10))^{-2}$:
+\[
+\frac{m \cdot 10^k}{\Lambda_{k,m}^2} = \frac{m \cdot 10^k}{(k \log 10)^2} + O\!\left(\frac{10^k}{k^3}\right).
+\]
+The second-order PNT terms therefore contribute
+\[
+\frac{(d+1) \cdot 10^k}{(k\log 10)^2} - \frac{d \cdot 10^k}{(k\log 10)^2} + O\!\left(\frac{10^k}{k^3}\right) = \frac{10^k}{(k\log 10)^2} + O\!\left(\frac{10^k}{k^3}\right).
+\]
+This $10^k/(k\log 10)^2$ term is \emph{independent of $d$}. Adding a common amount $h$ to each of nine counts $x_d$ with total $s$ changes $x_d/s$ to $(x_d + h)/(s + 9h)$, a change of $h(s - 9x_d)/(s(s + 9h))$. Here $s - 9x_d = O(10^k/k^2)$ and $h/s = O(1/k)$, so the change is $O(1/k^2)$: the term cancels to first order and does not affect the digit constants $c_d$.
+
+\textbf{Combining.}
+The first-order expansion and PNT error terms each contribute $O(10^k/k^3)$. Adding the second-order term $10^k/(k\log 10)^2$ to the first-order main term gives the stated form.
+\end{proof}
+
+\subsection{Boundary Term Analysis (Lemma A.3)}
+
+For general $N$ the partial-decade boundary contribution does not reduce to $O(1/(\log N)^2)$ after normalization. As the two-scale theorem (Theorem~\mainThmTwoScale{} of the main paper) makes precise, the partial decade produces an $O(1)$ significand-dependent contribution $P_d(\eta)$ that dominates digit proportions between decade endpoints.
+
+\begin{lemma}[Boundary Term Structure]\label{lem:esm_boundary}
+Let $N \geq 10$, let $K = \lfloor \log_{10} N \rfloor \geq 1$, write $N = \eta \cdot 10^K$ with $\eta \in [1,10)$, and let $m = \lfloor \eta \rfloor$, $f = \eta - m$. (For $K \geq 1$ every grid point $d \cdot 10^K$ is composite, so the counts below do not depend on whether interval endpoints are included.) Let $\pi_{K,d}^*$ denote the count of primes with leading digit $d$ in $[d \cdot 10^K, \min((d+1) \cdot 10^K, N)]$. Then:
+\begin{enumerate}
+\item $\sum_{d=1}^{9} \pi_{K,d}^* = \pi(N) - \pi(10^K)$.
+\item For $d < m$, $\pi_{K,d}^* = \pi_{K,d}$ (a complete digit interval).
+\item For $d = m$, $\pi_{K,m}^* = \pi(N) - \pi(m \cdot 10^K)$ (a partial digit interval).
+\item For $d > m$, $\pi_{K,d}^* = 0$.
+\item For $K \geq 3$ (so that Lemma~\ref{lem:esm_digit} applies), uniformly in $\eta$, $\pi^*_{K,d}/\pi(N) = g_d(\eta)/\eta + O(1/K)$ with $g_d = \mathbf{1}(d < m) + f\,\mathbf{1}(d = m)$. This term is $O(1)$; it is zero when the digit interval is empty and is not bounded by $O(1/K^2)$ uniformly in $d$ and $\eta$. Together with the complete decades, which contribute $1/(9\eta)$, it makes up the leading-order significand-dependent component $P_d(\eta)$ of Theorem~\mainThmTwoScale{} of the main paper.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Items (1)--(4) follow directly from the definitions and the decomposition $N = \eta \cdot 10^K$.
+
+\textbf{Decomposition.} Write $m = \lfloor \eta \rfloor$ and $f = \eta - m$. For $d < m$, the full interval $[d \cdot 10^K, (d+1) \cdot 10^K)$ lies within $[10^K, N]$, so $\pi_{K,d}^* = \pi_{K,d}$. For $d = m$, the interval is truncated at $N = (m+f) \cdot 10^K$, giving $\pi_{K,m}^* = \pi(N) - \pi(m \cdot 10^K)$. For $d > m$, $\pi_{K,d}^* = 0$.
+
+\textbf{Complete intervals within the boundary decade.}
+For $d < m$, Lemma~\ref{lem:esm_digit} gives
+\[
+\pi_{K,d} = \frac{10^K}{K \log 10}\left(1 + \frac{1 - A_d}{K \log 10}\right) + O\!\left(\frac{10^K}{K^3}\right).
+\]
+
+\textbf{Partial interval.}
+By the prime number theorem, $\pi(N) - \pi(m \cdot 10^K) = f \cdot 10^K / (K \log 10) + O(10^K / K^2)$, since $\log(m \cdot 10^K) = K \log 10 + \log m = K\log 10 + O(1)$ for bounded $m$.
+
+\textbf{Significance of the boundary term.}
+The total boundary count is $\pi(N) - \pi(10^K) = (\eta - 1) \cdot 10^K / (K \log 10) + O(10^K / K^2)$. After normalization by $\pi(N) \sim N/(K\log 10) = \eta \cdot 10^K/(K\log 10)$, the boundary decade constitutes a fraction $(\eta - 1)/\eta + O(1/K)$ of all primes up to $N$.
+
+\textbf{Why the boundary term is $O(1)$, not $O(1/K^2)$.} Consider the worst case $\eta \to 2^-$ ($m = 1$, $f \to 1$). Only digit $d = 1$ appears in the boundary decade. The boundary contribution to the digit-1 proportion is
+\[
+\frac{\pi_{K,1}^*}{\pi(N)} = \frac{\pi(N) - \pi(10^K)}{\pi(N)} = 1 - \frac{1}{\eta} + O\!\left(\frac{1}{K}\right) \approx \frac{1}{2}.
+\]
+This is a bounded $O(1)$ quantity that does \emph{not} vanish as $K \to \infty$. This is the significand effect captured by $P_d(\eta)$ in the two-scale theorem. At decade endpoints ($\eta = 1$), the boundary decade is empty ($\pi_{K,d}^* = 0$ for all $d$) and the issue does not arise, which is why the decade-endpoint asymptotic $1/9 + c_d/K$ holds without a significand correction.
+
+\textbf{Connection to the two-scale theorem.} The leading term $P_d(\eta)$ in Theorem~\mainThmTwoScale{} of the main paper arises from the geometric-weighted sum of complete digit intervals in decades $0, 1, \ldots, K-1$ together with the partial contributions in decade $K$. The piecewise-smooth structure of $P_d(\eta)$ (with breakpoints at integer $\eta$) reflects exactly the transition from complete to partial digit intervals described in items (2)--(4) above. The correction term $\Phi_d(\eta)/K$ is the first analytic correction: it comes from the logarithmic integral, not from the arithmetic remainder $G_d$ of the main paper.
+\end{proof}
+
+\subsection{Proof of Corollary~\mainCorConstants{} (Decade-Endpoint Constants)}
+\label{sec:esm_proof_corollary}
+
+\begin{corollary}[Decade-Endpoint Constants]
+At decade endpoints $N = 10^K$,
+\[
+\frac{\pi_d(10^K)}{\pi(10^K)} = \frac{1}{9} + \frac{c_d}{K} + O\!\left(\frac{1}{K^2}\right),
+\]
+where
+\[
+c_d = \frac{1}{9}\left(\frac{10}{9} - \frac{\mathcal{A}_d}{\ln 10}\right) = \frac{1}{9}\left(\frac{10}{9} - (d+1)\log_{10}(d+1) + d\log_{10} d\right), \qquad \sum_{d=1}^{9} c_d = 0.
+\]
+\end{corollary}
+
+\begin{proof}
+This is the case $\eta = 1$ of Theorem~\mainThmTwoScale\ of the main paper. In the proof of Section~\ref{sec:esm_two_scale}, take $\eta = 1$. The partial decade is then empty, Steps 1 to 4 give the digit fraction $r_{k,d} = 1/9 + c_d/k + O(1/k^2)$ of each complete decade, and Step 5 averages these with the weights $w_k = 10^k/k\,(1 + O(1/k))$. Summing over $d$ and using $\sum_d \mathcal{A}_d = 10\ln 10$ gives $\sum_d c_d = 0$. The partial-decade counts $\pi_{K,d}^*$ of Lemma~\ref{lem:esm_boundary} vanish at $\eta = 1$; between decade endpoints they produce $P_d(\eta)$.
+\end{proof}
+
+\subsection{Full Proof of Universality of Digit Corrections}
+\label{sec:esm_proof_universality}
+
+\begin{theorem}[Universality of Digit Corrections]
+Let $\{a_n\}$ be a sequence whose counting function satisfies
+\[
+A(x) = C\int_2^x \frac{dt}{(\log t)^\beta} + E_A(x), \qquad E_A(x) = o\!\left(\frac{x}{(\log x)^{\beta+1}}\right),
+\]
+for constants $C > 0$ and $\beta > 0$. Then at decade endpoints $N = 10^K$:
+\[
+\frac{A_d(N)}{A(N)} = \frac{1}{9} + \frac{\beta \cdot c_d}{K} + o\!\left(\frac{1}{K}\right),
+\]
+where $c_d$ are the prime constants from Corollary~\mainCorConstants. If $E_A(x) = O(x/(\log x)^{\beta+2})$, the remainder is $O(1/K^2)$.
+\end{theorem}
+
+\begin{proof}
+We follow Steps 1 to 5 of Section~\ref{sec:esm_two_scale}, replacing the two-term Prime Number Theorem with the general counting function hypothesis.
+
+\textbf{Step 1: Setup.}
+Let $K = \lfloor \log_{10} N \rfloor$ and $\Lambda_k = k \log 10$. For the digit interval $I_{k,d} = [d \cdot 10^k, (d+1) \cdot 10^k)$, define
+\[
+A_{k,d} := A((d+1) \cdot 10^k) - A(d \cdot 10^k).
+\]
+Since $A$ counts $(0, x]$, $A_{k,d}$ counts $(d \cdot 10^k, (d+1) \cdot 10^k]$ rather than $I_{k,d}$. The two differ by the jumps $J(x) = A(x) - A(x^-)$ at the two endpoints. The hypothesis $A(x) = M(x) + o(x/(\log x)^{\beta+1})$, applied at $x$ and just below it, gives $J(x) = o(x/(\log x)^{\beta+1})$, which is of the size of the error already allowed for each endpoint in Step~2. So the jumps change no order below, and for an integer sequence whose terms avoid the digit boundaries they vanish.
+
+\textbf{Step 2: The main term on a digit interval.}
+Write $A_{k,d} = M_{k,d} + E_A((d+1) \cdot 10^k) - E_A(d \cdot 10^k)$, where, after the substitution $t = 10^k u$,
+\[
+M_{k,d} := C\int_{d \cdot 10^k}^{(d+1) \cdot 10^k} \frac{dt}{(\log t)^\beta} = C\, 10^k \int_d^{d+1} \frac{du}{(\Lambda_k + \log u)^\beta}.
+\]
+
+\textbf{Step 3: Taylor expansion of the $\beta$-power.}
+Writing $\epsilon_u = \log u/\Lambda_k = O(1/k)$ for $u \in [1, 10]$:
+\begin{align}
+(\Lambda_k + \log u)^{-\beta} &= \Lambda_k^{-\beta}(1 + \epsilon_u)^{-\beta} \notag \\
+&= \Lambda_k^{-\beta}\left(1 - \beta \epsilon_u + \frac{\beta(\beta+1)}{2}\epsilon_u^2 + O(\epsilon_u^3)\right), \label{eq:univ_expand}
+\end{align}
+uniformly in $u$. The second-order and higher terms are $O(k^{-2})$, and the $\beta$ factor enters linearly at leading order.
+
+\textbf{Step 4: Integration and the error term.}
+Since $\int_d^{d+1} \log u\, du = (d+1)\log(d+1) - d\log d - 1 = \mathcal{A}_d - 1$,
+\[
+M_{k,d} = \frac{C\, 10^k}{\Lambda_k^\beta}\left(1 + \frac{\beta}{\Lambda_k} - \frac{\beta \mathcal{A}_d}{\Lambda_k}\right) + O\!\left(\frac{10^k}{k^{\beta+2}}\right),
+\]
+where $\mathcal{A}_d = (d+1)\log(d+1) - d\log d$ are the digit-interval constants of Corollary~\mainCorConstants. Both endpoints of $I_{k,d}$ are of size $10^k$, so the hypothesis on $E$ gives $A_{k,d} = M_{k,d} + o(10^k/k^{\beta+1})$, and $A_{k,d} = M_{k,d} + O(10^k/k^{\beta+2})$ under the stronger bound. To the order kept, the digit-independent term is a common factor $C(1 + \beta/\Lambda_k)$ of all nine intervals. Write $\tilde A_{k,d} = A_{k,d}/(C(1 + \beta/\Lambda_k))$, so that
+\[
+\tilde A_{k,d} = \frac{10^k}{\Lambda_k^\beta}\left(1 - \frac{\beta \mathcal{A}_d}{\Lambda_k}\right) + O\!\left(\frac{10^k}{k^{\beta+2}}\right) + o\!\left(\frac{10^k}{k^{\beta+1}}\right).
+\]
+Within decade $k$ the proportions $\tilde A_{k,d}/\sum_{d'} \tilde A_{k,d'}$ and $A_{k,d}/\sum_{d'} A_{k,d'}$ are equal. In Step~5, $\delta_k$ denotes an error that is $O(k^{-2}) + o(k^{-1})$ in general and $O(k^{-2})$ under the stronger bound; its value may change from line to line.
+
+\textbf{Step 5: Summation and normalization.}
+Summing over digits:
+\[
+\sum_{d=1}^{9} \tilde A_{k,d} = \frac{9 \cdot 10^k}{\Lambda_k^\beta}\left(1 - \frac{\beta \bar{\mathcal{A}}}{9\Lambda_k} + \delta_k\right),
+\]
+where $\bar{\mathcal{A}} = \sum_{d=1}^{9} \mathcal{A}_d = 10\log 10$. The proportion within decade $k$:
+\begin{align}
+\frac{A_{k,d}}{\sum_{d'} A_{k,d'}} = \frac{\tilde A_{k,d}}{\sum_{d'} \tilde A_{k,d'}} &= \frac{1 - \beta \mathcal{A}_d/\Lambda_k + \delta_k}{9 - \beta\bar{\mathcal{A}}/\Lambda_k + \delta_k} \notag \\
+&= \frac{1}{9}\left(1 - \frac{\beta \mathcal{A}_d}{\Lambda_k} + \frac{\beta\bar{\mathcal{A}}}{9\Lambda_k} + \delta_k\right) \notag \\
+&= \frac{1}{9} + \frac{\beta}{9\Lambda_k}\left(\frac{\bar{\mathcal{A}}}{9} - \mathcal{A}_d\right) + \delta_k.
+\end{align}
+The term in parentheses is $\frac{10\log 10}{9} - \mathcal{A}_d = \frac{10}{9}\log 10 - \mathcal{A}_d$, which after division by $\log 10$ gives $\frac{10}{9} - \mathcal{A}_d/\log 10 = 9c_d$ (the same expression defining $c_d$ in Corollary~\mainCorConstants). Therefore:
+\[
+\frac{A_{k,d}}{\sum_{d'} A_{k,d'}} = \frac{1}{9} + \frac{\beta \cdot c_d}{k} + \delta_k.
+\]
+
+\textbf{Step 6: Cumulative average.}
+The cumulative proportion is the average of the within-decade proportions weighted by the true decade totals $A_k = \sum_d A_{k,d} = 9C\, 10^k \Lambda_k^{-\beta}(1 + O(1/k))$. Lemma~\ref{lem:geometric_avg} allows weights of the form $10^k k^{-\beta}(1 + O(1/k))$, so the largest decades dominate and the weighted average of $1/k$ is $1/K + O(1/K^2)$, with $K = \log_{10} N$. This yields:
+\[
+\frac{A_d(N)}{A(N)} = \frac{1}{9} + \frac{\beta \cdot c_d}{\log_{10} N} + O\!\left(\frac{1}{(\log_{10} N)^2}\right) + R_N.
+\]
+Here the $O$ term collects the $O(k^{-2})$ parts of $\delta_k$, and $R_N$ collects their $o(k^{-1})$ parts, which come from the error term. The decade errors $o(10^k/k^{\beta+1})$ sum to $o(10^K/K^{\beta+1})$, while $A(10^K) \asymp 10^K/K^\beta$, so $R_N = o(1/\log_{10} N)$; under the stronger bound $R_N = O(1/(\log_{10} N)^2)$. The universality is now manifest: the digit-dependent constants $\mathcal{A}_d$ are purely geometric (depending only on the base-10 digit intervals), while $\beta$ enters as a scalar multiplier through the expansion~\eqref{eq:univ_expand}. Within this class the correction shape $c_d$ is universal; only the amplitude depends on the sequence through $\beta$. The error hypothesis cannot be relaxed to $O(x/(\log x)^{\beta+1})$: the main paper gives a counterexample, and \texttt{s17\_checks.py} checks it and the theorem numerically.
+\end{proof}
+
+\subsection{Full Proof of Theorem~\ref{thm:uasymp_general} (General U-ASYMP)}
+\label{sec:esm_proof_uasymp}
+
+\begin{theorem}[U-ASYMP General Criterion]
+Let $(a_n)$ be a sequence of positive integers with counting function $A(x) = \#\{n : a_n \leq x\}$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item $A(x) \to \infty$ as $x \to \infty$,
+\item $A(x) = o(x)$ (zero natural density), and
+\item $A(x) \sim x/L(x)$ for some slowly varying function $L(x)$ with $L(x) \to \infty$.
+\end{enumerate}
+Then at decade endpoints $N = 10^K$ the leading digit distribution of $(a_n)$ converges to uniform.
+\end{theorem}
+
+\begin{proof}
+The proof generalizes the argument for primes using the key property of slowly varying functions.
+
+\textbf{Step 1: Decomposition by order of magnitude.}
+For $N \geq 10$, let $K = \lfloor \log_{10} N \rfloor$. Elements of $(a_n)$ in the interval $[10^k, 10^{k+1})$ have exactly $k+1$ decimal digits. Among these, elements with leading digit $d$ lie in the subinterval $I_{k,d} := [d \cdot 10^k, (d+1) \cdot 10^k)$.
+
+Define $A_{k,d} := A((d+1) \cdot 10^k) - A(d \cdot 10^k)$. It counts the elements in $(d \cdot 10^k, (d+1) \cdot 10^k]$ rather than $I_{k,d}$. The two counts differ by at most two jumps of $A$, and these are $o(A(10^k))$: $A$ is regularly varying of index~1, so $A(x) - A(x^-) \leq A(x(1+\epsilon)) - A(x(1-\epsilon)) \sim 2\epsilon A(x)$ for every $\epsilon > 0$. This does not affect the asymptotics below.
+
+\textbf{Step 2: Counting in digit intervals.}
+Since $A(x) \sim x/L(x)$, for the interval $I_{k,d}$:
+\begin{align}
+A_{k,d} &= A((d+1) \cdot 10^k) - A(d \cdot 10^k) \notag \\
+&= \frac{(d+1) \cdot 10^k}{L((d+1) \cdot 10^k)} - \frac{d \cdot 10^k}{L(d \cdot 10^k)} + o\left(\frac{10^k}{L(10^k)}\right).
+\end{align}
+
+\textbf{Step 3: Application of the slowly varying property.}
+The key observation is that for a slowly varying function $L$ and any fixed $t > 0$:
+\[
+\frac{L(t \cdot 10^k)}{L(10^k)} \to 1 \quad \text{as } k \to \infty.
+\]
+By the uniform convergence theorem for slowly varying functions, this convergence is uniform for $t$ in any compact interval $[1, 10]$. In particular, for $d \in \{1, \ldots, 9\}$:
+\[
+L(d \cdot 10^k) = L(10^k) \cdot \left(1 + o(1)\right) \quad \text{as } k \to \infty.
+\]
+
+Substituting:
+\begin{align*}
+A_{k,d} &= \frac{(d+1) \cdot 10^k}{L(10^k)(1 + o(1))} - \frac{d \cdot 10^k}{L(10^k)(1 + o(1))} + o\left(\frac{10^k}{L(10^k)}\right) \\
+&= \frac{10^k}{L(10^k)} \left[(d+1) - d + o(1)\right] \\
+&= \frac{10^k}{L(10^k)} \left(1 + o(1)\right).
+\end{align*}
+
+This is the key: the slowly varying property ensures that $A_{k,d}$ is asymptotically \emph{independent of $d$}.
+
+\textbf{Step 4: Digit proportions.}
+The proportion with leading digit $d$ among $(k+1)$-digit elements is
+\[
+\frac{A_{k,d}}{A(10^{k+1}) - A(10^k)} = \frac{1 + o(1)}{9(1 + o(1))} = \frac{1}{9} + o(1) \quad \text{as } k \to \infty.
+\]
+
+\textbf{Step 5: Cumulative proportion.}
+Since the proportion approaches $1/9$ for each order of magnitude, and the contribution from the largest order dominates, the weighted average converges:
+\[
+\frac{A_d(10^K)}{A(10^K)} \to \frac{1}{9} \quad \text{as } K \to \infty. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The proof above establishes convergence to uniformity but gives no rate, and no rate holds for general slowly varying $L$: the convergence $L(tx)/L(x) \to 1$ can be arbitrarily slow (Remark~\ref{rem:uasymp_rates}). For the subfamily of the Universality Theorem the rate is $O(1/\log_{10} N)$ with explicit constants.
+\end{remark}
+
+\subsection{Derivation of Second-Order Constants (Proposition~\mainPropSecondOrder)}
+
+\begin{proposition}[Second-Order Constants]\label{prop:esm_second_order}
+The second-order constants $c_d^{(2)}$ in the expansion $\pi_d(10^K)/\pi(10^K) = 1/9 + c_d/K + c_d^{(2)}/K^2 + O(1/K^3)$ are
+\[
+c_d^{(2)} = \frac{110}{729} + \frac{10 - 20\mathcal{A}_d}{81\ln 10} + \frac{\mathcal{Q}_d - \mathcal{A}_d}{9\ln^2 10},
+\]
+where $\mathcal{A}_d = (d+1)\ln(d+1) - d\ln d$ and $\mathcal{Q}_d = (d+1)\ln^2(d+1) - d\ln^2 d$. They satisfy $\sum_{d=1}^{9} c_d^{(2)} = 0$.
+\end{proposition}
+
+\begin{proof}
+Write $\ell  = \ln 10$ and let $I_d(x)$ be the integral of $1/\ln t$ over the points of $[2, x]$ with leading digit~$d$, and $I(x) = \sum_d I_d(x)$.
+
+\textbf{Step 1: Reduction to the logarithmic integral.} By the prime number theorem with the de la Vall\'ee Poussin error term, $\pi(x) = \mathrm{li}(x) + O(x e^{-c\sqrt{\ln x}})$. The count $\pi_d(10^K)$ is a signed sum of $\pi$ at the $2K$ points $d \cdot 10^k$ and $(d+1)\cdot 10^k$, $k < K$, plus $O(1)$. Hence $\pi_d(10^K) = I_d(10^K)\,(1 + O(e^{-c'\sqrt{K}}))$, and the same holds for $\pi(10^K)$. The relative error is smaller than every power of $1/K$, so $\pi_d/\pi$ and $I_d/I$ have the same expansion in powers of $1/K$.
+
+\textbf{Step 2: One decade.} For $k \geq 1$, substituting $t = s \cdot 10^k$,
+\[
+\int_{d\cdot 10^k}^{(d+1)\cdot 10^k} \frac{dt}{\ln t} = 10^k \int_d^{d+1} \frac{ds}{k\ell  + \ln s} = 10^k\left(\frac{m_{d,0}}{k\ell } - \frac{m_{d,1}}{(k\ell )^2} + \frac{m_{d,2}}{(k\ell )^3} + O(k^{-4})\right),
+\]
+with the log-moments $m_{d,j} = \int_d^{d+1} (\ln s)^j\,ds$, namely $m_{d,0} = 1$, $m_{d,1} = \mathcal{A}_d - 1$ and $m_{d,2} = \mathcal{Q}_d - 2\mathcal{A}_d + 2$. The $O(k^{-4})$ bound is uniform in $s \in [1, 10]$.
+
+\textbf{Step 3: Decade averaging.} Decades $k \leq K/2$ contribute $O(10^{-K/2})$ relative to the total. For the rest, put $k = K - i$ and expand $(K-i)^{-j} = K^{-j}\big(1 + ji/K + \tfrac{j(j+1)}{2} i^2/K^2 + \cdots\big)$. The sums $\sigma_r = \sum_{i \geq 1} i^r 10^{-i}$ are $\sigma_0 = 1/9$, $\sigma_1 = 10/81$ and $\sigma_2 = 110/729$, and the terms with $i > K/2$ are exponentially small. This gives
+\[
+\frac{I_d(10^K)}{10^K} = \frac{a_{d,1}}{K} + \frac{a_{d,2}}{K^2} + \frac{a_{d,3}}{K^3} + O(K^{-4}),
+\]
+where
+\[
+a_{d,1} = \frac{\sigma_0}{\ell}, \qquad a_{d,2} = \frac{\sigma_1}{\ell} - \frac{m_{d,1}\sigma_0}{\ell^2}, \qquad a_{d,3} = \frac{\sigma_2}{\ell} - \frac{2 m_{d,1}\sigma_1}{\ell^2} + \frac{m_{d,2}\sigma_0}{\ell^3}.
+\]
+The terms in $\sigma_1$ and $\sigma_2$ record that the decades are not equally weighted: decade $K-i$ carries weight $10^{-i}$ and sits at $\ln t \approx (K-i)\ell $.
+
+\textbf{Step 4: The ratio.} Sum over $d$ with $\sum_d \mathcal{A}_d = 10\ell $ and $\sum_d \mathcal{Q}_d = 10\ell ^2$ (both telescope) to get $T_n = \sum_d a_{d,n}$. Dividing the two series gives
+\[
+c_d^{(1)} = \ell \,(a_{d,2} - T_2/9), \qquad c_d^{(2)} = \ell \,\big(a_{d,3} - c_d^{(1)} T_2 - T_3/9\big),
+\]
+using $T_1 = 1/\ell $. The first is $c_d$ of Corollary~\mainCorConstants. Substituting the moments and the $\sigma_r$ into the second gives the stated closed form; the simplification was checked symbolically (\texttt{c2\_closed\_form.py}). Summing over $d$ gives $\sum_d c_d^{(2)} = 0$, since the proportions sum to~1 at every order.
+\end{proof}
+
+\textbf{Check against exact counts.} Table~\ref{tab:esm_verification} compares the one- and two-term expansions with exact counts to $10^{18}$. The two-term error falls roughly as $K^{-3}$, and the first-order error times $K^2$ approaches $c_1^{(2)} = 0.0469$ from above.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Second-order constants $c_d^{(2)}$.} These satisfy $\sum c_d^{(2)} = 0$ but are \emph{not} proportional to $c_d$. The sign of $c_d^{(2)}$ changes between $d = 3$ and $d = 4$, one digit earlier than for $c_d$: positive for $d = 1, 2, 3$ and negative for $d = 4, \ldots, 9$.}
+\label{tab:esm_cd2_values}
+\small
+\begin{tabular}{c|ccccccccc}
+\toprule
+$d$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+\midrule
+$c_d$ & $+.0566$ & $+.0313$ & $+.0149$ & $+.0027$ & $-.0070$ & $-.0151$ & $-.0220$ & $-.0280$ & $-.0334$ \\
+$c_d^{(2)}$ & $+.0469$ & $+.0155$ & $+.0014$ & $-.0059$ & $-.0098$ & $-.0117$ & $-.0124$ & $-.0123$ & $-.0117$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Proof of the Complete Expansion (Theorem~\mainThmAllOrders)}
+\label{sec:esm_all_orders}
+
+The proof replaces $\pi$ by $\operatorname{li}$ at a cost smaller than any power of $1/K$, expands the li-model decade by decade in powers of $1/K$, and divides the two series. Write $\ell = \ln 10$ and $N = \eta \cdot 10^K$ with $\eta \in [1, 10)$. The notation $m_{d,j}$, $\nu_{d,j}(\eta)$, $\sigma_r$, $a_{d,n}(\eta)$ and $T_n(\eta)$ is that of the main paper.
+
+\textbf{Step 1: Reduction to the li-model.} For $k \geq 1$ the points $d \cdot 10^k$ and $(d+1)\cdot 10^k$ are composite, so $\pi_d(N)$ is a signed sum of $\pi$ at the at most $2K + 2$ points $d \cdot 10^k$ and $\min((d+1)10^k, N)$ with $1 \leq k \leq K$, plus $O(1)$ from $[d, d+1)$. The li-model $I_d(N)$ is the same signed sum of $\operatorname{li}$, up to $O(1)$. The de la Vall\'ee Poussin bound is $\pi(x) - \operatorname{li}(x) \ll x e^{-c\sqrt{\ln x}}$, and its majorant $x e^{-c\sqrt{\ln x}}$ is eventually increasing in $x$, so every endpoint error is $\ll N e^{-c\sqrt{\ln N}}$. Since $I_d(N) \geq \int_{d\cdot 10^{K-1}}^{(d+1)10^{K-1}} dt/\ln t \geq N/(100\ln N)$ for every digit, and there are $O(K)$ endpoints, $\pi_d(N) = I_d(N)\bigl(1 + O(K^2 e^{-c\sqrt{\ln N}})\bigr)$, and the same holds for $\pi(N)$ and $I(N)$. Hence $\pi_d(N)/\pi(N) = \rho_d(N) + O(e^{-c'\sqrt{K}})$, which is smaller than every power of $1/K$.
+
+\textbf{Step 2: The numerator as a series in $1/K$.} Substituting $t = s \cdot 10^k$,
+\[
+\frac{I_d(N)}{10^K} = \sum_{k=1}^{K-1} 10^{k-K} \int_d^{d+1} \frac{ds}{k\ell + \ln s} + \int_{[d,d+1) \cap [1,\eta)} \frac{ds}{K\ell + \ln s} + O(10^{-K}).
+\]
+For $s \in [1, 10]$ and $k \geq 1$, put $x = \ln s/(k\ell)$, so that $0 \leq x \leq 1/k$. Then
+\[
+\frac{1}{k\ell + \ln s} = \frac{1}{k\ell}\sum_{j<M} (-x)^j + R, \qquad |R| \leq \frac{x^M}{k\ell} \leq \frac{\ell^M}{(k\ell)^{M+1}}.
+\]
+Integrating,
+\[
+\int_d^{d+1} \frac{ds}{k\ell + \ln s} = \sum_{j=0}^{M-1} \frac{(-1)^j m_{d,j}}{(k\ell)^{j+1}} + O(k^{-M-1}),
+\]
+and the partial-decade integral is the same with $k = K$ and $m_{d,j}$ replaced by $\nu_{d,j}(\eta)$; the bound is uniform in $\eta$ because $0 \leq \nu_{d,j}(\eta) \leq \ell ^j$. For the decade sums, write $k = K - i$. Decades with $i > K/2$ contribute $O(10^{-K/2})$. For $i \leq K/2$, Taylor's theorem gives $(K - i)^{-m} = K^{-m}\sum_{r<M} \binom{m+r-1}{r}(i/K)^r + O\bigl(2^{m+M} i^M K^{-m-M}\bigr)$. Multiplying by $10^{-i}$ and summing over $i$ gives
+\[
+\sum_{k=1}^{K-1} 10^{k-K} k^{-m} = \sum_{r=0}^{M-1} \binom{m+r-1}{r} \sigma_r\, K^{-m-r} + O(K^{-m-M}).
+\]
+The coefficient of $K^{-n}$ collects the pairs $(j, r)$ with $m = j+1$ and $j + 1 + r = n$. Since $\binom{j+r}{r} = \binom{n-1}{j}$, it is $\sum_{j<n}\binom{n-1}{j}(-1)^j m_{d,j}\sigma_{n-1-j}/\ell ^{j+1}$. With the partial-decade term $(-1)^{n-1}\nu_{d,n-1}(\eta)/\ell ^n$, this is $a_{d,n}(\eta)$. So $I_d(N)/10^K = \sum_{n=1}^{M} a_{d,n}(\eta) K^{-n} + O(K^{-M-1})$ uniformly in $\eta$, and summing over $d$ gives the same for $I(N)/10^K$ with $T_n(\eta)$.
+
+\textbf{Step 3: The ratio.} Since $\sum_d m_{d,0}\sigma_0 = 1$ and $\sum_d \nu_{d,0}(\eta) = \eta - 1$, the leading denominator coefficient is $T_1(\eta) = \eta/\ell \geq 1/\ell$. Apply Step~2 with $M + 1$ in place of $M$, so that numerator and denominator are known to $O(K^{-M-2})$. Both series start at order $K^{-1}$, and the denominator's leading coefficient is bounded away from zero, so after the common factor $K^{-1}$ is cancelled their quotient is the formal quotient with remainder $O(K^{-M-1})$, uniformly in $\eta$. Equating coefficients in $\bigl(\sum_n C_{d,n} K^{-n}\bigr)\bigl(\sum_n T_{n+1} K^{-n}\bigr) = \sum_n a_{d,n+1} K^{-n}$ gives the recursion~(\mainEqRecursion) of the main paper.
+
+\textbf{Step 4: The first two coefficients.} Let $g_d(\eta) = \nu_{d,0}(\eta)$, the length of $[d, d+1) \cap [1, \eta)$. Then $C_{d,0} = a_{d,1}/T_1 = (1/9 + g_d)/\eta = P_d(\eta)$. For $C_{d,1}$, the identities $\sum_d m_{d,1} = 10\ell  - 9$ and $\sum_d \nu_{d,1}(\eta) = \eta\ln\eta - \eta + 1$ give $T_2(\eta) = \eta(1 - \ln\eta)/\ell ^2$. Also $\ell \sigma_1 - m_{d,1}\sigma_0 = 1/9 + c_d \ell $, and $-\nu_{d,1}(\eta)$ equals $1 - \mathcal{A}_d$ when $d < m$, $f - \mathcal{B}(\eta)$ when $d = m$, and $0$ when $d > m$. Hence
+\[
+C_{d,1}(\eta) = \frac{\ell}{\eta}\bigl(a_{d,2} - P_d T_2\bigr) = \frac{1}{\eta \ell }\bigl(E_d - D_d(1 - \ln\eta)\bigr) = \Phi_d(\eta),
+\]
+with $D_d$ and $E_d$ as in the main paper's closed form of $\Phi_d$. At $\eta = 1$ all $\nu_{d,j}$ vanish, $T_1 = 1/\ell $, and the recursion reduces to $c_d^{(n)} = \ell \bigl(a_{d,n+1} - \sum_{j<n} c_d^{(j)} T_{n+1-j}\bigr)$, which gives $c_d$ and Proposition~\ref{prop:esm_second_order}. \qed
+
+\textbf{Numerical checks} (\texttt{e1\_offendpoint.py}). At $\eta = 1, 1.5, 2, 2.5, 3.7, 5, 7.3, 9.9$ the recursion reproduces $P_d$ and $\Phi_d$ to $1.5 \times 10^{-16}$ for every digit. At $\eta = 2.5$ and $\eta = 7.3$, against the li-model evaluated directly at $K = 20, 40, 80$, the residual after the $K^{-n}$ term has empirical order $n + 0.98$ to $n + 1.06$ for $n = 0, \ldots, 5$.
+
+\subsection{Proof of Theorem~\mainThmRH\ and Corollary~\mainCorEffective}
+\label{sec:esm_rh}
+
+The proof writes the error of the digit-$d$ count as a signed sum of $E = \pi - \operatorname{li}$ over the digit-interval endpoints below $N$, bounds that sum for (ii) by Schoenfeld's inequality and for (i) by the de la Vall\'ee Poussin bound, and for (iii) runs the argument backwards on blocks where the digit-$d$ count is constant or grows with $N$. Let $E(x) = \pi(x) - \operatorname{li}(x)$, with $\operatorname{li}$ the principal-value integral ($\operatorname{li}(2) = 1.0451\ldots$). Fix $N \geq 10^4$ and a digit $d$, and let $K = \lfloor \log_{10} N \rfloor$.
+
+\textbf{Decomposition.} Put $a_k = d \cdot 10^k$ and $b_k = \min((d+1)10^k, N)$. For $1 \leq k \leq K$ with $a_k < N$, the primes in $[a_k, b_k)$, together with $b_k$ when $b_k = N$, number $\pi(b_k) - \pi(a_k)$, because $a_k$ and $(d+1)10^k$ are composite. Hence
+\[
+\pi_d(N) - I_d(N) = \delta_d + \sum_{k} \bigl(E(b_k) - E(a_k)\bigr), \qquad \delta_d = \mathbf{1}(d \text{ prime}) - \int_{\max(d,2)}^{d+1} \frac{dt}{\ln t},
+\]
+and $\pi(N) - I(N) = E(N) + \operatorname{li}(2)$. With $\rho_d = I_d/I \in [0,1]$,
+\begin{equation}\label{eq:esm_G}
+G_d(N) = \frac{\bigl(\pi_d(N) - I_d(N)\bigr) - \rho_d(N)\bigl(\pi(N) - I(N)\bigr)}{\pi(N)}.
+\end{equation}
+
+\textbf{Part (i).} The de la Vall\'ee Poussin bound gives $|E(x)| \ll N e^{-c\sqrt{\ln N}}$ at each of the $O(K)$ points, and $\pi(N) \gg N/\ln N$. So $G_d(N) \ll K \ln N\, e^{-c\sqrt{\ln N}} \ll e^{-c'\sqrt{\ln N}}$.
+
+\textbf{Part (ii).} Assume the Riemann hypothesis. Schoenfeld~\cite[Corollary~1, eq.~(6.18)]{schoenfeld1976sharper} proved that then $|E(x)| < \sqrt{x}\,\ln x/(8\pi)$ for $x \geq 2657$. We bound the three ingredients of~\eqref{eq:esm_G}.
+
+\emph{Endpoints.} The two endpoints with $k = K$ are at most $N$. For $k = K - j$ with $j \geq 1$, $\sqrt{a_k} + \sqrt{b_k} \leq (\sqrt{d} + \sqrt{d+1})\, 10^{-j/2}\sqrt{N}$, since $10^K \leq N$. Summing the geometric series, the square roots of all endpoints add up to at most $S_d\sqrt{N}$ with
+\[
+S_d = 2 + \frac{\sqrt{d} + \sqrt{d+1}}{\sqrt{10} - 1} \leq S_9 = 4.850.
+\]
+Endpoints below $2657$ occur only for $k \leq 3$; we evaluate $|E|$ there exactly and add $|\delta_d|$, which gives the constant $B_d$ in Table~\ref{tab:esm_rh_constants}. (On $[2, 2657)$ one has $E < 0$ and $\sup|E| = 16.60$.) Therefore $|\pi_d(N) - I_d(N)| \leq B_d + S_d\sqrt{N}\ln N/(8\pi)$, and $|\pi(N) - I(N)| \leq \sqrt{N}\ln N/(8\pi) + \operatorname{li}(2)$.
+
+\emph{Denominator.} Integration by parts gives $\operatorname{li}(x) - x/\ln x - x/\ln^2 x = 2\int^x dt/\ln^3 t + \text{const}$, an increasing function; at $x = 10^4$ it equals $42.5 > 0$. So $\operatorname{li}(N) \geq N/\ln N + N/\ln^2 N$ for $N \geq 10^4$. Also $\sqrt{N} \geq \ln^3 N/(8\pi)$ for $N \geq 10^4$, because $\sqrt{x}/\ln^3 x$ increases for $\ln x > 6$ and the inequality holds at $10^4$ (with room $68.9$). Hence $\pi(N) \geq \operatorname{li}(N) - \sqrt{N}\ln N/(8\pi) \geq N/\ln N$.
+
+\emph{Collecting.} From~\eqref{eq:esm_G},
+\[
+|G_d(N)| \leq \frac{\ln N}{N}\Bigl(B_d + \operatorname{li}(2) + (S_d + 1)\frac{\sqrt{N}\ln N}{8\pi}\Bigr) \leq C_d\,\frac{(\ln N)^2}{\sqrt{N}}, \qquad C_d = \frac{S_d + 1}{8\pi} + \frac{B_d + \operatorname{li}(2)}{100\ln 10^4},
+\]
+using $\sqrt{N}\ln N \geq 100\ln 10^4$. Table~\ref{tab:esm_rh_constants} lists $C_d$; the largest is $C_9 = 0.2644 < 0.27$. \qed
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Constants in the proof of Theorem~\mainThmRH(ii)} (\texttt{rh\_constants.py}). $S_d$: endpoint square-root factor; $B_d$: exact contribution of the endpoints below $2657$ and of $[d, d+1)$; $C_d$: resulting constant.}
+\label{tab:esm_rh_constants}
+\small
+\begin{tabular}{c|ccccccccc}
+\toprule
+$d$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+\midrule
+$S_d$ & 3.117 & 3.455 & 3.726 & 3.959 & 4.167 & 4.356 & 4.532 & 4.696 & 4.850 \\
+$B_d$ & 34.81 & 27.38 & 20.81 & 22.19 & 23.29 & 25.60 & 25.83 & 26.30 & 28.13 \\
+$C_d$ & 0.2027 & 0.2081 & 0.2118 & 0.2225 & 0.2320 & 0.2421 & 0.2493 & 0.2563 & 0.2644 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Part (iii).} Suppose $|G_d(N)| \leq A N^{-b}$ for all real $N \geq 3$, with $0 < b \leq 1/2$. Let $q(N) = \pi(N)/I(N)$; by the Prime Number Theorem $q(N) \to 1$.
+
+\emph{Frozen blocks.} For $N \in [(d+1)10^K, d \cdot 10^{K+1}]$, no number in $[(d+1)10^K, N]$ has leading digit $d$ except possibly the composite endpoint $N = d \cdot 10^{K+1}$, so no new prime has leading digit $d$ and $\pi_d(N) = Y$ and $I_d(N) = Y'$ are constant. Here $Y' \geq \int_{d \cdot 10^K}^{(d+1)10^K} dt/\ln t \geq 10^K/((K+1)\ell )$. Since $N \leq d \cdot 10^{K+1} \leq 9 \cdot 10^{K+1}$, also $I(N) \leq I(9 \cdot 10^{K+1}) \leq (1 + o(1))\,9 \cdot 10^{K+1}/((K+1)\ell )$. So $Y'/I(N) \geq c_0 = 1/180$ for large $K$. Writing $Y/\pi - Y'/I = (Y'/I)(r/q - 1)$ with $r = Y/Y'$, the hypothesis gives $|r/q(N) - 1| \leq (A/c_0)M^{-b}$ on the block, where $M$ is its left end. So $q$ varies by $O(M^{-b})$ across the block.
+
+\emph{Growing blocks.} For $N \in [d \cdot 10^K, (d+1)10^K]$, every number in $[d \cdot 10^K, N]$ has leading digit $d$ except possibly the composite endpoint $N = (d+1)10^K$, so every new prime has leading digit $d$ and $Z = \pi(N) - \pi_d(N)$ and $Z' = I(N) - I_d(N)$ are constant, and $G_d(N) = Z'/I(N) - Z/\pi(N)$. Here $Z' \geq (8/9 - o(1))I(10^K)$ and $I(N) \leq (10 + o(1))I(10^K)$, so $Z'/I(N) \geq c_0$ for large $K$, and the same argument applies.
+
+\emph{Chaining.} The blocks tile $[d \cdot 10, \infty)$, consecutive blocks share an endpoint, and consecutive left ends $M_j$ satisfy $M_{j+1} \geq (10/9)M_j$. For $N$ in block $j$ and $N' > N$, $|q(N') - q(N)| \ll \sum_{i \geq j} M_i^{-b} \ll M_j^{-b} \ll N^{-b}$, using $N \leq M_{j+1} \leq 10 M_j$. So $q$ is Cauchy, its limit is $1$, and $|q(N) - 1| \ll N^{-b}$. Thus $\pi(x) - I(x) \ll x^{1-b}/\ln x$.
+
+\emph{Zeros.} Integrating by parts against $\ln t$, $\vartheta(x) - (x - 2) = (\pi - I)(x)\ln x - \int_2^x (\pi - I)(t)\,dt/t \ll x^{1-b}$, where $\vartheta(x) = \sum_{p \leq x}\ln p$. Since $\psi(x) - \vartheta(x) \ll \sqrt{x}\ln x$ and $b \leq 1/2$, $\psi(x) - x \ll x^{1-b}\ln x$. For $\operatorname{Re} s > 1$,
+\[
+-\frac{\zeta'(s)}{\zeta(s)} = \frac{s}{s-1} + s\int_1^\infty \bigl(\psi(x) - x\bigr)x^{-s-1}\,dx,
+\]
+and the integral converges absolutely and is analytic for $\operatorname{Re} s > 1 - b$. A zero of $\zeta$ in that half-plane would be a pole of $\zeta'/\zeta$ other than $s = 1$; there is none. \qed
+
+\textbf{Corollary~\mainCorEffective.} Exact counts give $K\max_d|\Delta_d(10^K)| = 0.0602352$ at $K = 14$ and $0.0599674$ at $K = 15$; every $K \leq 14$ fails and $15 \leq K \leq 18$ pass. The rest of the proof covers $19 \leq K \leq 26$ by Johnston's partial verification (\emph{Johnston route}), $27 \leq K \leq 10^4$ by Dusart's inequalities (\emph{Dusart certificate}) and $K > 10^4$ by Lemma~\ref{lem:esm_dusart_tail}. None of it uses the Riemann hypothesis. The Dusart certificate also covers $K = 19$ and $22 \leq K \leq 26$, a second check on those scales.
+
+\emph{Dusart certificate.} The script \texttt{cor32\_dusart\_\allowbreak certificate.py} encloses $\pi_d(10^K)$ and $\pi(10^K)$ in interval arithmetic, for $K = 19$ and for every $K$ from $22$ to $10^4$ (\texttt{mpmath}, 60 digits). At the boundaries $d \cdot 10^k \leq 9 \cdot 10^{18}$ it uses the exact counts; at every larger boundary it uses Dusart's inequalities~\cite[Thm.~5.1 and Cor.~5.2, eq.~(5.4)]{dusart2018explicit}
+\[
+\frac{x}{\ln x}\Bigl(1 + \frac{1}{\ln x} + \frac{2}{\ln^2 x}\Bigr) \leq \pi(x) \leq \frac{x}{\ln x}\Bigl(1 + \frac{1}{\ln x} + \frac{2.53816}{\ln^2 x}\Bigr),
+\]
+where the lower bound holds for $x \geq 88789$ and the upper for $x > 1$. For $k \geq 1$ both ends of each digit interval are composite, so its prime count is $\pi((d+1)10^k) - \pi(d \cdot 10^k)$, enclosed by the lower bound minus the upper and the upper minus the lower. The digit counts are accumulated decade by decade, and $\pi_d(10^K)/\pi(10^K) - 1/9$ is enclosed by interval division with a positive denominator. The certified upper bound for $K\max_d|\Delta_d(10^K)|$ is $0.05937$ at $K = 19$; on $22 \leq K \leq 10^4$ it is largest at $K = 22$, where it is $0.059934$, and on $27 \leq K \leq 10^4$ it is largest at $K = 27$, where it is $0.059277$ (margin $7.2 \times 10^{-4}$); at $K = 10^4$ it is $0.056568$. At $K = 20$ and $K = 21$ the same enclosure gives $0.06017$ and $0.06009$, slightly too weak.
+
+\emph{Johnston route.} For $19 \leq K \leq 26$ we use $|\Delta_d| \leq |\rho_d - 1/9| + |G_d|$ and the bound~(\mainEqRHBound) of Theorem~\mainThmRH(ii). Its proof uses $|E(x)| < \sqrt{x}\ln x/(8\pi)$ only for $2657 \leq x \leq N$, and Johnston~\cite[Corollary~3.3]{johnston2021improving} proved that inequality for $2657 \leq x \leq 1.101 \times 10^{26}$, so for $K \leq 26$ the bound holds with no hypothesis. Table~\ref{tab:esm_effective} shows the margin $0.06 - K\max_d|\rho_d(10^K) - 1/9| - 0.27\,K(\ln 10^K)^2 10^{-K/2}$; it is positive for every $16 \leq K \leq 1000$ and increases with $K$ (for $K > 26$ the bound it uses is conditional on the Riemann hypothesis, so only $19 \leq K \leq 26$ enters the proof (exact counts cover $K \leq 18$)). The margins are certified in interval arithmetic (\texttt{cor32\_certificate.py}, 96-bit intervals): for each decade the integrand $1/\ln t$ is convex, so the composite midpoint rule (64 panels) is a lower bound and the trapezoid rule an upper bound, with every node value an interval. The certified minimum is $2.045 \times 10^{-4}$ at $K = 16$; the floating-point values in Table~\ref{tab:esm_effective} (\texttt{rh\_constants.py}) agree. A planted error of $3 \times 10^{-4}/K$ in $|\rho_1 - 1/9|$ makes the certificate fail, as it should. At $K = 15$ the same margin is negative ($-1.2 \times 10^{-4}$), so $K = 15$ rests on exact counts alone.
+
+\emph{$K > 10^4$.} Lemma~\ref{lem:esm_dusart_tail} below.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Margins for Corollary~\mainCorEffective} (li-model at $N = 10^K$; floating-point values, certified by interval arithmetic for $16 \leq K \leq 1000$).}
+\label{tab:esm_effective}
+\small
+\begin{tabular}{c|ccc}
+\toprule
+$K$ & $K\max_d|\rho_d - 1/9|$ & $0.27\,K(\ln N)^2/\sqrt{N}$ & margin \\
+\midrule
+15 & 0.0599675 & $1.5 \times 10^{-4}$ & $-1.2 \times 10^{-4}$ \\
+16 & 0.0597362 & $5.9 \times 10^{-5}$ & $2.1 \times 10^{-4}$ \\
+17 & 0.0595344 & $2.2 \times 10^{-5}$ & $4.4 \times 10^{-4}$ \\
+18 & 0.0593568 & $8.4 \times 10^{-6}$ & $6.3 \times 10^{-4}$ \\
+20 & 0.0590586 & $1.2 \times 10^{-6}$ & $9.4 \times 10^{-4}$ \\
+50 & 0.0575227 & $1.8 \times 10^{-20}$ & $2.5 \times 10^{-3}$ \\
+100 & 0.0570362 & $1.4 \times 10^{-44}$ & $3.0 \times 10^{-3}$ \\
+1000 & 0.0566082 & $< 10^{-490}$ & $3.4 \times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Explicit First-Order Bound for the li-Model]\label{lem:esm_model_tail}
+For every $K \geq 1000$ and every digit $d$, $\bigl|K\bigl(\rho_d(10^K) - 1/9\bigr) - c_d\bigr| \leq 0.44/K$.
+\end{lemma}
+
+\begin{proof}
+The proof drops the decades below $10^{K/2}$, expands $1/(k\ell + \ln s)$ to second order with an explicit remainder on the others, and bounds numerator and denominator of $\rho_d$ separately. Let $h = \lceil K/2 \rceil$, $u_k = 1/(k\ell )$ and $S_m = \sum_{k=h}^{K-1} 10^k u_k^m$. Split $I_d(10^K) = T_d + R_d$, where $T_d = \sum_{k=h}^{K-1} 10^k \int_d^{d+1} ds/(k\ell  + \ln s)$ and $R_d \geq 0$ collects the decades $k < h$. Then $T = \sum_d T_d$ and $R = \sum_d R_d \leq \operatorname{li}(10^h) \leq 10^h$.
+
+\emph{Expansion.} For $k \geq h$ and $s \in [1, 10]$, $1/(k\ell  + \ln s) = u_k - u_k^2\ln s + r_k(s)$ with $0 \leq r_k(s) \leq u_k^3\ln^2 s \leq u_k^3 \ell ^2$. Using $\int_d^{d+1}\ln s\,ds = \mathcal{A}_d - 1$ and $\int_1^{10}\ln s\,ds = 10\ell  - 9$,
+\[
+9T_d - T = (10\ell  - 9\mathcal{A}_d)S_2 + \varepsilon_d, \qquad |\varepsilon_d| \leq 9\ell ^2 S_3,
+\]
+because $9\int_d^{d+1} r_k$ and $\int_1^{10} r_k$ both lie in $[0, 9u_k^3\ell ^2]$. Since $c_d = (10\ell  - 9\mathcal{A}_d)/(81\ell )$,
+\[
+K\Bigl(\rho_d - \frac19\Bigr) - c_d = c_d(Q - 1) + \frac{K(\varepsilon_d + 9R_d - R)}{9I}, \qquad Q = \frac{9\ell KS_2}{I}.
+\]
+
+\emph{Weighted averages.} Write $k = K - i$ with $1 \leq i \leq K - h \leq K/2$, so $1 \leq K/k \leq 1 + 2i/K$ and $(K/k)^2 \leq 1 + 6i/K$. Under the weights $10^k u_k$, which are proportional to $10^{-i}K/(K-i) \in 10^{-i}[1,2]$, the mean of $i$ is at most $2\sum_i i\,10^{-i}/10^{-1} = 2.47$. Hence
+\[
+\frac{1}{K\ell } \leq \frac{S_2}{S_1} \leq \frac{1 + 4.94/K}{K\ell }, \qquad \frac{S_3}{S_1} \leq \frac{1 + 14.9/K}{(K\ell )^2} \leq \frac{1.015}{(K\ell )^2}.
+\]
+
+\emph{Denominator.} From the expansion, $9S_1 - (10\ell  - 9)S_2 \leq T \leq 9S_1 + 9\ell ^2S_3$, and $(10\ell  - 9)/(9\ell ) = 0.6768$. So $I = T + R$ satisfies $9S_1(1 - 0.6802/K) \leq I \leq 9S_1(1 + 1.02/K^2 + r_K)$, where $r_K = 10^h/(9S_1)$. Since $S_1 \geq 10^{K-1}/(K\ell)$ and $h \leq (K+1)/2$, we have $r_K \leq (\ell/9)\,K\,10^{(3-K)/2}$. The bound $K^3 10^{-K/2}$ decreases for $K \geq 3$, so $r_K < 10^{-490}/K^2$ for every $K \geq 1000$.
+
+\emph{Collecting.} $\ell KS_2/S_1 \in [1, 1 + 4.94/K]$ and $9S_1/I \in [1 - 1.03/K^2, 1/(1 - 0.6802/K)]$, so $|Q - 1| \leq 5.63/K$, and $|c_d(Q - 1)| \leq 0.0566 \times 5.63/K \leq 0.319/K$. Next, $K|\varepsilon_d|/(9I) \leq K\ell ^2S_3/(9S_1(1 - 0.0007)) \leq 1.015/(9 \times 0.9993\,K) \leq 0.113/K$, and, since $|9R_d - R| \leq 8R \leq 8 \cdot 10^h$ and $I \geq 0.9993 \cdot 9S_1$, $K|9R_d - R|/(9I) \leq 0.9\,K r_K < 10^{-490}/K$. The sum is at most $(0.319 + 0.113 + 10^{-490})/K \leq 0.44/K$.
+\end{proof}
+
+At $K = 1000$ the true deviation $|K(\rho_d - 1/9) - c_d|$ is $4.7 \times 10^{-5}$, ten times smaller than the lemma allows. Combined with Dusart's inequalities, the lemma covers every large $K$ with no hypothesis.
+
+\begin{lemma}[Unconditional tail for Corollary~\mainCorEffective]\label{lem:esm_dusart_tail}
+For every $K \geq 10^4$ and every digit $d$, $K\,|G_d(10^K)| \leq 17/K + 10^{-2000}$. Hence $K\max_d|\Delta_d(10^K)| \leq c_1 + 0.0018 < 0.059$.
+\end{lemma}
+
+\begin{proof}
+The proof turns Dusart's inequalities into an explicit bound for $\pi - \operatorname{li}$, sums it over the digit-interval endpoints above $10^{3K/4}$, and inserts the result in the identity for $G_d$ of the main paper's Section~\mainSecRH. Let $I(x) = \int_2^x dt/\ln t$, $e(x) = \pi(x) - I(x)$, $\lambda_x = \ln x$, and $F(x) = x/\lambda_x + x/\lambda_x^2$.
+
+\emph{Step 1: $|e(x)| \leq 15x/\lambda_x^3$ for $\lambda_x \geq 100$.} Two integrations by parts give $I(x) = F(x) - F(2) + 2J(x)$ with $J(x) = \int_2^x dt/(\ln t)^3$, and $F(2) = 2/\ln 2 + 2/(\ln 2)^2 < 7.05$. Splitting at $\sqrt{x}$, $0 \leq J(x) \leq \sqrt{x}/(\ln 2)^3 + 8x/\lambda_x^3$. Dusart's inequalities (above) read $F(x) + 2x/\lambda_x^3 \leq \pi(x) \leq F(x) + 2.53816\,x/\lambda_x^3$ for $x \geq 88789$. Hence $e(x) \leq 2.53816\,x/\lambda_x^3 + F(2) \leq 3x/\lambda_x^3$, and $e(x) \geq 2x/\lambda_x^3 - 2J(x) \geq -14x/\lambda_x^3 - 2\sqrt{x}/(\ln 2)^3 \geq -15x/\lambda_x^3$, because $2\lambda_x^3/(\ln 2)^3 \leq e^{\lambda_x/2}$ for $\lambda_x \geq 100$.
+
+\emph{Step 2: the digit sums.} Put $N = 10^K$, $\lambda = K\ln 10$, $h = \lceil 3K/4 \rceil$ and $y = 10^h$. For $k \geq 1$ the ends of each digit interval are composite, so
+\[
+\pi_d(N) - I_d(N) = \bigl(\pi_d(y) - I_d(y)\bigr) + \sum_{k=h}^{K-1}\Bigl(e\bigl((d+1)10^k\bigr) - e\bigl(d \cdot 10^k\bigr)\Bigr),
+\]
+where $\pi_d(y)$ and $I_d(y)$ are the digit-$d$ parts below $y$, each between $0$ and $y$. Every point in the sum has logarithm at least $h\ln 10 \geq 3\lambda/4 \geq 100$ (as $K \geq 10^4$), so Step~1 bounds each term by $15(4/3)^3 x/\lambda^3$, and $\sum_{k=h}^{K-1}\bigl((d+1)10^k + d \cdot 10^k\bigr) \leq 19N/9$. Hence $|\pi_d(N) - I_d(N)| \leq y + 75.1\,N/\lambda^3$, and $|\pi(N) - I(N)| \leq 15N/\lambda^3$.
+
+\emph{Step 3.} By the identity $G_d = [(\pi_d - I_d) - \rho_d(\pi - I)]/\pi$ of Section~\mainSecRH\ (main paper), with $0 \leq \rho_d \leq 1$ and $\pi(N) \geq N/\lambda$,
+\[
+K|G_d(N)| \leq K\lambda\, 10^{h - K} + \frac{90.1\,K}{\lambda^2} \leq K\lambda\, 10^{1 - K/4} + \frac{17}{K}.
+\]
+The first term is below $10^{-2000}$ for $K \geq 10^4$. Finally $\Delta_d = (\rho_d - 1/9) + G_d$, and Lemma~\ref{lem:esm_model_tail} gives $K|\rho_d - 1/9| \leq |c_d| + 0.44/K \leq c_1 + 0.00005$, so $K|\Delta_d(N)| \leq c_1 + 0.0018 < 0.0584$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_rh_gap.pdf}
+\caption{\textbf{The arithmetic part of the digit law at square-root scale.} Points: $\sqrt{N}\max_d|\pi_d(N)/\pi(N) - \rho_d(N)|$ at $N = 10^K$, from exact prime counts. Dashed: the bound $0.27(\ln N)^2$ that Theorem~\mainThmRH(ii) gives under the Riemann hypothesis. The logarithmic scale hides how flat the data are: the observed values neither grow nor decay over fifteen decades.}
+\label{fig:esm_rh_gap}
+\end{figure}
+
+\subsection{Proof of Theorem~\mainThmLL\ (Luque--Lacasa Constants)}
+\label{sec:esm_ll}
+
+The proof computes the first two $\alpha$-derivatives of $p_d$ at $\alpha = 1$, matches the expansion of the method-of-moments equation against the second-order constants of Proposition~\ref{prop:esm_second_order}, and reads off $a_p$ and $a_\zeta$.
+
+\textbf{Derivatives of the GBL.} Write $p_d(\alpha) = n_d(\alpha)/D(\alpha)$ with $n_d(\alpha) = (d+1)^\alpha - d^\alpha$ and $D(\alpha) = 10^\alpha - 1$. At $\alpha = 1$: $n_d = 1$, $n_d' = \mathcal{A}_d$, $n_d'' = \mathcal{Q}_d$, $D = 9$, $D' = 10\ell $, $D'' = 10\ell ^2$. Hence
+\[
+p_d' = \frac{9\mathcal{A}_d - 10\ell }{81}, \qquad p_d'' = \frac{9\mathcal{Q}_d - 10\ell ^2}{81} - \frac{20\ell \,(9\mathcal{A}_d - 10\ell )}{729}.
+\]
+Comparing with the closed forms, $c_d = -p_d'/\ell $, and $c_d^{(2)} = (p_d'' - p_d')/\ell ^2$ term by term: the $\mathcal{Q}_d$ terms give $(\mathcal{Q}_d - \mathcal{A}_d)/(9\ell ^2)$ after the $-\mathcal{A}_d/(9\ell ^2)$ from $-p_d'/\ell ^2$; the $\mathcal{A}_d$ terms give $-20\mathcal{A}_d/(81\ell )$; and the constants give $10/(81\ell ) - 10/81 + 200/729 = 10/(81\ell ) + 110/729$. With $S_1 = \sum_d d\,p_d' = 1.4496 > 0$ and $S_2 = \sum_d d\,p_d''$, $\kappa = S_2/(2S_1)$.
+
+\textbf{Zeros.} By the exact zero digit law, the mean leading digit of the zeros at $T = 10^K$ is $5 + S_1/\Lambda_T + O(K10^{-K})$ with $\Lambda_T = \ln(T/(2\pi e))$. The GBL mean is $5 + \delta S_1 + \tfrac12\delta^2 S_2 + O(\delta^3)$ at $\alpha = 1 + \delta$. For large $K$ the matching equation has a unique small root, $\delta = 1/\Lambda_T - \kappa/\Lambda_T^2 + O(\Lambda_T^{-3}) = 1/(\Lambda_T + \kappa) + O(\Lambda_T^{-3})$, and $\Lambda_T + \kappa = \ln T - (1 + \ln 2\pi - \kappa)$.
+
+\textbf{Primes.} By the complete expansion at $\eta = 1$, the mean leading digit is $5 - S_1/\lambda + (S_2 - S_1)/\lambda^2 + O(\lambda^{-3})$ with $\lambda = K\ell  = \ln N$. At $\alpha = 1 - \varepsilon$ the GBL mean is $5 - \varepsilon S_1 + \tfrac12\varepsilon^2 S_2 + O(\varepsilon^3)$. Put $\varepsilon = 1/\lambda + a/\lambda^2 + O(\lambda^{-3})$ and match the $\lambda^{-2}$ terms: $-aS_1 + \tfrac12 S_2 = S_2 - S_1$, so $a = 1 - \kappa$. Finally $1/(\lambda - a) = 1/\lambda + a/\lambda^2 + O(\lambda^{-3})$. \qed
+
+\textbf{Numerical values} (\texttt{ll\_constants\_s12.py}, 40 digits). $\kappa = -0.142274798786$, $a_p = 1.142274798786$, $a_\zeta = 2.980151865195$, $a_\zeta - a_p = \ln 2\pi = 1.837877066409$. The identity $c_d^{(2)} = (p_d'' - p_d')/\ell ^2$ holds to $6 \times 10^{-42}$. An independent symbolic computation confirms $a_p = 1 - \kappa$ for arbitrary values of the digit sums (\texttt{ll\_identity\_symbolic.py}). The least-squares constant is $1 - \sum_d p_d'p_d''/(2\sum_d p_d'^2) = 1.21584$, with relative residual $0.1824$.
+
+\textbf{Singular weights.} The condition $W_1 \neq 0$ in main Corollary~\mainCorLLAny{} cannot be dropped. If $W_1 = 0$ the estimating equation is singular at $\alpha = 1$. Take weights supported on the digits $1$ to $3$ with $W_1 = W_2 = 0$: the multiples of the cross product $(p_d')_d \times (p_d'')_d$ restricted to those digits, for which $W_3 = \sum_d w_d p_d''' \neq 0$. Normalized, $w \approx (1, -3.3185, 3.1745)$ and $W_3 \approx -0.0815$ (\texttt{check\_singular.py}, \texttt{check\_singular2.py}). Then the defining equation for the zeros reads $\delta^3 W_3/6 + O(\delta^4) = O(K \cdot 10^{-K})$, so $\hat\alpha_w^\zeta - 1 = O\bigl((K \cdot 10^{-K})^{1/3}\bigr)$ and no constant $a_\zeta$ exists.
+
+\subsection{Proof of Proposition~\mainPropEndpoint\ (Partial Endpoint Converse)}
+\label{sec:esm_endpoint}
+
+\textbf{Strategy.} The proof turns the hypothesis on $G_d(10^K)$ into analytic information about the generating function $\Psi(\xi) = \sum_K Y_d(K)\xi^{-K}$ of the scaled decade errors $Y_d(K)$. Lemma~\ref{lem:esm_ep_explicit} writes the error $e(x)$ as an absolutely convergent sum over zeros, and Lemmas~\ref{lem:esm_ep_laplace} and~\ref{lem:esm_ep_identity} turn each zero's decade sums into an integral over $t \in [0, 1/2]$ of $10^{K(\rho - t)}$, so that each zero contributes to $\Psi$ a term carried by a radial segment that ends at $10^\rho$. Under the hypothesis $\Psi$ is analytic outside a smaller disc, so the segments that reach outside it must cancel. Aliased zeros share a segment, and Lemma~\ref{lem:esm_ep_nocancel} shows that no alias class cancels identically. Proposition~\ref{prop:esm_ep_top} treats the zeros of largest real part through mean values of $10^{iK\gamma}$ (Lemma~\ref{lem:esm_ep_mean}). Proposition~\ref{prop:esm_ep_angles} uses the jump of a Cauchy integral across a ray (Lemmas~\ref{lem:esm_ep_jump} and~\ref{lem:esm_ep_kinks}) to show that a segment cannot be cancelled unless segments of other angles accumulate at its own. Remark~\ref{rem:esm_ep_leading} records the leading-order relation that an aliased conspiracy would have to satisfy.
+
+\textbf{Notation.} $\ell  = \ln 10$. Zeros of $\zeta$ in the critical strip are $\rho = \beta + i\gamma$, with multiplicity $n_\rho$; sums over zeros run over distinct zeros with the weight $n_\rho$ written out. $\Theta = \sup \beta$, and $e(x) = \pi(x) - I(x)$ with $I(x) = \operatorname{li}(x) - \operatorname{li}(2)$. Two zeros are \emph{aliased} if they differ by a nonzero integer multiple of $2\pi i/\ell $, that is, if they have the same real part and the same value of $10^\rho$. An \emph{alias class} is an equivalence class of zeros under equality of $10^\rho$, and the \emph{angle} of a zero is $\theta(\rho) = \gamma \ell  \bmod 2\pi$. We write
+\begin{gather*}
+b_d(w) = \frac{(d+1)^w - d^w}{w} = \int_{\ln d}^{\ln(d+1)} e^{wv}\, dv, \qquad \mathcal{M}_d(w) = \frac{b_d(w)}{10^w - 1} = \frac{p_d(w)}{w},\\
+A(s) = \frac{1}{1 - s}, \qquad A_d(s) = \mathcal{M}_d(1 - s),\\
+J_\rho(x) = \int_2^x \frac{t^{\rho - 1}}{\ln t}\, dt, \qquad V_d(k; \rho) = \int_{d \cdot 10^k}^{(d+1) \cdot 10^k} \frac{t^{\rho - 1}}{\ln t}\, dt,
+\end{gather*}
+with $p_d$ the GBL probability of the main paper at complex index. Then $b_d$ is entire, $\sum_d \mathcal{M}_d(w) = 1/w$ and $\mathcal{M}_d(1) = 1/9$. With $(f * g)(t) = \int_0^t f(u)\, g(t - u)\, du$ we set, for a zero $\rho$ and a digit $d$,
+\[
+H_{d,\rho} = \mathcal{M}_d(\rho - \cdot) * A - A_d * (\rho - \cdot)^{-1},
+\]
+so that $H_{d,\rho}(0) = 0$ and $H_{d,\rho}'(0) = \mathcal{M}_d(\rho) - 1/(9\rho) = (p_d(\rho) - 1/9)/\rho$. Finally $\omega(\lambda) = \int_0^{1/2} e^{-\lambda s}\, ds/(1 - s)$, so $1/(2\lambda) \leq \omega(\lambda) \leq 2/\lambda$ for $\lambda \geq 2$, and $\mathcal{L}[f] = \int_0^{1/2} e^{-K\ell s} f(s)\, ds$. For a digit $d$ and $\tau \in [1/2, 1)$, hypothesis $\mathrm{E}(d, \tau)$ is $\pi(10^K) G_d(10^K) \ll 10^{K\tau}$ for integers $K \geq 1$. The bound $G_d(10^K) \ll 10^{-Kb}$ gives $\mathrm{E}(d, 1 - b)$.
+
+\textbf{Standard results used.}
+\begin{itemize}
+\item[S1] (Truncated explicit formula; \cite[\S17, (9)--(10)]{davenport1980multiplicative}, where the restriction on $T$ is removed at the end of \S17.) Zeros are counted with multiplicity throughout. For $x \geq 2$ and large $T$, $\psi_0(x) = x - \sum_{|\gamma| < T} x^\rho/\rho - \zeta'(0)/\zeta(0) - \tfrac12\ln(1 - x^{-2}) + R(x, T)$ with $|R(x, T)| \ll x\ln^2(xT)/T + \ln x \cdot \min(1, x/(T\langle x\rangle))$, where $\langle x\rangle$ is the distance from $x$ to the nearest prime power other than $x$. With $T = x$ and $|\psi - \psi_0| \leq \ln x$ this gives $\psi(x) = x - \sum_{|\gamma| < x} x^\rho/\rho + O(\ln^2 x)$.
+\item[S2] (Zero counting; \cite[\S15, corollary~(a), and \S18]{davenport1980multiplicative}.) The number of zeros with $T - 1 < \gamma < T + 1$ is $O(\ln T)$, and $\sum_{0 < \gamma < T} 1/|\rho| = O(\ln^2 T)$.
+\item[S3] (Ingham's density theorem \cite{ingham1940estimation}; \cite[Theorem~9.19(B)]{titchmarsh1986theory}.)
+\[
+N(\sigma, T) = O\bigl(T^{3(1 - \sigma)/(2 - \sigma)} \ln^5 T\bigr),
+\]
+where $N(\sigma, T)$ counts zeros with $\beta > \sigma$ and $0 < \gamma \leq T$. We use it only at finitely many fixed values of $\sigma \in (1/2, 1)$, so no uniformity in $\sigma$ is needed.
+\end{itemize}
+Write $a(\sigma) = 3(1 - \sigma)/(2 - \sigma)$, which is below $1$ for $\sigma > 1/2$. By S3 at any $\sigma' \in (1/2, \sigma)$ and partial summation, $S_\sigma := \sum_{\beta \geq \sigma} n_\rho/|\rho| < \infty$. Write $Z_\sigma$ for the set of zeros with $\beta \geq \sigma$.
+
+\begin{lemma}[Explicit formula with an absolutely convergent zero sum]\label{lem:esm_ep_explicit}
+Fix $\sigma \in (1/2, 1)$. For $x \geq 2$, $e(x) = -\sum_{\rho \in Z_\sigma} n_\rho J_\rho(x) + O_\sigma(x^\sigma \ln x)$, and the sum converges absolutely.
+\end{lemma}
+
+\begin{proof}
+By S1 and S2, $\psi(x) = x - \sum_{\rho \in Z_\sigma, |\gamma| < x} n_\rho x^\rho/\rho + O(x^\sigma \ln^2 x)$, since the zeros with $\beta < \sigma$ contribute at most $x^\sigma \sum_{|\gamma| < x} 1/|\gamma|$. For the tail $T(x) = \sum_{Z_\sigma, |\gamma| \geq x} n_\rho x^\beta/|\gamma|$, fix $h > 0$ with $1/2 + h < \sigma$ and points $1/2 < u_0 < u_1 < \cdots < u_m = 1$ with $u_0 < \sigma$ and $u_{i+1} - u_i \leq h$. Put $S(u, x) = \sum_{\beta > u, |\gamma| \geq x} n_\rho/|\gamma|$. By partial summation and S3 at the finitely many points $u_i$, $S(u_i, x) \leq 2\int_x^\infty N(u_i, t)\, t^{-2}\, dt \ll_\sigma x^{a(u_i) - 1} \ln^5 x$. The zeros with $u_i < \beta \leq u_{i+1}$ contribute at most $x^{u_{i+1}} S(u_i, x) \ll x^{u_i + a(u_i) - 1 + h} \ln^5 x$. Since $u + a(u) - 1 = (1 - u^2)/(2 - u)$ is at most $1/2$ on $[1/2, 1]$, $T(x) \ll_\sigma x^{1/2 + h} \ln^5 x \ll x^\sigma$. Hence $r(x) := \psi(x) - x + \sum_{Z_\sigma} n_\rho x^\rho/\rho \ll x^\sigma \ln^2 x$. Let $\Pi(x) = \sum_{n \leq x} \Lambda(n)/\ln n = \psi(x)/\ln x + \int_2^x \psi(t)\, dt/(t \ln^2 t)$ and insert $\psi(t) = t - \sum n_\rho t^\rho/\rho + r(t)$. The term $t$ gives $I(x) + 2/\ln 2$. Integration by parts gives $J_\rho(x) = x^\rho/(\rho \ln x) - 2^\rho/(\rho \ln 2) + \rho^{-1}\int_2^x t^{\rho - 1}\, dt/\ln^2 t$, so the zero $\rho$ contributes $-J_\rho(x) - 2^\rho/(\rho \ln 2)$; the exchange of sum and integral is justified by $\sum n_\rho/|\rho| < \infty$ over $Z_\sigma$. The term $r$ gives $O(x^\sigma \ln x)$, and the constants are $O(1)$. Finally $\pi(x) = \Pi(x) - \sum_{j \geq 2} \pi(x^{1/j})/j = \Pi(x) + O(x^{1/2})$. The same integration by parts gives $|J_\rho(x)| \ll x^\beta/|\rho|$, so the sum converges absolutely.
+\end{proof}
+
+\begin{lemma}[Decade sums as Laplace transforms]\label{lem:esm_ep_laplace}
+Let $\rho$ be a zero with $\beta \geq \sigma > 1/2$, or $\rho = 1$. For $K \geq 2$ and each digit $d$,
+\[
+\sum_{k=1}^{K-1} V_d(k; \rho) = 10^{K\rho}\Bigl(\int_0^{1/2} e^{-K\ell s} \mathcal{M}_d(\rho - s)\, ds + O_\sigma\bigl(K \cdot 10^{-K/2}/|\rho|\bigr)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Substituting $t = 10^k e^v$ gives $V_d(k; \rho) = 10^{k\rho}\int_{\ln d}^{\ln(d+1)} e^{\rho v}\, dv/(k\ell  + v)$. Since $1/(k\ell  + v) = \int_0^\infty e^{-(k\ell  + v)s}\, ds$, Fubini gives $V_d(k; \rho) = 10^{k\rho}\int_0^\infty e^{-k\ell s} b_d(\rho - s)\, ds$. For $s \geq 0$, $|b_d(\rho - s)| \leq 20/|\gamma|$ for a zero and $|b_d(1 - s)| \leq 10$. On $s \in [0, 1/2]$, $\sum_{k=1}^{K-1} 10^{k(\rho - s)} = (10^{K(\rho - s)} - 10^{\rho - s})/(10^{\rho - s} - 1)$ with $|10^{\rho - s} - 1| \geq 10^{\sigma - 1/2} - 1 > 0$; the first piece is the stated integral, and the second is $O(1/|\rho|)$, independent of $K$. On $s \geq 1/2$, $\int_{1/2}^\infty \sum_{k < K} 10^{k(\beta - s)}\, ds = \sum_{k < K} 10^{k(\beta - 1/2)}/(k\ell ) \leq K \cdot 10^{K(\beta - 1/2)}$.
+\end{proof}
+
+\begin{lemma}[Main identity]\label{lem:esm_ep_identity}
+Fix $\sigma \in (1/2, 1)$ and a digit $d$. For $K \geq 2$ put $Y_d(K) = \sum_{\rho \in Z_\sigma} n_\rho \int_0^{1/2} 10^{K(\rho - t)} H_{d,\rho}(t)\, dt$. Then
+\[
+Y_d(K) = -\omega(K\ell )\, \pi(10^K)\, G_d(10^K) + O_\sigma(10^{K\sigma}).
+\]
+Moreover $H_{d,\rho}$ is analytic on $|t| \leq \delta_1 := (1/2 + \sigma)/2$, with $|H_{d,\rho}| \leq C_\sigma/|\rho|$ there.
+\end{lemma}
+
+\begin{proof}
+By the decomposition of Section~\ref{sec:esm_rh}, $\pi_d(10^K) - I_d(10^K) = \delta_d + \sum_{k=1}^{K-1}[e((d+1) \cdot 10^k) - e(d \cdot 10^k)]$ with $\delta_d = O(1)$, and $\pi(10^K) - I(10^K) = e(10^K)$. Lemma~\ref{lem:esm_ep_explicit} turns these into $-\sum n_\rho \sum_k V_d(k; \rho) + O(K \cdot 10^{K\sigma})$ and $-\sum n_\rho (J_\rho(10) + \sum_k \sum_{d'} V_{d'}(k; \rho)) + O(K \cdot 10^{K\sigma})$. Lemma~\ref{lem:esm_ep_laplace} with $\rho = 1$ gives $I_d(10^K) = 10^K(\mathcal{L}[A_d] + O(K \cdot 10^{-K/2}))$ and $I(10^K) = 10^K(\omega + O(K \cdot 10^{-K/2}))$ with $\omega = \omega(K\ell ) = \mathcal{L}[A] \asymp 1/K$, so $\rho_d(10^K)\, \omega = \mathcal{L}[A_d] + O(K^2 \cdot 10^{-K/2})$. Multiply $\pi G_d = (\pi_d - I_d) - \rho_d(\pi - I)$ by $\omega$ and apply Lemma~\ref{lem:esm_ep_laplace} to each zero, using $\sum_{d'} \mathcal{M}_{d'}(w) = 1/w$:
+\[
+\omega\, \pi\, G_d = -\sum n_\rho 10^{K\rho}\Bigl(\mathcal{L}[A]\, \mathcal{L}[\mathcal{M}_d(\rho - \cdot)] - \mathcal{L}[A_d]\, \mathcal{L}[(\rho - \cdot)^{-1}] + O\bigl(K \cdot 10^{-K/2}/|\rho|\bigr)\Bigr) + O(10^{K\sigma}).
+\]
+For $f, g$ bounded on $[0, 1/2]$, $\mathcal{L}[f]\, \mathcal{L}[g] = \int_0^{1/2} e^{-K\ell t}(f * g)(t)\, dt + O(e^{-K\ell /2}\sup|f| \sup|g|)$, so the bracket equals $\int_0^{1/2} e^{-K\ell t} H_{d,\rho}(t)\, dt + O(K \cdot 10^{-K/2}/|\rho|)$. The error terms sum to $O(K \cdot 10^{K(\Theta - 1/2)} S_\sigma) = O(10^{K\sigma})$. So do the three terms absorbed above: $(\rho_d(10^K)\,\omega - \mathcal{L}[A_d])\, e(10^K) = O(K^2 10^{K/2})$; $\mathcal{L}[A_d]\sum n_\rho J_\rho(10) = O(1/K)$, since $|J_\rho(10)| \ll 1/|\rho|$; and $\omega\, \delta_d = O(1/K)$. For analyticity: the poles of $\mathcal{M}_d(\rho - u)$ are at $u = \rho + 2\pi i j/\ell $, and on $|u| \leq \delta_1 < \sigma$ we have $|10^{\rho - u} - 1| \geq 10^{\sigma - \delta_1} - 1 > 0$ and $|b_d(\rho - u)| \ll 1/|\rho|$; $A$ and $A_d$ are analytic and bounded on $|u| \leq \delta_1 < 1$.
+\end{proof}
+
+\begin{lemma}[No alias class cancels to all orders]\label{lem:esm_ep_nocancel}
+Let $\beta_* \in (1/2, 1)$, let $\mathcal{C}$ be a nonempty set of points $\rho_0 + 2\pi i m/\ell $ on $\operatorname{Re} s = \beta_*$ with nonzero complex weights $n_\rho$ and $\sum_{\mathcal{C}} |n_\rho|/|\rho| < \infty$, and fix a digit $d$. Then $H_{\mathcal{C}} := \sum_{\rho \in \mathcal{C}} n_\rho H_{d,\rho}$ is not identically zero near $0$.
+\end{lemma}
+
+\begin{proof}
+The idea: $H_{\mathcal{C}}$ is a difference of two convolutions. If it vanished near~$0$, the two would agree on a star domain. Near a pole $s_*$ of $A_d$ that no other factor shares, the second carries a logarithmic branch with the nonzero coefficient $r\,\phi(s - s_*)$, while the first is analytic, a contradiction.
+
+Put $\phi(s) = \sum n_\rho/(\rho - s)$ and $\phi_d(s) = \sum n_\rho \mathcal{M}_d(\rho - s)$. Both converge locally uniformly off their poles. $\phi$ is meromorphic with simple poles exactly at the points of $\mathcal{C}$, so $\phi \not\equiv 0$. $\phi_d$ has its poles in $\rho_0 + (2\pi i/\ell )\mathbb{Z}$. $A$ has its only pole at $1$. $A_d$ has simple poles at $s_j = 1 + 2\pi i j/\ell $, $j \in \mathbb{Z}$, with residue $r_j = -b_d(-2\pi i j/\ell )/\ell $.
+
+For $j \neq 0$, $r_j \neq 0$. Indeed $b_d(w) = 0$ with $w \neq 0$ means $(1 + 1/d)^w = 1$, that is, $j \log_{10}(1 + 1/d) \in \mathbb{Z}$. But $\log_{10}(1 + 1/d)$ is irrational: $(d+1)^q = 10^p d^q$ with integers $p, q \geq 1$ is impossible, since for $d \geq 2$ a prime factor of $d$ would divide $d + 1$, and for $d = 1$ the prime $5$ would divide $2^q$.
+
+Let $P = (\rho_0 + (2\pi i/\ell )\mathbb{Z}) \cup (1 + (2\pi i/\ell )\mathbb{Z})$, a closed discrete set that contains every pole of $\phi, \phi_d, A, A_d$. On the star domain $\Omega = \{s : [0, s] \cap P = \emptyset\}$, the functions $h_1 = \phi_d * A$ and $h_2 = A_d * \phi$ are analytic (write the convolution as $s\int_0^1 f(su)\, g(s(1 - u))\, du$), and termwise $H_{\mathcal{C}} = h_1 - h_2$ on $|s| < 1/2$. Suppose $H_{\mathcal{C}} \equiv 0$ near $0$. Since $\Omega$ is connected, $h_1 = h_2$ on $\Omega$.
+
+The point $\beta_* s_j$ lies in $\rho_0 + (2\pi i/\ell )\mathbb{Z}$ exactly when $j\beta_* - \gamma_0 \ell /(2\pi) \in \mathbb{Z}$, where $\gamma_0 = \operatorname{Im}\rho_0$. If this held for $j = 1$ and $j = 2$, then $\beta_*$ would be an integer. So for some $j \in \{1, 2\}$, with $s_* = s_j$, the half-open segment $[0, s_*)$ misses $P$, because its points $\tau s_*$ have real part $\tau$, and only $\tau = \beta_*$ and $\tau = 1$ could meet $P$. Take a small disc $\Delta$ about $s_*$ with $\Delta \cap P = \{s_*\}$ and $[0, s] \cap P \subset \{s_*\}$ for $s \in \Delta$, and let $\Delta' = \Delta \setminus s_* \cdot [1, \infty)$, so $\Delta' \subset \Omega$.
+
+Neither $\phi_d$ nor $A$ has a pole at $s_*$ (its real part is $1 \neq \beta_*$, and $s_* \neq 1$), so $h_1$ extends analytically to $\Delta$. Write $A_d(t) = r/(t - s_*) + \tilde{A}(t)$ with $r = r_j \neq 0$ and $\tilde{A}$ analytic near $[0, s]$ for $s \in \Delta$. Then for $s \in \Delta'$,
+\[
+h_2(s) = \int_0^s \tilde{A}(t)\, \phi(s - t)\, dt + r\int_0^s \frac{\phi(s - t) - \phi(s - s_*)}{t - s_*}\, dt + r\, \phi(s - s_*)\, \operatorname{Log}(1 - s/s_*).
+\]
+The first two integrals are analytic on $\Delta$. So on $\Delta'$, $r\, \phi(s - s_*)\operatorname{Log}(1 - s/s_*)$ equals a function analytic on $\Delta$. The factor $\phi(s - s_*)$ is analytic near $s_*$ and not identically zero. On a small circle about $s_*$ that avoids its zeros, the analytic side is continuous, while the left side jumps by $2\pi i\, r\, \phi(s - s_*) \neq 0$ across the ray. This is a contradiction.
+\end{proof}
+
+\begin{lemma}[Mean values]\label{lem:esm_ep_mean}
+Let $c_\theta$ be complex numbers indexed by a countable set of $\theta \in \mathbb{R}/2\pi\mathbb{Z}$ with $\sum |c_\theta| < \infty$. If $u(K) = \sum_\theta c_\theta e^{iK\theta} \to 0$ as $K \to \infty$ over the integers, then every $c_\theta = 0$.
+\end{lemma}
+
+\begin{proof}
+$(1/M)\sum_{K \leq M} u(K) e^{-iK\theta_0} \to c_{\theta_0}$ by dominated convergence, since the Ces\`aro mean of $e^{iK(\theta - \theta_0)}$ tends to $0$ for $\theta \neq \theta_0$; the left side tends to $0$.
+\end{proof}
+
+\begin{proposition}[The top line]\label{prop:esm_ep_top}
+Let $d$ be a digit and $\tau \in [1/2, 1)$. Assume $\mathrm{E}(d, \tau)$ and $\Theta > \tau$, and suppose $\Theta$ is attained. For an integer $N \geq 0$ let $(Q_N)$ be the condition $\sum_{\sigma \leq \beta < \Theta} n_\rho/(|\rho|(\Theta - \beta)^N) < \infty$ for some (equivalently every) $\sigma \in (1/2, \Theta)$; $(Q_0)$ always holds.
+\begin{enumerate}[label=(\roman*)]
+\item If $(Q_N)$ holds, then for every alias class $\mathcal{C}$ on $\operatorname{Re} s = \Theta$ and every $0 \leq n \leq N$, $\sum_{\rho \in \mathcal{C}} n_\rho H_{d,\rho}^{(n+1)}(0) = 0$. For $n = 0$ this is $\sum_{\rho \in \mathcal{C}} n_\rho (p_d(\rho) - 1/9)/\rho = 0$.
+\item $(Q_N)$ fails for some $N$. In particular there are zeros with $\Theta - \delta < \beta < \Theta$ for every $\delta > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fix $\sigma \in (\max(\tau, 1/2), \Theta)$. By Lemma~\ref{lem:esm_ep_identity} and $\mathrm{E}(d, \tau)$, $Y_d(K) = O(10^{K\sigma})$. Split $Y_d$ into the zeros with $\beta = \Theta$ and the rest, and put $\lambda = K\ell $. For a zero with $\beta < \Theta$, $H_{d,\rho}(0) = 0$ and $|H_{d,\rho}'| \leq C/|\rho|$ on $[0, 1/2]$ give $|\int_0^{1/2} e^{-\lambda t} H_{d,\rho}(t)\, dt| \leq C/(|\rho|\lambda^2)$, so the rest is at most $10^{K\Theta}\lambda^{-2}\sum_{\sigma \leq \beta < \Theta} C n_\rho 10^{-K(\Theta - \beta)}/|\rho|$. Since $10^{-Kx}(Kx)^N$ is bounded and tends to $0$ for each $x > 0$, $(Q_N)$ and dominated convergence make this $o(10^{K\Theta}K^{-N-2})$. For a zero with $\beta = \Theta$, Taylor's theorem and the Cauchy bounds of Lemma~\ref{lem:esm_ep_identity} give, uniformly in $\rho$,
+\[
+\int_0^{1/2} e^{-\lambda t} H_{d,\rho}(t)\, dt = \sum_{n=0}^{N} H_{d,\rho}^{(n+1)}(0)\, \lambda^{-n-2} + O_N(\lambda^{-N-3}/|\rho|).
+\]
+Group the zeros with $\beta = \Theta$ by angle, with $C_n(\theta) = \sum_{\beta = \Theta, \theta(\rho) = \theta} n_\rho H_{d,\rho}^{(n+1)}(0)$, so that $\sum_\theta |C_n(\theta)| < \infty$. Dividing by $10^{K\Theta}$ gives $\sum_{n=0}^{N}\lambda^{-n-2}\sum_\theta C_n(\theta) e^{iK\theta} = o(K^{-N-2})$. If $C_m \equiv 0$ for $m < n \leq N$, multiplying by $\lambda^{n+2}$ gives $\sum_\theta C_n(\theta) e^{iK\theta} \to 0$, so $C_n \equiv 0$ by Lemma~\ref{lem:esm_ep_mean}. This proves (i) by induction. For (ii), if $(Q_N)$ held for every $N$, every Taylor coefficient of $H_{\mathcal{C}}$ at $0$ would vanish for each class (termwise differentiation is justified by uniform convergence on $|t| \leq \delta_1$), against Lemma~\ref{lem:esm_ep_nocancel}. If no zero had $\Theta - \delta < \beta < \Theta$, every $(Q_N)$ would hold.
+\end{proof}
+
+\begin{lemma}[Jump of a Cauchy integral]\label{lem:esm_ep_jump}
+Let $\varphi \in L^1(\mathbb{R})$ have compact support and $\mathcal{K}(w) = \int \varphi(r)\, dr/(r - w)$ for $w \notin \mathbb{R}$. If, near an open interval $J$, $\mathcal{K}$ on both half-planes is the restriction of one function analytic in a neighbourhood of $J$, then $\varphi = 0$ almost everywhere on $J$.
+\end{lemma}
+
+\begin{proof}
+$\mathcal{K}(u + iv) - \mathcal{K}(u - iv) = 2\pi i\,(P_v * \varphi)(u)$, with $P_v$ the Poisson kernel. As $v \downarrow 0$ the left side tends to $0$ uniformly on compact subsets of $J$, while $P_v * \varphi \to \varphi$ in $L^1$.
+\end{proof}
+
+\begin{lemma}[Kinks]\label{lem:esm_ep_kinks}
+Let $x_0 < \Theta$ with $\Theta - x_0 < 1/2$. Let $(\beta_j, h_j)$ be countably many pairs with $\beta_j \in (x_0, \Theta]$, $h_j$ analytic near $[0, 1/2]$, $h_j(0) = 0$, and $\sum_j \sup_{[0, 1/2]}|h_j^{(k)}| < \infty$ for every $k \geq 0$. If $f(x) := \sum_j \mathbf{1}(x \leq \beta_j)\, h_j(\beta_j - x) = 0$ for almost every $x > x_0$, then $\sum_{j: \beta_j = \beta_*} h_j^{(k)}(0) = 0$ for every real $\beta_*$ and every $k \geq 1$.
+\end{lemma}
+
+\begin{proof}
+Put $g_{j,0} = h_j$, $g_{j,k} = h_j^{(k)} - h_j^{(k)}(0)$ and $f_k(x) = \sum_j \mathbf{1}(x < \beta_j)\, g_{j,k}(\beta_j - x)$. We show $f_k = 0$ a.e.\ for all $k$; it holds for $k = 0$. Each term of $f_k$ is Lipschitz, since it vanishes at $\beta_j$, with a.e.\ derivative $-\mathbf{1}(x < \beta_j)\, h_j^{(k+1)}(\beta_j - x)$, and the Lipschitz constants are summable. So $f_k$ is absolutely continuous, $f_k \equiv 0$, and $0 = -f_k' = J_k(x) + f_{k+1}(x)$ a.e., with $J_k(x) = \sum_j \mathbf{1}(x < \beta_j)\, h_j^{(k+1)}(0)$. Here $f_{k+1}$ is continuous, and $J_k$ is a uniformly convergent sum of step functions with one-sided limits everywhere, whose jump at $\beta_*$ is $\sum_{\beta_j = \beta_*} h_j^{(k+1)}(0)$. A function with one-sided limits that agrees a.e.\ with a continuous function has no jumps, so every such sum vanishes, $J_k \equiv 0$, and $f_{k+1} = 0$ a.e.
+\end{proof}
+
+\begin{proposition}[Angles of off-line zeros]\label{prop:esm_ep_angles}
+Let $d$ be a digit and $\tau \in [1/2, 1)$, and assume $\mathrm{E}(d, \tau)$. Let $\rho_1 = \beta_1 + i\gamma_1$ be a zero with $\beta_1 > \max(\tau, 1/2)$ and angle $\theta_1$. Then for every $x_0$ with $\max(\tau, 1/2) < x_0 < \beta_1$ and every open arc $I \ni \theta_1$, there is a zero $\rho$ with $\beta > x_0$, $\theta(\rho) \in I$ and $\theta(\rho) \neq \theta_1$.
+\end{proposition}
+
+\begin{proof}
+Suppose $x_0$ and $I$ violate the claim. Fix $\sigma \in (\max(\tau, 1/2), x_0)$. By Lemma~\ref{lem:esm_ep_identity} and $\mathrm{E}(d, \tau)$, $Y_d(K) = O(10^{K\sigma})$, so $\Psi(\xi) := \sum_{K \geq 2} Y_d(K)\xi^{-K}$ is analytic for $|\xi| > 10^\sigma$. For $|\xi| > 10^\Theta$ the double sum converges absolutely and, with $\zeta_\rho(t) = 10^{\rho - t}$,
+\[
+\Psi(\xi) = \sum_{\rho \in Z_\sigma} n_\rho \int_0^{1/2} \frac{H_{d,\rho}(t)\, \zeta_\rho(t)^2}{\xi(\xi - \zeta_\rho(t))}\, dt. \tag{$*$}
+\]
+Each term is analytic off the radial segment $\{\zeta_\rho(t)\}$, which lies on the ray of argument $\theta(\rho)$ between radii $10^{\beta - 1/2}$ and $10^\beta$. Let $R = \{\xi : \arg\xi \in I, |\xi| > 10^{x_0}\}$, and split ($*$) into $\Psi_{\mathrm{ray}}$ (zeros with $\theta(\rho) = \theta_1$ and $\beta > x_0$) and $\Psi_{\mathrm{other}}$. Segments of zeros with $\beta \leq x_0$ lie in $|\xi| \leq 10^{x_0}$, and segments of zeros with $\beta > x_0$ and $\theta(\rho) \neq \theta_1$ have arguments outside $I$, by assumption. So $\Psi_{\mathrm{other}}$ converges uniformly on compact subsets of $R$ and is analytic there, and ($*$) is analytic on $R$ minus the ray $\arg\xi = \theta_1$. Each half of $R$ minus that ray is connected and reaches $|\xi| > 10^\Theta$, so ($*$) equals $\Psi$ there.
+
+This is the continuation step. On each of the two banks of the ray, by the identity theorem,
+\[
+\Psi_{\mathrm{ray}}(\xi) = \Psi(\xi) - \Psi_{\mathrm{other}}(\xi),
+\]
+and the right side is one function analytic on all of $R$, the ray included. So the two banks of $\Psi_{\mathrm{ray}}$ are restrictions of a single analytic function.
+
+With $\xi = w e^{i\theta_1}$ and $r = 10^x$,
+\[
+\Psi_{\mathrm{ray}} = -\frac{1}{\ell w}\int \frac{\varphi(r)\, dr}{r - w}, \qquad \varphi(r) = r F(\log_{10} r),
+\]
+where
+\[
+F(x) = \sum n_\rho \mathbf{1}(\beta - 1/2 \leq x \leq \beta)\, H_{d,\rho}(\beta - x),
+\]
+summed over zeros with $\theta(\rho) = \theta_1$ and $\beta > x_0$. $F$ is bounded with compact support, so the jump lemma (Lemma~\ref{lem:esm_ep_jump}) gives $F(x) = 0$ for a.e.\ $x > x_0$. For $x > x_0$ and $\beta \geq x$ we have $\beta - x \leq \Theta - x_0 < 1/2$, so the lower cutoff is inactive and $F(x) = \sum \mathbf{1}(x \leq \beta)\, n_\rho H_{d,\rho}(\beta - x)$. The kinks lemma (Lemma~\ref{lem:esm_ep_kinks}) applies with the bounds of Lemma~\ref{lem:esm_ep_identity}, since $\delta_1 > 1/2$. On the ray, zeros with the same $\beta$ form one alias class, so every Taylor coefficient of $H_{\mathcal{C}}$ at $0$ vanishes for the class $\mathcal{C}$ of $\rho_1$, and $H_{\mathcal{C}} \equiv 0$, against Lemma~\ref{lem:esm_ep_nocancel}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\mainPropEndpoint]
+Take $\tau = 1 - b \in [1/2, 1)$; the hypothesis gives $\mathrm{E}(d, \tau)$, and $\Theta > \tau$. (i) If $\Theta$ is not attained, it is a limit of real parts of zeros from below. If it is attained, Proposition~\ref{prop:esm_ep_top}(ii) gives the zeros. (ii) is Proposition~\ref{prop:esm_ep_angles} with $x_0 = \beta - \delta$, for $\delta$ small enough that $x_0 > \tau$; larger $\delta$ follow, since the set of zeros with $\beta' > \beta - \delta$ grows with $\delta$. For the last statement, suppose only finitely many zeros lie off the line and $\Theta > 1/2$. Take $b \in (1 - \Theta, 1/2)$; then $\Theta$ is attained and isolated from the left among real parts, against (i).
+\end{proof}
+
+\begin{remark}[The leading-order relation]\label{rem:esm_ep_leading}
+Assume the hypothesis of Proposition~\mainPropEndpoint\ for every digit, with $\Theta$ attained. By Proposition~\ref{prop:esm_ep_top}(i) with $n = 0$, every alias class $\mathcal{C}$ on $\operatorname{Re} s = \Theta$ satisfies $\sum_{\mathcal{C}} n_\rho (p_d(\rho) - 1/9)/\rho = 0$ for $d = 1, \ldots, 9$. Summing over $d < a$, this says that $Q(a) = \sum_{\mathcal{C}} (n_\rho/\rho) a^\rho$ is affine in $a$ on $\{1, \ldots, 10\}$. No class of one or two zeros satisfies this. For one zero, $2^\rho = 1 + c$ and $4^\rho = 1 + 3c$ with $c = (10^\rho - 1)/9$ give $c^2 = c$. For two zeros, eliminating the weight from the equations at $a = 2, 4, 5, 8$ again forces $c \in \{0, 1\}$; the hand elimination is confirmed by an exact Gr\"obner computation (\texttt{n4\_algebra.py}). Both values put $\operatorname{Re}\rho \in \{0, 1\}$. At leading order alone, larger classes can cancel: the full lattice $\rho_0 + 2\pi i m/\ell $ with weights $1/(1 - \rho_m)$ satisfies the relation exactly, and its expansion first fails to cancel at $n = 2$ in Proposition~\ref{prop:esm_ep_top}(i), that is, at order $K^{-3}$ in $\pi(10^K) G_d(10^K)$ (\texttt{n4\_algebra.py}, \texttt{n5\_control\_closedform.py}). This is why Lemma~\ref{lem:esm_ep_nocancel} works with all orders.
+\end{remark}
+
+The obstacle to the full converse is a family of infinitely many zeros off the line whose points $10^\rho$ accumulate both in modulus and in angle. For free coefficients such cancellation is possible. Brown, Shields and Zeller \cite{brown1960absolutely} credit Wolff (1921) with the first absolutely convergent representation $\sum a_n/(z - \alpha_n) \equiv 0$ with bounded distinct $\alpha_n$ and $0 < \sum|a_n| < \infty$, of which the generating function~($*$), a superposition of Cauchy integrals over radial segments, is a continuous analogue. For points in the unit disc without interior limit points, their Theorem~3 shows that such a representation exists exactly when almost every boundary point is approached non-tangentially by the $\alpha_n$. Here the coefficients are constrained: each zero carries the rigid tail $H_{d,\rho}$ with a positive integer weight. We do not know whether a conspiracy of this kind can occur under these constraints.
+
+%==============================================================================
+\subsection{Proof of Proposition~\mainPropDivergence\ (Divergence at Decade Endpoints)}
+\label{sec:esm_divergence}
+
+The proof writes the coefficients of the recursion as Gamma moments of the digit indicator, shows that these moments are proportional to $n!$ up to an exponentially small error, and passes this growth through the recursion. Write $\ell = \ln 10$, and let $a_{d,n} = a_{d,n}(1)$, $T_n = T_n(1)$ and $c_d^{(n)} = C_{d,n}(1)$ in the notation of Theorem~\mainThmAllOrders\ of the main paper, so that $c_d^{(0)} = 1/9$ and the recursion~(\mainEqRecursion) at $\eta = 1$ reads
+\begin{equation}\label{eq:esm_div_rec}
+\sum_{j=0}^{n} c_d^{(j)}\, T_{n+1-j} = a_{d,n+1} \qquad (n \geq 0).
+\end{equation}
+
+\textbf{Step 1: Gamma moments.} Let $\mathcal{P}_d = \bigcup_{i \geq 1} [i\ell  - \ln(d+1),\, i\ell  - \ln d]$, the set of $u > 0$ for which $e^{-u}$ has leading digit $d$. Then
+\[
+a_{d,n+1} = \frac{1}{\ell^{n+1}}\int_0^\infty \mathbf{1}_{\mathcal{P}_d}(u)\, u^n e^{-u}\, du, \qquad T_{n+1} = \frac{n!}{\ell^{n+1}}.
+\]
+Indeed, at $\eta = 1$ the partial-decade term vanishes, and by the binomial theorem
+\[
+a_{d,n+1} = \frac{1}{\ell^{n+1}}\sum_{i \geq 1} 10^{-i}\int_d^{d+1} (i\ell  - \ln s)^n\, ds,
+\]
+since $\sigma_r = \sum_i i^r 10^{-i}$ and $m_{d,j} = \int_d^{d+1}(\ln s)^j\,ds$. The substitution $u = i\ell  - \ln s$ maps $s \in [d, d+1]$ onto $[i\ell  - \ln(d+1), i\ell  - \ln d]$ with $10^{-i}\,ds = -e^{-u}\,du$, which gives the integral over $\mathcal{P}_d$. Summing over $d$, the intervals for fixed $i$ tile $[(i-1)\ell , i\ell ]$, so the union over $i$ and $d$ is $(0, \infty)$ and $T_{n+1} = n!/\ell ^{n+1}$.
+
+\textbf{Step 2: the moments are nearly proportional.} Let $\Gamma_n$ have the Gamma density $u^n e^{-u}/n!$ on $(0, \infty)$, so that $a_{d,n+1} = T_{n+1}\, \mathbb{E}\,\mathbf{1}_{\mathcal{P}_d}(\Gamma_n)$. The set $\mathcal{P}_d$ is periodic with period $\ell $ on the positive axis, and one period carries length $\ln(1 + 1/d)$, so its mean is $\log_{10}(1+1/d)$. Write $\mathbf{1}_{\mathcal{P}_d}(u) = \sum_m f_m e^{2\pi i m u/\ell }$ in $L^2$ of a period; for the indicator of an interval, $|f_m| \leq 1/(\pi|m|)$ for $m \neq 0$. Periodizing the density of $\Gamma_n$ and applying Parseval's identity on one period gives
+\[
+\Bigl|\mathbb{E}\,\mathbf{1}_{\mathcal{P}_d}(\Gamma_n) - \log_{10}\Bigl(1 + \frac1d\Bigr)\Bigr| \leq \sum_{m \neq 0} |f_m|\, \bigl|\mathbb{E}\, e^{2\pi i m \Gamma_n/\ell }\bigr| \leq \frac{2}{\pi}\sum_{m \geq 1} \frac{1}{m}\Bigl(1 + \frac{4\pi^2 m^2}{\ell^2}\Bigr)^{-(n+1)/2},
+\]
+since $\mathbb{E}\, e^{i\xi \Gamma_n} = (1 - i\xi)^{-(n+1)}$. As $1 + 4\pi^2/\ell ^2 > 8.4$, the right side is at most $C\,0.35^{n}$ for an absolute constant $C$. Write $\mathbb{E}\,\mathbf{1}_{\mathcal{P}_d}(\Gamma_n) = \log_{10}(1+1/d) + \varepsilon_{d,n}$, with $|\varepsilon_{d,n}| \leq C\,0.35^n$.
+
+\textbf{Step 3: the recursion.} Put $t_j = c_d^{(j)}\ell ^j/j!$. Multiplying~\eqref{eq:esm_div_rec} by $\ell ^{n+1}/n!$ and using $T_{n+1-j} = (n-j)!/\ell ^{n+1-j}$ gives
+\[
+\sum_{j=0}^{n} \frac{t_j}{\binom{n}{j}} = \log_{10}\Bigl(1 + \frac1d\Bigr) + \varepsilon_{d,n},
+\qquad\text{so}\qquad
+t_n = \tau_d + \varepsilon_{d,n} - \sum_{j=1}^{n-1} \frac{t_j}{\binom{n}{j}},
+\]
+with $\tau_d = \log_{10}(1+1/d) - 1/9$, because $t_0 = 1/9$. For $n \geq 4$, $\sum_{j=1}^{n-1}\binom{n}{j}^{-1} \leq 2/n + 2(n-3)/(n(n-1)) \leq 4/n$. If $M_n = \max_{j \leq n}|t_j|$, then $|t_n| \leq |\tau_d| + C + 4M_{n-1}/n$, so for $n \geq 8$, $|t_n| \leq |\tau_d| + C + M_{n-1}/2$, and $M_n \leq M := \max(M_7, 2(|\tau_d| + C))$ for every $n$. The two end terms of the sum are $(t_1 + t_{n-1})/n$, and the others total at most $M\bigl(2/\binom{n}{2} + (n-5)/\binom{n}{3}\bigr) = O(1/n^2)$. Hence $t_n = \tau_d + O(1/n)$, then $t_{n-1} = \tau_d + O(1/n)$, and
+\[
+t_n = \tau_d - \frac{\tau_d + t_1}{n} + O\Bigl(\frac{1}{n^2}\Bigr), \qquad t_1 = \ell  c_d.
+\]
+
+\textbf{Step 4: $\tau_d \neq 0$.} $\log_{10}(1 + 1/d) = 1/9$ would need $1 + 1/d = 10^{1/9} = 1.2915\ldots$, that is $d = 3.43\ldots$, which is not an integer. So $|c_d^{(n)}| \sim |\tau_d|\, n!/\ell ^n$, and $\sum_n c_d^{(n)}K^{-n}$ diverges for every $K$. \qed
+
+\textbf{Numerical check} (\texttt{coeff\_asymptotics.py}). Computing $\mathbb{E}\,\mathbf{1}_{\mathcal{P}_d}(\Gamma_n)$ with regularized incomplete Gamma functions and solving~\eqref{eq:esm_div_rec} reproduces $c_d$, $c_d^{(2)}$, $c_d^{(3)}$ and $c_1^{(8)} = 7.2510$ of the main paper for every digit, and satisfies the Fourier bound of Step~2 for every $n \leq 80$. For $d = 1$, $n^2\bigl(t_n - \tau_1 + (\tau_1 + t_1)/n\bigr)$ is $-0.54$, $-0.40$, $-0.34$ and $-0.32$ at $n = 10$, $20$, $40$ and $80$, as the $O(1/n^2)$ term requires.
+
+\subsection{Proof of the Two-Scale Theorem (Theorem~\mainThmTwoScale)}
+\label{sec:esm_two_scale}
+
+The proof expands the prime count on each digit interval with the two-term Prime Number Theorem (Lemmas~\ref{lem:esm_pnt} and~\ref{lem:esm_digit}), averages the complete decades with geometric weights (Lemma~\ref{lem:geometric_avg} below), adds the partial decade, and divides. We use the notation $D_d$, $E_d$, $g_d$ and $\mathcal{B}(\eta)$ of the closed form of $\Phi_d$ in the main paper.
+
+\begin{lemma}[Geometric Weighted Averaging]\label{lem:geometric_avg}
+Let $\{a_k\}_{k=1}^{K}$ be a bounded sequence with $a_k = a + b/k + O(1/k^2)$ for constants $a$ and $b$, and let $w_k = 10^k k^{-\gamma}(1 + O(1/k))$ be positive weights, for some real $\gamma$. Define $W_K = \sum_{k=1}^{K} w_k$. Then
+\[
+\frac{1}{W_K}\sum_{k=1}^{K} w_k \, a_k = a + \frac{b}{K} + O\!\left(\frac{1}{K^2}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a_k = a + b/K + b(K-k)/(kK) + O(k^{-2})$. For $K/2 \leq k \leq K$ the weights satisfy $w_k/W_K \leq w_k/w_K \leq C\, 10^{-(K-k)}$ with $C$ independent of $k$ and $K$, so
+\[
+\frac{1}{W_K}\sum_{K/2 \leq k \leq K} w_k \left(\frac{|b|(K-k)}{kK} + \frac{O(1)}{k^2}\right) \leq \frac{2C}{K^2}\sum_{j \geq 0} 10^{-j}\bigl(|b|\, j + O(1)\bigr) = O\!\left(\frac{1}{K^2}\right).
+\]
+The decades $k < K/2$ carry total weight $O(K^{|\gamma| + 1}\, 10^{-K/2})\, W_K$, and since $a_k$ is bounded they contribute $O(K^{|\gamma|+1}\, 10^{-K/2})$, which is $O(K^{-2})$. Together these give the result.
+\end{proof}
+
+\begin{proof}
+The idea is that two different things happen to the primes below $N$. The complete decades below $10^K$ hold a fraction $1/\eta + O(1/K)$ of them, and because the decade weights grow geometrically, their digit mix is a weighted average dominated by the last few decades; that average carries the slow drift $c_d/K$. The partial decade $[10^K, N]$ holds the remaining fraction $1 - 1/\eta + O(1/K)$, which does not shrink, and it fills the digits $1, \ldots, m$ in order; that produces the sawtooth $P_d(\eta)$. The steps below compute both contributions to order $1/K$ and divide by $\pi(N)$, which keeps the error uniform in $\eta$ because $\pi(N) \geq \pi(10^K)$.
+
+Write $N = \eta \cdot 10^K$ with $K = \lfloor \log_{10} N \rfloor$, $\eta \in [1,10)$, $m = \lfloor \eta \rfloor$, and $f = \eta - m$.
+
+\textbf{Step 1: Decomposition into complete decades and partial decade.}
+The digit-$d$ prime count decomposes as
+\begin{equation}\label{eq:decomposition}
+\pi_d(N) = \underbrace{\sum_{k=0}^{K-1} \pi_{k,d}}_{\text{complete decades}} + \underbrace{\pi_{K,d}^*}_{\text{partial decade}},
+\end{equation}
+where $\pi_{K,d}^*$ counts digit-$d$ primes in $[10^K, N]$. For $k \geq 1$ both ends of $I_{k,d} := [d \cdot 10^k, (d+1)\cdot 10^k)$ are composite, so $\pi_{k,d} = \pi((d+1) \cdot 10^k) - \pi(d \cdot 10^k)$ counts the primes in $I_{k,d}$. For $k = 0$ we let $\pi_{0,d}$ count the one-digit primes with digit $d$ directly; they contribute $O(1)$.
+
+The partial decade decomposes by digit: for $d < m$, the full interval $[d \cdot 10^K, (d+1) \cdot 10^K)$ lies within $[10^K, N]$, so $\pi_{K,d}^* = \pi_{K,d}$; for $d = m$, the interval is truncated to $[m \cdot 10^K, N]$, closed at $N$; for $d > m$, $\pi_{K,d}^* = 0$.
+
+\textbf{Step 2: Digit-interval counts via the PNT.}
+By Lemma~\ref{lem:esm_pnt}, writing $\Lambda_k := k\ln 10$:
+\begin{equation}\label{eq:pikd_expanded}
+\pi_{k,d} = \frac{(d+1) \cdot 10^k}{\Lambda_k + \ln(d\!+\!1)} - \frac{d \cdot 10^k}{\Lambda_k + \ln d} + \frac{10^k}{\Lambda_k^2} + O\!\left(\frac{10^k}{k^3}\right).
+\end{equation}
+The term $10^k/\Lambda_k^2$ comes from the second term of Lemma~\ref{lem:esm_pnt} and does not depend on~$d$.
+
+\textbf{Step 3: Asymptotic expansion of digit-interval counts.}
+Expanding $(\Lambda_k + \ln d)^{-1} = \Lambda_k^{-1}(1 - \ln d/\Lambda_k + O(k^{-2}))$ and defining $\mathcal{A}_d := (d+1)\ln(d+1) - d\ln d$:
+\begin{equation}\label{eq:pikd_final}
+\pi_{k,d} = \frac{10^k}{\Lambda_k}\!\left(1 + \frac{1 - \mathcal{A}_d}{\Lambda_k}\right) + O\!\left(\frac{10^k}{k^3}\right),
+\end{equation}
+which is Lemma~\ref{lem:esm_digit}.
+
+\textbf{Step 4: Complete-decade digit proportions.}
+Summing~\eqref{eq:pikd_final} over $d = 1, \ldots, 9$ and using $\sum \mathcal{A}_d = 10\ln 10$ (the telescoping identity, since $\mathcal{A}_d = (d+1)\ln(d+1) - d\ln d$), the fraction of $(k\!+\!1)$-digit primes with leading digit~$d$ is
+\[
+r_{k,d} := \frac{\pi_{k,d}}{\sum_d \pi_{k,d}} = \frac{1}{9} + \frac{1}{9\Lambda_k}\!\left(\frac{10\ln 10}{9} - \mathcal{A}_d\right) + O(k^{-2}).
+\]
+
+\textbf{Step 5: Weighted average over complete decades.}
+The weight of decade $k$ in the cumulative total is its true prime count, normalized (the factor $9/\ln 10$ cancels when the weights are normalized). Summing Step~3 over the nine digits gives
+\[
+w_k := \frac{\ln 10}{9}\bigl(\pi(10^{k+1}) - \pi(10^k)\bigr) = \frac{10^k}{k}\Bigl(1 + O\Bigl(\frac{1}{k}\Bigr)\Bigr),
+\]
+which is the form Lemma~\ref{lem:geometric_avg} needs. Step~4 yields $r_{k,d} = 1/9 + c_d/k + O(1/k^2)$. Applying Lemma~\ref{lem:geometric_avg} with $(a, b, \gamma) = (1/9, c_d, 1)$ and upper index $K - 1$, and replacing $1/(K-1)$ by $1/K$ at a cost $O(1/K^2)$, the weighted average for $1 \leq k \leq K-1$ is
+\[
+\frac{\pi_d(10^K)}{\pi(10^K)} = \frac{1}{9} + \frac{c_d}{K} + O\!\left(\frac{1}{K^2}\right),
+\]
+where $c_d = (1/9)(10/9 - \mathcal{A}_d/\ln 10)$, which is the decade-endpoint result (Corollary~\mainCorConstants\ of the main paper).
+
+\textbf{Step 6: Partial-decade contribution.}
+Substituting $t = s \cdot 10^K$ gives, for each integer $j$ with $1 \leq j \leq m-1$:
+\[
+\operatorname{li}((j+1)\cdot 10^K) - \operatorname{li}(j \cdot 10^K)
+= \frac{10^K}{\Lambda_K}\!\left(1 + \frac{1 - \mathcal{A}_j}{\Lambda_K}\right) + O\!\left(\frac{10^K}{K^3}\right),
+\]
+and for the partial interval $[m \cdot 10^K, \eta \cdot 10^K)$:
+\[
+\operatorname{li}(\eta \cdot 10^K) - \operatorname{li}(m \cdot 10^K)
+= \frac{10^K}{\Lambda_K}\!\left(f + \frac{f - \mathcal{B}(\eta)}{\Lambda_K}\right) + O\!\left(\frac{10^K}{K^3}\right),
+\]
+where $\mathcal{B}(\eta) = \eta\ln\eta - m\ln m$. The same expansions hold with $\pi$ in place of $\operatorname{li}$: both functions equal $x/\ln x + x/(\ln x)^2 + O(x/(\ln x)^3)$, by Lemma~\ref{lem:esm_pnt} and two integrations by parts, so replacing one by the other changes each interval count by $O(10^K/K^3)$. The telescoping identity $\sum_{j=1}^{m-1} \mathcal{A}_j = m\ln m$ follows from $\mathcal{A}_j = (j+1)\ln(j+1) - j\ln j$.
+
+Define the digit-dependent partial-decade count indicator:
+\[
+g_d = \mathbf{1}(d < m) + f \cdot \mathbf{1}(d = m), \qquad
+q_d = (1 - \mathcal{A}_d)\cdot\mathbf{1}(d < m) + (f - \mathcal{B}(\eta))\cdot\mathbf{1}(d = m).
+\]
+Then the partial-decade contribution to digit~$d$ is $(10^K/\Lambda_K)(g_d + q_d/\Lambda_K) + O(10^K/K^3)$.
+
+\textbf{Step 7: Assembly of the ratio.}
+The complete-decade contribution to digit~$d$ is
+\[
+\pi_d(10^K) = \frac{10^K}{\Lambda_K}\!\left(\frac{1}{9} + \frac{1/9 + c_d\ln 10}{\Lambda_K}\right) + O\!\left(\frac{10^K}{K^3}\right),
+\]
+using $\pi(10^K) = (10^K/\Lambda_K)(1 + 1/\Lambda_K) + O(10^K/K^3)$ from the two-term PNT. Adding the partial-decade contribution:
+\begin{align*}
+\pi_d(N) &= \frac{10^K}{\Lambda_K}\!\left(D_d + \frac{E_d}{\Lambda_K}\right) + O\!\left(\frac{10^K}{K^3}\right), \\
+\pi(N) &= \frac{10^K}{\Lambda_K}\!\left(\eta + \frac{\eta(1-\ln\eta)}{\Lambda_K}\right) + O\!\left(\frac{10^K}{K^3}\right),
+\end{align*}
+where $D_d = 1/9 + g_d$ and $E_d = (1/9 + c_d\ln 10) + q_d$.
+
+\textbf{Step 8: Extraction of the two-scale expansion.}
+Dividing and expanding to $O(1/\Lambda_K)$:
+\[
+\frac{\pi_d(N)}{\pi(N)} = \frac{D_d}{\eta}\!\left(1 + \frac{1}{\Lambda_K}\!\left(\frac{E_d}{D_d} - (1-\ln\eta)\right)\right) + O\!\left(\frac{1}{K^2}\right).
+\]
+
+The leading term $D_d/\eta = (1/9 + g_d)/\eta = P_d(\eta)$. Converting $1/\Lambda_K = 1/(K\ln 10)$ to $1/K$:
+\[
+\frac{\pi_d(N)}{\pi(N)} = P_d(\eta) + \frac{\Phi_d(\eta)}{K} + O\!\left(\frac{1}{K^2}\right),
+\]
+with $\Phi_d(\eta) = P_d(\eta) \cdot (E_d/D_d - 1 + \ln\eta)/\ln 10$.
+
+\textbf{Verification of properties.}
+\emph{(i)} At $\eta = 1$: $m = 1$, $f = 0$, so $g_d = q_d = 0$ for all $d$, giving $P_d(1) = (1/9)/1 = 1/9$. Also $D_d = 1/9$, $E_d = 1/9 + c_d\ln 10$, hence $\Phi_d(1) = (1/9)\cdot(9(1/9 + c_d\ln 10) - 1)/\ln 10 = c_d$.
+
+\emph{(ii)} As $\eta \to 10^-$: $m = 9$, $f \to 1$ and $\mathcal{B}(\eta) \to 10\ln 10 - 9\ln 9 = \mathcal{A}_9$, so $g_d \to 1$ and $q_d \to 1 - \mathcal{A}_d$ for all $d$. Hence $P_d \to 10/(9 \cdot 10) = 1/9$, $D_d \to 10/9$ and $E_d \to 10/9 + c_d\ln 10 - \mathcal{A}_d$. With $\mathcal{A}_d = \ln 10\,(10/9 - 9c_d)$ this gives $E_d/D_d - 1 + \ln 10 \to 9c_d\ln 10$, so $\Phi_d \to c_d$.
+
+\emph{(iii)} $\sum_d P_d(\eta) = (9 + 9(m-1) + 9f)/(9\eta) = 9\eta/(9\eta) = 1$. For $\Phi_d$, write $\Phi_d(\eta) = (E_d - D_d(1 - \ln\eta))/(\eta\ln 10)$. Since $\sum_d c_d = 0$ and $\sum_{j<m}\mathcal{A}_j = m\ln m$, we get $\sum_d E_d = 1 + (m-1) - m\ln m + f - \mathcal{B}(\eta) = \eta(1 - \ln\eta)$, while $\sum_d D_d = \eta$. So $\sum_d \Phi_d(\eta) = 0$.
+
+\emph{(iv)} As $\eta \to m^-$ we have $\lfloor\eta\rfloor = m-1$ and $f \to 1$, so $g_d \to \mathbf{1}(d < m-1) + \mathbf{1}(d = m-1) = \mathbf{1}(d < m)$, which is the value of $g_d$ at $\eta = m$. Likewise $(f - \mathcal{B}(\eta))\,\mathbf{1}(d = m-1) \to (1 - \mathcal{A}_{m-1})\,\mathbf{1}(d = m-1)$, which matches the term $(1 - \mathcal{A}_d)\,\mathbf{1}(d < m)$ at $\eta = m$. Hence $D_d$ and $E_d$, and with them $P_d$ and $\Phi_d$, are continuous at $\eta = m$. Their $\eta$-derivatives are not: the variable part $f$ moves from digit $m-1$ to digit $m$, so the one-sided derivatives of $g_d$ at $\eta = m$ differ for $d \in \{m-1, m\}$.
+\end{proof}
+
+\subsection{Direct Proof of the Prime--Zero Duality (Corollary~\mainCorDuality)}
+\label{sec:esm_duality_proof}
+
+Main Corollary~\mainCorDuality\ is the case $n = 1$ of main Proposition~\mainPropZeroLaw. This direct proof applies the digit-interval decomposition of the two-scale theorem to the Riemann--von Mangoldt formula, and so shows where the sign reversal comes from.
+
+\begin{proof}
+Let $0 < \gamma_1 \leq \gamma_2 \leq \cdots$ be the ordinates of the nontrivial zeros of $\zeta(s)$ in the upper half-plane, listed with multiplicity; no assumption on their real parts is needed. We analyze the leading-digit distribution of this sequence via its counting function $N(T) = \#\{n : \gamma_n \leq T\}$, applying the same digit-interval decomposition used for primes. The Riemann--von Mangoldt formula gives:
+\[
+N(T) = \frac{T}{2\pi} \log \frac{T}{2\pi} - \frac{T}{2\pi} + O(\log T).
+\]
+For large $T$, this behaves as $N(T) \sim (T/2\pi) \log T$. The key difference from primes: the logarithm appears in the \emph{numerator}, not the denominator.
+
+For zeros with imaginary part in $[d \cdot 10^k, (d+1) \cdot 10^k)$, expand the Riemann--von Mangoldt formula at each endpoint. Writing $C = 1 + \log(2\pi)$ for the constant term:
+\[
+N((d+1) \cdot 10^k) - N(d \cdot 10^k) = \frac{10^k}{2\pi}\bigl[\Lambda_k + \mathcal{A}_d - C\bigr] + O(\log(10^k)),
+\]
+where $\mathcal{A}_d = (d+1)\log(d+1) - d\log d$ as before, $\bar{\mathcal{A}} = \sum_{d=1}^{9} \mathcal{A}_d = 10\log 10$, and $\Lambda_k = k\log 10$. Summing over all nine digits:
+\[
+N(10^{k+1}) - N(10^k) = \frac{10^k}{2\pi}\bigl[9\Lambda_k + \bar{\mathcal{A}} - 9C\bigr] + O(k).
+\]
+The digit proportion within decade~$k$ is therefore
+\[
+\frac{N((d+1)10^k) - N(d \cdot 10^k)}{N(10^{k+1}) - N(10^k)} = \frac{\Lambda_k + \mathcal{A}_d - C}{9\Lambda_k + \bar{\mathcal{A}} - 9C} + O(10^{-k}).
+\]
+Factor the denominator as $9(\Lambda_k + \bar{\mathcal{A}}/9 - C)$ and expand:
+\[
+= \frac{1}{9}\cdot\frac{\Lambda_k + \mathcal{A}_d - C}{\Lambda_k + \bar{\mathcal{A}}/9 - C} = \frac{1}{9}\left(1 + \frac{\mathcal{A}_d - \bar{\mathcal{A}}/9}{\Lambda_k} + O(k^{-2})\right).
+\]
+The key difference from primes: for primes, the logarithm in the denominator of $\pi(x) \sim x/\log x$ produces the correction $(\bar{\mathcal{A}}/9 - \mathcal{A}_d)/(9\Lambda_k)$ after expanding $(1+\epsilon)^{-1}$ (Step~4 of the proof of main Theorem~\mainThmTwoScale, Section~\ref{sec:esm_two_scale}). For zeros, the logarithm in the numerator of $N(T) \sim (T/2\pi)\log T$ produces the opposite correction $(\mathcal{A}_d - \bar{\mathcal{A}}/9)/(9\Lambda_k)$ directly from the linear expansion. Passing from single-decade to cumulative proportions via the same geometric-weighted average as in main Theorem~\mainThmTwoScale\ (Lemma~\ref{lem:geometric_avg} with $\gamma = -1$, since the zero decades carry weights $10^k k\,(1 + O(1/k))$), we obtain at decade endpoints $T = 10^K$:
+\[
+\frac{N_d(T)}{N(T)} = \frac{1}{9} + \frac{\mathcal{A}_d - \bar{\mathcal{A}}/9}{9\Lambda_K} + O(K^{-2}) = \frac{1}{9} - \frac{c_d}{\log_{10} T} + O\!\left(\frac{1}{(\log_{10} T)^2}\right),
+\]
+where the last equality uses $c_d = (\bar{\mathcal{A}}/9 - \mathcal{A}_d)/(9\ln 10)$ and $\Lambda_K = K\ln 10$.
+The sign reversal $c_d^{(\zeta)} = -c_d^{(p)}$ is now explicit in the algebra.
+
+It remains to bound the $O(\log T)$ error in the Riemann--von Mangoldt formula. It changes the count on each digit interval $[d \cdot 10^k, (d+1) \cdot 10^k)$ by $O(k)$. The same bound covers zeros whose ordinate equals a digit boundary: $N(T)$ counts $(0, T]$, so $N(b) - N(a)$ counts $(a, b]$ rather than $[a, b)$, and each jump of $N$ is $O(\log T)$. Together these give the $O(10^{-k})$ in the single-decade proportion above. Summed over the decades $k < K$, the errors total $O(K^2)$ zeros. Against $N(10^K) \asymp K \cdot 10^K$ they change the cumulative proportion by $O(K \cdot 10^{-K})$, far below the $O(1/K^2)$ remainder.
+\end{proof}
+
+\subsection{Sharpness of Universality and the Twin-Prime Case}
+\label{sec:esm_univ_sharp}
+
+These complete main Theorem~\mainThmUniversality; the proof of that theorem is in Section~\ref{sec:esm_proof_universality}.
+
+\begin{remark}[The error term cannot be relaxed]\label{rem:univ_sharp}
+A smooth term $\gamma_0 x/(\log x)^{\beta+1}$ in $E_A$ does no harm: at leading order it adds the same amount to every digit interval of a decade, so $c_d$ is unchanged. In particular $A(x) = x/(\log x)^\beta$, which equals $\int_2^x dt/(\log t)^\beta - \beta x/(\log x)^{\beta+1} + O(x/(\log x)^{\beta+2})$, has the constants $\beta c_d$. The hypothesis $A(x) = x/(\log x)^\beta + O(x/(\log x)^{\beta+1})$ is nevertheless not enough. Let $A(x) = x/(\log x)^\beta + x\sin(2\pi\log_{10} x)/(\log x)^{\beta+1}$, which is increasing for large $x$, and take a sequence with counting function $\lfloor A(x) \rfloor$. Each digit interval $I_{k,d}$ gains $h_d\, 10^k/\Lambda_k^{\beta+1}$ at leading order, with $h_d = (d+1)\sin(2\pi\log_{10}(d+1)) - d\sin(2\pi\log_{10} d)$. The constants are therefore $\beta c_d + h_d/(9\ln 10)$, and the shift is $+0.092$ for $d = 1$ (\texttt{s17\_checks.py}). An error term of the same order as the correction can carry digit-dependent oscillation on the scale of the digit intervals.
+\end{remark}
+
+\begin{corollary}[Twin Prime Digit Distribution, conditional]\label{cor:twin}
+Suppose that the twin-prime counting function satisfies a quantitative form of the Hardy--Littlewood conjecture, in the integral form
+\[
+\pi_2(x) = 2C_2\int_2^x \frac{dt}{(\log t)^2} + O\!\left(\frac{x}{(\log x)^4}\right), \qquad C_2 \approx 0.66.
+\]
+Then by Theorem~\mainThmUniversality with $\beta = 2$, twin primes have double the digit bias of primes:
+\[
+c_d^{(\mathrm{twin})} = 2 c_d, \quad \text{so } c_1^{(\mathrm{twin})} \approx 0.113, \quad c_9^{(\mathrm{twin})} \approx -0.067,
+\]
+with remainder $O(1/K^2)$.
+\end{corollary}
+
+The constant $C_2$ cancels from the proportions. What this hypothesis supplies is the integral form with a small enough error; the asymptotic $\pi_2(x) \sim 2C_2 x/(\log x)^2$ alone would not suffice (Remark~\ref{rem:univ_sharp}). At $N = 10^9$ the first-order term $2c_1/K$ predicts that digit~1 is overrepresented among twin primes at the decade endpoint by about 1.3 percentage points, against $c_1/K \approx 0.6$ for primes. Higher-order terms are not small at this cutoff, so these are first-order figures.
+
+\section{Counterexample: Why Zero Density Is Insufficient}
+\label{sec:esm_counterexample}
+%==============================================================================
+
+This section proves that zero natural density alone does not imply uniform digit distribution. The sequence $\{2^n\}$ provides a counterexample.
+
+\begin{theorem}
+The sequence $(2^n)_{n \geq 1}$ has zero natural density but follows Benford's Law, not uniform distribution.
+\end{theorem}
+
+\begin{proof}
+\textbf{Zero density.} The counting function $A(x) = \#\{n : 2^n \leq x\} = \lfloor \log_2 x \rfloor$ satisfies $A(x)/x \to 0$.
+
+\textbf{Benford behavior.} The leading digit of $2^n$ is $d$ if and only if $d \leq 10^{\{n \log_{10} 2\}} < d+1$, i.e., $\{n \log_{10} 2\} \in [\log_{10} d, \log_{10}(d+1))$.
+
+Since $\log_{10} 2$ is irrational, by Weyl's equidistribution theorem, the sequence $(n \log_{10} 2 \mod 1)$ is equidistributed on $[0,1)$. Therefore:
+\[
+\lim_{N \to \infty} \frac{\#\{n \leq N : D_1(2^n) = d\}}{N} = \log_{10}(d+1) - \log_{10} d = \log_{10}\left(\frac{d+1}{d}\right).
+\]
+
+This is exactly Benford's Law.
+
+\textbf{Why U-ASYMP fails.} The counting function $A(x) = O(\log x)$ does not satisfy condition (iii) of U-ASYMP. We cannot write $A(x) \sim x/L(x)$ for any slowly varying $L$ because $A(x)$ grows too slowly.
+\end{proof}
+
+This counterexample shows that the U-ASYMP criterion is sharp: the slowly varying condition cannot be removed.
+
+%==============================================================================
+\section{GBL Structural Properties}
+\label{sec:esm_relocated}
+%==============================================================================
+
+Two properties of Benford's Law have analogues for the GBL family. Write $S(x)$ for the significand of $x > 0$, and $B_\alpha$ for the law on $[1,10)$ with distribution function $(s^\alpha - 1)/(10^\alpha - 1)$, so that $B_1$ is uniform and $B_\alpha \to$ Benford as $\alpha \to 0$. The leading digits of a random variable whose significand has law $B_\alpha$ follow $\GBL(\alpha)$.
+
+\textbf{Benford absorption under products.} If $Y$ is Benford and $X$ is independent of $Y$, then $XY$ is Benford whatever the law of $X$: the convolution of any law on the circle $\mathbb{R}/\mathbb{Z}$ with the uniform law is uniform. Products of many independent factors need a hypothesis. Factors equal to 1 or 10 never move the significand. A sufficient condition is that the factors $X_1, X_2, \ldots$ are independent and identically distributed and that $\log_{10} X_1$ modulo~1 is not supported on a coset of a finite subgroup of the circle. Then every nonzero Fourier coefficient of $\log_{10} X_1$ modulo~1 has modulus below~1, and the product $X_1 \cdots X_n$ tends to Benford in distribution.
+
+\begin{proposition}[Power maps on the GBL family]\label{prop:esm_power_map}
+If $S(X)$ has law $B_\alpha$ with $\alpha > 0$ and $k \geq 1$ is an integer, then $S(X^k)$ has law $B_{\alpha/k}$. In particular the leading digits of $X^k$ follow $\GBL(\alpha/k)$.
+\end{proposition}
+
+\begin{proof}
+For $s \in [1,10)$, $S(X^k) < s$ exactly when $S(X) \in [10^{j/k}, (10^j s)^{1/k})$ for some $j \in \{0, \ldots, k-1\}$. With $r = 10^{\alpha/k}$,
+\[
+\Prob\bigl(S(X^k) < s\bigr) = \sum_{j=0}^{k-1} \frac{(10^j s)^{\alpha/k} - 10^{j\alpha/k}}{10^\alpha - 1} = \bigl(s^{\alpha/k} - 1\bigr)\frac{\sum_{j<k} r^j}{r^k - 1} = \frac{s^{\alpha/k} - 1}{10^{\alpha/k} - 1}. \qedhere
+\]
+\end{proof}
+
+The proposition needs the whole significand law, not only the nine digit probabilities. For example, if $S(X)$ is uniform the leading digits of $X$ are exactly uniform, while $X^2$ has leading digit~1 with probability $(\sqrt2 - 1)/(\sqrt{10} - 1) \approx 0.192$, which is $p_1(1/2)$. This is the mechanism behind the S-class limit of Theorem~\ref{thm:classification} for perfect powers: if $n$ is uniform on $[0, 10^{K/k}]$, then $n^k$ has density proportional to $y^{1/k - 1}$ on $[0, 10^K]$, and the significand law of that density tends to $B_{1/k}$.
+
+%==============================================================================
+\section{Reference Tables and Code}
+\label{sec:esm_validation}
+%==============================================================================
+\subsection{Additional Reference Tables}
+\label{sec:esm_tables}
+
+Table~\ref{tab:gbl_probs} lists GBL digit probabilities. Tables~\ref{tab:base_constants} and~\ref{tab:base_scaling} give the base-dependence constants that the main paper cites.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{The GBL family interpolates smoothly between Benford and uniform.} Leading digit probabilities $p_d(\alpha)$ for selected values of $\alpha$.}
+\label{tab:gbl_probs}
+\begin{tabular}{c|ccccc}
+\toprule
+$d$ & $\alpha=0$ & $\alpha=0.25$ & $\alpha=0.5$ & $\alpha=0.75$ & $\alpha=1$ \\
+\midrule
+1 & 0.301 & 0.243 & 0.192 & 0.147 & 0.111 \\
+2 & 0.176 & 0.163 & 0.147 & 0.129 & 0.111 \\
+3 & 0.125 & 0.126 & 0.124 & 0.119 & 0.111 \\
+4 & 0.097 & 0.104 & 0.109 & 0.111 & 0.111 \\
+5 & 0.079 & 0.090 & 0.099 & 0.106 & 0.111 \\
+6 & 0.067 & 0.079 & 0.091 & 0.102 & 0.111 \\
+7 & 0.058 & 0.071 & 0.084 & 0.098 & 0.111 \\
+8 & 0.051 & 0.065 & 0.079 & 0.095 & 0.111 \\
+9 & 0.046 & 0.059 & 0.075 & 0.092 & 0.111 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Convergence constants $c_{d,b}$ for selected bases.} Positive values indicate overrepresentation; negative values indicate underrepresentation. Rows $d \leq 7$ are shown; each full column sums to zero. Base~2 has $c_{1,2} = 0$ trivially.}
+\label{tab:base_constants}
+\small
+\begin{tabular}{c|ccccccc}
+\toprule
+$d$ & $b=2$ & $b=3$ & $b=4$ & $b=8$ & $b=10$ & $b=12$ & $b=16$ \\
+\midrule
+1 & $0.000$ & $+0.119$ & $+0.111$ & $+0.068$ & $+0.057$ & $+0.048$ & $+0.038$ \\
+2 & --- & $-0.119$ & $-0.015$ & $+0.032$ & $+0.031$ & $+0.029$ & $+0.025$ \\
+3 & --- & --- & $-0.096$ & $+0.009$ & $+0.015$ & $+0.017$ & $+0.017$ \\
+4 & --- & --- & --- & $-0.009$ & $+0.003$ & $+0.008$ & $+0.011$ \\
+5 & --- & --- & --- & $-0.022$ & $-0.007$ & $\approx 0$ & $+0.006$ \\
+6 & --- & --- & --- & $-0.034$ & $-0.015$ & $-0.006$ & $+0.002$ \\
+7 & --- & --- & --- & $-0.044$ & $-0.022$ & $-0.011$ & $-0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Scaling of maximum digit bias with base.} The product $c_{1,b} \cdot b$ approaches~1 as $b \to \infty$, with a logarithmic correction term. The total variation $\mathrm{TV}(b) = \frac{1}{2}\sum_{d=1}^{b-1}|p_d^B(b) - \frac{1}{b-1}|$ between Benford and uniform in base~$b$ is the distance between the two laws (\texttt{tv\_base100.py}).}
+\label{tab:base_scaling}
+\small
+\begin{tabular}{c|cccc}
+\toprule
+$b$ & $c_{1,b}$ & $c_{1,b} \cdot b$ & $1 - 2\ln 2/\ln b$ & $\mathrm{TV}(b)$ \\
+\midrule
+3 & 0.1191 & 0.357 & $-0.262$ & 0.131 \\
+5 & 0.0972 & 0.486 & 0.139 & 0.183 \\
+8 & 0.0680 & 0.544 & 0.333 & 0.243 \\
+10 & 0.0566 & 0.566 & 0.398 & 0.269 \\
+16 & 0.0378 & 0.604 & 0.500 & 0.314 \\
+36 & 0.0183 & 0.660 & 0.613 & 0.385 \\
+100 & 0.0072 & 0.716 & 0.699 & 0.459 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Decade-Endpoint Frequencies and the First-Order Law}
+\label{sec:esm_endpoint_tables}
+
+These tables carry the exact-count data behind Figure~\mainFigHero(a) and Table~\mainTabDiscovery\ of the main paper digit by digit. Table~\ref{tab:esm_alpha_comparison} compares the fitted GBL parameter with the first-order law and the Luque--Lacasa law (main Section~\mainSecLL).
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Prime digit frequencies converge to uniform across fifteen orders of magnitude.} Each entry shows the proportion $\pi_d(N)/\pi(N)$ at the indicated scale $N$. The ``Fit $\alpha$'' column gives the least-squares GBL parameter. At $N = 10^{18}$, primes are 97.5\% of the way from Benford ($\alpha = 0$) to uniform ($\alpha = 1$). All entries are exact counts (\texttt{primecount}).}
+\label{tab:esm_prime_frequencies}
+\small
+\begin{tabular}{c|ccccccccc|c}
+\toprule
+$N$ & $d=1$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & Fit $\alpha$ \\
+\midrule
+$10^3$ & .149 & .113 & .113 & .119 & .101 & .107 & .107 & .101 & .089 & 0.79 \\
+$10^4$ & .130 & .119 & .113 & .113 & .107 & .110 & .102 & .103 & .103 & 0.87 \\
+$10^5$ & .124 & .118 & .114 & .111 & .110 & .106 & .107 & .105 & .105 & 0.90 \\
+$10^6$ & .122 & .116 & .114 & .111 & .110 & .108 & .107 & .106 & .105 & 0.92 \\
+$10^7$ & .120 & .116 & .113 & .112 & .110 & .109 & .108 & .107 & .106 & 0.93 \\
+$10^8$ & .119 & .115 & .113 & .111 & .110 & .109 & .108 & .107 & .107 & 0.94 \\
+$10^9$ & .118 & .115 & .113 & .111 & .110 & .109 & .108 & .108 & .107 & 0.95 \\
+$10^{12}$ & .116 & .114 & .112 & .111 & .110 & .110 & .109 & .109 & .108 & 0.96 \\
+$10^{15}$ & .115 & .113 & .112 & .111 & .111 & .110 & .110 & .109 & .109 & 0.97 \\
+$10^{18}$ & .114 & .113 & .112 & .111 & .111 & .110 & .110 & .110 & .109 & 0.98 \\
+\midrule
+Benford & .301 & .176 & .125 & .097 & .079 & .067 & .058 & .051 & .046 & 0.00 \\
+Uniform & .111 & .111 & .111 & .111 & .111 & .111 & .111 & .111 & .111 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three features stand out across the range of Table~\ref{tab:esm_prime_frequencies}: the digit-1 frequency drops from 0.149 to 0.114 while digit-9 rises from 0.089 to 0.109; the ordering of frequencies shifts steadily toward uniformity; and the fitted GBL parameter $\alpha$ increases from 0.79 to 0.975, tracking the journey from Benford toward uniform. At small $N$, sampling noise is visible (e.g., at $N = 10^3$ with only 168 primes, digits 2 and 3 are tied at 0.113), but the systematic trend emerges clearly by $N = 10^5$.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Predicted versus observed deviations from uniformity at decade endpoints.} For digits 1 and 9 at eight decade endpoints, with exact prime counts, we compare the first-order prediction $\Delta_d^{\text{pred}} = c_d/K$ (Corollary~\mainCorConstants\ of the main paper) with the observed deviation $\Delta_d^{\text{obs}} = \pi_d(10^K)/\pi(10^K) - 1/9$. The ``Ratio'' column shows $|\Delta^{\text{pred}}/\Delta^{\text{obs}}|$: the first-order term captures 50\% of the deviation at $K = 3$ (168 primes), 89\% at $K = 8$ and 95\% at $K = 18$ for digit~1. The approach to 100\% is slow because the second-order term has the same sign (main Proposition~\mainPropSecondOrder).}
+\label{tab:esm_error_analysis}
+\small
+\begin{tabular}{c|ccc|ccc}
+\toprule
+ & \multicolumn{3}{c|}{Digit 1 ($c_1 = +0.0566$)} & \multicolumn{3}{c}{Digit 9 ($c_9 = -0.0334$)} \\
+$N$ & $\Delta_1^{\text{pred}}$ & $\Delta_1^{\text{obs}}$ & Ratio & $\Delta_9^{\text{pred}}$ & $\Delta_9^{\text{obs}}$ & Ratio \\
+\midrule
+$10^{3}$ & $+0.0189$ & $+0.0377$ & 50\% & $-0.0111$ & $-0.0218$ & 51\% \\
+$10^{4}$ & $+0.0141$ & $+0.0191$ & 74\% & $-0.0084$ & $-0.0078$ & 107\% \\
+$10^{5}$ & $+0.0113$ & $+0.0133$ & 85\% & $-0.0067$ & $-0.0062$ & 107\% \\
+$10^{6}$ & $+0.0094$ & $+0.0110$ & 86\% & $-0.0056$ & $-0.0063$ & 89\% \\
+$10^{7}$ & $+0.0081$ & $+0.0093$ & 87\% & $-0.0048$ & $-0.0053$ & 90\% \\
+$10^{8}$ & $+0.0071$ & $+0.0080$ & 89\% & $-0.0042$ & $-0.0044$ & 95\% \\
+$10^{12}$ & $+0.0047$ & $+0.0051$ & 93\% & $-0.0028$ & $-0.0029$ & 97\% \\
+$10^{18}$ & $+0.0031$ & $+0.0033$ & 95\% & $-0.0019$ & $-0.0019$ & 98\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ratio column in Table~\ref{tab:esm_error_analysis} shows how slowly the first-order formula becomes accurate. At $N = 10^3$ (168 primes) the first-order term captures only half the observed deviation. The ratio rises to 86\% at $N = 10^6$, 89\% at $10^8$ and 95\% at $10^{18}$ for digit~1. The shortfall is mostly the second-order term: since $c_1^{(2)} > 0$ and $c_9^{(2)} < 0$, it has the same sign as the first-order term for both digits, and so the first-order term alone undershoots. The digit-9 ratios of 107\% at $K = 4$ and $K = 5$ go the other way. They are fluctuations from the remainder in the prime number theorem, which is still comparable to the asymptotic terms at such small~$K$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+% Title
+\node[font=\small\bfseries] at (5, 4.7) {Prime-Zero Digit Duality: $c_d^{(\zeta)} = -c_d^{(p)}$};
+
+% Axes
+\draw[->, thick] (-0.3, 0) -- (11.4, 0);
+\draw[->, thick] (0, -3.8) -- (0, 4.2);
+\node[below, font=\small] at (5.2, -4.25) {Leading digit $d$};
+\node[rotate=90, font=\small] at (-1.45, 0) {Correction constant};
+
+% Zero line
+\draw[gray, dashed] (-0.2, 0) -- (11.2, 0);
+
+% Y-axis labels
+\foreach \y/\lab in {3.579/+0.06, 1.789/+0.03, -1.789/-0.03, -3.579/-0.06} {
+    \draw (-0.15, \y) -- (0.15, \y);
+    \node[left, font=\tiny] at (-0.2, \y) {\lab};
+}
+
+% Scale: 0.057 maps to 3.4 units, so factor = 3.4/0.057 ≈ 59.6
+% c_d values: 0.0566, 0.0313, 0.0149, 0.0027, -0.0070, -0.0151, -0.0220, -0.0280, -0.0334
+
+% Prime bars (blue, going from 0 up/down)
+\foreach \d/\val/\xpos in {
+    1/3.374/1.0, 2/1.867/2.2, 3/0.889/3.4, 4/0.161/4.6,
+    5/-0.417/5.8, 6/-0.901/7.0, 7/-1.313/8.2, 8/-1.671/9.4} {
+    \fill[blue!65!black, opacity=0.8] (\xpos-0.35, 0) rectangle (\xpos, \val);
+}
+% d=9
+\fill[blue!65!black, opacity=0.8] (10.6-0.35, 0) rectangle (10.6, -1.994);
+
+% Zero bars (red, mirrored = -c_d)
+\foreach \d/\val/\xpos in {
+    1/-3.374/1.0, 2/-1.867/2.2, 3/-0.889/3.4, 4/-0.161/4.6,
+    5/0.417/5.8, 6/0.901/7.0, 7/1.313/8.2, 8/1.671/9.4} {
+    \fill[red!70!black, opacity=0.7] (\xpos, 0) rectangle (\xpos+0.35, \val);
+}
+% d=9
+\fill[red!70!black, opacity=0.7] (10.6, 0) rectangle (10.6+0.35, 1.994);
+
+% Digit labels
+\foreach \d/\xpos in {1/1.0, 2/2.2, 3/3.4, 4/4.6, 5/5.8, 6/7.0, 7/8.2, 8/9.4, 9/10.6} {
+    \node[below, font=\scriptsize] at (\xpos, -3.75) {\d};
+}
+
+% Legend
+\fill[blue!65!black, opacity=0.8] (1.5, 4.0) rectangle (2.0, 4.3);
+\node[right, font=\scriptsize] at (2.1, 4.15) {Primes: $c_d^{(p)}$};
+\fill[red!70!black, opacity=0.7] (5.5, 4.0) rectangle (6.0, 4.3);
+\node[right, font=\scriptsize] at (6.1, 4.15) {Zeta zeros: $c_d^{(\zeta)} = -c_d^{(p)}$};
+
+
+
+\end{tikzpicture}
+\caption{\textbf{Prime-zero digit duality.} The convergence constants $c_d^{(p)}$ for primes (blue, left bars) and $c_d^{(\zeta)}$ for Riemann zeta zeros (red, right bars) are exact negatives of each other (main Corollary~\mainCorDuality). Low digits (1--4) are overrepresented among primes but underrepresented among zeros; high digits (5--9) show the reverse pattern. This sign reversal arises because $\pi(x) \sim x/\log x$ has the logarithm in the denominator while $N(T) \sim (T/2\pi)\log T$ has it in the numerator.}
+\label{fig:esm_duality}
+\end{figure}
+
+Figure~\ref{fig:esm_duality} plots the constants of main Corollary~\mainCorDuality.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Comparison of theoretical and empirical GBL parameters at decade endpoints.} $\alpha_{\text{th}} = 1 - 1/\ln N$, the first-order law; $\alpha_{\text{fit}}$ from a least-squares GBL fit to exact prime digit counts (\texttt{primecount}); $\alpha_{\text{L\&L}} = 1 - 1/(\ln N - 1.10)$, the Luque--Lacasa law in our convention. Three decimals in $\alpha$ do not determine the constant $a$; main Figure~\mainFigLL\ shows $a(K)$ itself.}
+\label{tab:esm_alpha_comparison}
+\small
+\begin{tabular}{c|ccc|c}
+\toprule
+$N$ & $\alpha_{\text{th}}$ & $\alpha_{\text{fit}}$ & $\alpha_{\text{L\&L}}$ & $\log_{10} N$ \\
+\midrule
+$10^{3}$ & 0.855 & 0.792 & 0.828 & 3 \\
+$10^{6}$ & 0.928 & 0.920 & 0.921 & 6 \\
+$10^{8}$ & 0.946 & 0.941 & 0.942 & 8 \\
+$10^{12}$ & 0.964 & 0.962 & 0.962 & 12 \\
+$10^{15}$ & 0.971 & 0.970 & 0.970 & 15 \\
+$10^{18}$ & 0.976 & 0.975 & 0.975 & 18 \\
+\midrule
+$\infty$ & 1.000 & 1.000 & 1.000 & $\infty$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Python Validation Code}
+
+All computations use Python~3.10 or later with \texttt{mpmath}, \texttt{sympy}, \texttt{numpy}, \texttt{matplotlib} and \texttt{primecountpy} (versions pinned in \texttt{requirements.txt}). The scripts will be archived with the repository \url{https://github.com/machyman/hyman2026closed}. Each script states its inputs and output in its header. The main ones are:
+\begin{itemize}
+\item \texttt{exact\_counts.py}: $\pi(d \cdot 10^k)$ for $d = 1, \ldots, 10$ and $k \leq 18$ with \texttt{primecount};
+\item \texttt{tables\_v1\_1\_0.py}: every prime table from the exact counts;
+\item \texttt{esm\_closed\_form\_tables.py}: main Table~\mainTabConstants{} and Tables~\ref{tab:gbl_probs}--\ref{tab:base_scaling} from their closed forms, each checked against the printed values;
+\item \texttt{asymptotics.py} and \texttt{e1\_offendpoint.py}: the coefficients $a_{d,n}(\eta)$, $T_n(\eta)$ and $C_{d,n}(\eta)$ of Theorem~\mainThmAllOrders{} and their checks against the li-model;
+\item \texttt{coeff\_asymptotics.py}: the Gamma-moment form of the endpoint coefficients (Section~\ref{sec:esm_divergence});
+\item \texttt{berger\_g2\_check.py}: the identity $g_2 = (\ln 10)\Phi_d$ in closed form at 60 digits;
+\item \texttt{rh\_constants.py} and \texttt{cor32\_certificate.py}: the constant of Theorem~\mainThmRH(ii) and the interval certificate for $16 \leq K \leq 1000$;
+\item \texttt{cor32\_dusart\_certificate.py}: the unconditional certificate from Dusart's inequalities for $K = 19$ and $22 \leq K \leq 10^4$;
+\item \texttt{ll\_constants\_s12.py}: the Luque--Lacasa constants and Table~\ref{tab:esm_alpha_comparison}; \texttt{ll\_fits\_s34.py}: the finite-range fits of main Section~\mainSecLL, with actual zeros (\texttt{luque\_lacasa.py} is the original calculation, kept as a legacy record);
+\item the figures: \texttt{fig\_Pd\_sawtooth.py} and \texttt{fig\_sawtooth\_exact.py};
+\item \texttt{make\_figs\_s12.py}: the main-text expansion figure and ESM Figure~1;
+\item \texttt{make\_fig\_ll\_s34.py}: main Figure~\mainFigLL, from the outputs of \texttt{ll\_constants\_s12.py} and \texttt{ll\_fits\_s34.py};
+\item \texttt{hero\_coords.py} and \texttt{fig\_hero\_collapse.py}: main Figure~\mainFigHero; \texttt{models\_gap.py} and \texttt{rmodel\_shift.py} for the $R(x)$-model comparison of main Section~\mainSecRH. Older figure scripts that write the same file names are legacy records and must not be run after these.
+\end{itemize}
+
+%==============================================================================
+\section{Imported Results from Companion Paper}
+\label{sec:companion_import}
+%==============================================================================
+
+The main paper cites the companion paper~\cite{hyman2026leading} for effective two-sided bounds on its scalar parameter, which is the parameter of the family $P_\alpha(d) \propto d^{-\alpha}$, not of the GBL of main Definition~\mainDefGBL. Subsection~\ref{sec:esm_alpha_bounds} restates those bounds without proof, and Subsection~\ref{sec:esm_master_variable} records a related companion result. Subsection~\ref{sec:esm_verification_extended} is this paper's own computation.
+
+\subsection{Effective Two-Sided Bounds on $\alpha_N$}
+\label{sec:esm_alpha_bounds}
+
+The first-order law of main Section~\mainSecLL\ gives $\alpha_N = 1 - 1/\ln N + O(1/(\ln N)^2)$ at decade endpoints. The companion paper gives an effective version for its own scalar parameter.
+
+\begin{proposition}[Effective bounds; {\cite{hyman2026leading}}]
+\label{prop:esm_alpha_bounds}
+Let $\alpha^{\mathrm{c}}_N$ denote the companion paper's scalar parameter, the maximum-likelihood parameter of $P_\alpha(d) \propto d^{-\alpha}$ (which that paper calls a GBL parameter), which measures the distance of the prime digit law at $N$ from uniform. For all $N = 10^K$ with $K \geq 6$,
+\[
+\frac{0.54}{\ln N} \leq \alpha^{\mathrm{c}}_N \leq \frac{1.30}{\ln N}.
+\]
+\end{proposition}
+
+The proof in~\cite{hyman2026leading} substitutes Dusart's explicit upper and lower bounds for $\pi(x)$ into the digit fractions at the dominant decade, using exact prime counts at the three endpoints below the validity threshold of the upper bound when $K = 6$. Sharper per-$K$ enclosures there reduce the upper constant to $0.97$ for $10^6 \leq N \leq 10^{20}$.
+
+\subsection{Computational Verification at Decade Endpoints}
+\label{sec:esm_verification_extended}
+
+Table~\ref{tab:esm_verification} compares the digit-1 proportion with the first-order formula $1/9 + c_1/K$ and the two-term formula $1/9 + c_1/K + c_1^{(2)}/K^2$ (Proposition~\ref{prop:esm_second_order}). The exact proportions come from $\pi(x)$ at every digit boundary $d \cdot 10^k \leq 10^{18}$, computed with the \texttt{primecount} library.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{One- and two-term expansions against exact counts, digit~1.} Errors are exact minus formula, in units of $10^{-5}$. The first-order error times $K^2$ approaches $c_1^{(2)} = 0.0469$ from above, as the next term predicts.}
+\label{tab:esm_verification}
+\small
+\begin{tabular}{c|c|cc|cc|c}
+\toprule
+$K$ & $\pi_1(10^K)/\pi(10^K)$ & $1/9 + c_1/K$ & Error & two-term & Error & First-order error $\times K^2$ \\
+\midrule
+6 & 0.122105 & 0.120538 & $+156.7$ & 0.121842 & $+26.32$ & $+0.056$ \\
+8 & 0.119075 & 0.118181 & $+89.4$ & 0.118915 & $+16.08$ & $+0.057$ \\
+10 & 0.117301 & 0.116767 & $+53.4$ & 0.117237 & $+6.48$ & $+0.053$ \\
+12 & 0.116188 & 0.115825 & $+36.3$ & 0.116150 & $+3.74$ & $+0.052$ \\
+14 & 0.115414 & 0.115151 & $+26.2$ & 0.115391 & $+2.30$ & $+0.051$ \\
+16 & 0.114845 & 0.114646 & $+19.8$ & 0.114830 & $+1.51$ & $+0.051$ \\
+18 & 0.114409 & 0.114253 & $+15.5$ & 0.114398 & $+1.04$ & $+0.050$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first-order formula is accurate to about two significant figures at $K = 6$ and three at $K = 18$; the two-term formula gains roughly one more figure across the range.
+
+\subsection{Metric Independence}
+\label{sec:esm_master_variable}
+
+The companion paper also shows that total variation, $L^2$, sup-norm, the normalized chi-squared statistic $\sqrt{\chi^2/n}$ and mean absolute deviation between the prime digit law and the uniform law are each proportional to its parameter $\alpha^{\mathrm{c}}_N$ to first order, with closed-form constants. All five therefore decay at the same rate $\Theta(1/\ln N)$, so the rate in the main paper does not depend on the choice of distance.
+
+\bibliographystyle{plain}
+%==================================================================
+\section{Structural Results}
+\label{sec:esm_moved}
+%==================================================================
+
+This section collects the structural results: the U-ASYMP criterion and the three-class taxonomy, the classification theorem, their proofs, and applications to other sequences and bases. Theorem, equation and section numbers of the main paper are cited as such.
+
+\subsection{The General U-ASYMP (Uniform-Asymptotic) Criterion}
+
+The prime convergence theorem reflects a broader phenomenon. What distinguishes primes from powers of 2 is not zero density alone, but \emph{how dense} each set is: primes are relatively dense (counted by $x/\log x$), while powers of 2 are extremely sparse (counted by $\log x$). This density distinction determines the limiting distribution.
+
+\begin{definition}[Slowly Varying Function]\label{def:slowly_varying}
+A measurable function $L:(0,\infty) \to (0,\infty)$ is \emph{slowly varying at infinity} if for every $t > 0$,
+\[
+\lim_{x \to \infty} \frac{L(tx)}{L(x)} = 1.
+\]
+\end{definition}
+
+This technical condition captures functions that grow, but whose growth rate stabilizes asymptotically. Standard examples include $L(x) = \log x$, $L(x) = (\log x)^a$ for any $a > 0$, and $L(x) = \log x \cdot \log\log x$. The \emph{uniform convergence theorem} (Bingham--Goldie--Teugels~\cite{bingham1987regular}) ensures that the convergence $L(tx)/L(x) \to 1$ holds uniformly for $t$ in compact intervals, a property used in the U-ASYMP proof (Section~\ref{sec:proof_general}).
+
+\begin{theorem}[U-ASYMP General Criterion]
+\label{thm:uasymp_general}
+Let $(a_n)$ be a sequence of positive integers with counting function $A(x) = \#\{n : a_n \leq x\}$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item $A(x) \to \infty$ as $x \to \infty$,
+\item $A(x) = o(x)$ \textup{(zero natural density)}, and
+\item $A(x) \sim x/L(x)$ for some slowly varying function $L(x)$ with $L(x) \to \infty$.
+\end{enumerate}
+Then at decade endpoints, the leading digit distribution converges to uniform:
+\[
+\frac{A_d(10^K)}{A(10^K)} = \frac{1}{9} + o(1) \qquad (K \to \infty),
+\]
+where $A_d(x) := \#\{n : a_n \leq x,\; D_1(a_n) = d\}$.
+\end{theorem}
+
+The proof appears in Section~\ref{sec:proof_general}. The convergence is qualitative: the slowly varying property removes any digit bias at leading order at decade endpoints, but no rate follows from slow variation alone; the rate depends on the specific form of $L$. For the subfamily of Theorem~\mainThmUniversality{} (counting function $C\int_2^x dt/(\log t)^\beta + E_A(x)$ with $E_A = o(x/(\log x)^{\beta+1})$), that theorem provides the explicit rate $O(1/K)$ with digit constants $\beta \cdot c_d$; the amplitude scales with $\beta$ but the rate is always $O(1/\log_{10} N)$. For general $N = \eta \cdot 10^K$ between decade endpoints the leading term is the significand law $P_d(\eta)$: apply the class-S argument with $\theta = 1$, where the complete decades contribute $A(10^K)/9$ to each digit and the partial decade contributes $A(10^K)(\min(d+1, \eta) - d)_+$, so the limit is $P_d(\eta)$; the correction $\Phi_d$ of Theorem~\mainThmTwoScale{} is proved for primes only.
+
+\begin{remark}[Why Zero Density Is Insufficient]\label{rem:counterexample}
+Theorem~\ref{thm:uasymp_general} requires the specific form $A(x) \sim x/L(x)$, not merely zero density. Powers of 2 have zero density ($A(x) = O(\log x)$), and their counting function is not of the form $x/L(x)$, so the theorem does not apply to them. Their leading digits tend to Benford's law instead, because $n\log_{10} 2$ is equidistributed modulo~1. See Section~\ref{sec:counterexample} for the complete argument.
+\end{remark}
+
+\subsection{The Three-Class Taxonomy}
+\label{sec:taxonomy}
+
+Primes and powers of 2 both have zero natural density, yet their digit distributions could hardly differ more. For sequences with monotone counting functions (as in standard number-theoretic examples), three mechanisms cover the regimes treated below, each with its own hypothesis (Table~\ref{tab:taxonomy}; see the remark on scope after Theorem~\ref{thm:classification}).
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{The three-class taxonomy of digit distributions.} B-class sequences tend to Benford along every sequence of cutoffs. S-class and U-class sequences reach the stated limit at decade endpoints $N = 10^K$. Between endpoints the S-class limit depends on the significand $\eta$ of the cutoff (Theorem~\ref{thm:classification}(ii)), as the prime limit does (main Theorem~\mainThmTwoScale).}
+\label{tab:taxonomy}
+\small
+\begin{tabular}{llll}
+\toprule
+Class & Hypothesis & Limit at $N = 10^K$ & Example \\
+\midrule
+\textbf{B} (Benford) & $\{\log_{10} a_n\}$ equidistributed & $\GBL(0)$, at every $N$ & $2^n$, Fibonacci \\
+\textbf{S} (Structural) & $A(x) = x^\theta v(x)$, $0 < \theta < 1$ & $\GBL(\theta)$ & $n^2$, $\theta = \tfrac12$ \\
+\textbf{U} (Uniform) & $A(x) = x/L(x)$, $L \to \infty$ & $\GBL(1)$ & primes \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize Here $v$ and $L$ are slowly varying.
+\end{table}
+
+The taxonomy reflects three mechanisms. For a B-class sequence, Benford's law is the equidistribution of $\log_{10} a_n$ modulo~1, and growth alone does not decide it: $2^n$ and $10^n$ grow alike, and only the first is Benford. For an S-class sequence the power law fixes the share of each digit interval. For a U-class sequence the slowly varying factor makes all nine digit intervals of a decade asymptotically equal.
+
+Proofs establishing each class appear below: Proposition~\ref{prop:powers_of_2} for B-class, Proposition~\ref{prop:perfect_powers} for S-class, and Theorem~\ref{thm:uasymp_general} for U-class.
+
+\begin{remark}[Classification Boundary]\label{rem:class_boundary}
+The S-class and U-class are separated by a sharp boundary. For any fixed $\theta < 1$, a sequence with counting function $A(x) = x^\theta v(x)$ converges at decade endpoints to $\GBL(\theta)$, not to uniform. As $\theta \to 1$ these limits approach uniform continuously: $\GBL(0.99)$ is nearly indistinguishable from uniform, yet remains a distinct distribution. In contrast, U-class sequences converge at decade endpoints to $\GBL(1)$ exactly, with rates depending on the specific slowly varying function (see Remark~\ref{rem:uasymp_rates}). Within the regimes that Theorem~\ref{thm:classification} covers, the transition from a fixed GBL limit to a convergent one occurs when the counting function crosses from polynomial growth to the form $x/L(x)$ with $L$ slowly varying. The regimes are not exhaustive (see the remark on scope after the theorem). The slowly varying condition is sufficient; we do not claim that it is necessary.
+\end{remark}
+
+\subsection{The Classification Theorem}
+
+The U-ASYMP criterion, the counterexample in Section~\ref{sec:counterexample}, and the S-class analysis together yield a classification of digit distribution limits for zero-density sequences with monotone counting functions.
+
+\begin{theorem}[Three-Class Classification]\label{thm:classification}
+Let $\{a_n\}$ be a sequence of positive integers with counting function $A(x)$ and zero natural density ($A(x)/x \to 0$).
+\begin{enumerate}
+\item \textbf{B-class (Benford limit):} Let $(a_n)$ be strictly increasing. The significands of the $a_n \leq N$ tend to Benford's law, in all significant digits, as $N \to \infty$ if and only if the fractional parts $\{\log_{10} a_n\}$ are equidistributed modulo~1; the leading digits then follow Benford's Law. The leading digits alone can be Benford without equidistribution, since they test only nine intervals. Growth does not decide B-class membership, since for $A(x) = O(\log x)$ both outcomes occur ($2^n$ is Benford, $10^n$ is not). Standard examples: powers of~$2$, Fibonacci numbers, factorials.
+\item \textbf{S-class (Structural limit):} If $A(x) = x^\theta v(x)$ with $0 < \theta < 1$ and $v$ slowly varying, then, uniformly for $\eta \in [1, 10]$,
+\[
+\frac{A_d(\eta \cdot 10^K)}{A(\eta \cdot 10^K)} \longrightarrow S_d^{(\theta)}(\eta) := \frac{p_d(\theta) + \bigl(\min(d+1, \eta)^\theta - d^\theta\bigr)_+}{\eta^\theta} \qquad (K \to \infty),
+\]
+where $x_+ = \max(x, 0)$ and $A_d$ is as in Theorem~\ref{thm:uasymp_general}. At decade endpoints ($\eta = 1$ or $\eta = 10$) the limit is $\GBL(\theta)$. Between endpoints it is not: for perfect squares at $N = 2 \cdot 10^K$ the digit-1 share tends to $S_1^{(1/2)}(2) \approx 0.428$, against $p_1(1/2) \approx 0.192$. Standard examples: perfect squares ($\theta = 1/2$), perfect cubes ($\theta = 1/3$).
+\item \textbf{U-class (Uniform limit):} If $A(x) \sim x/L(x)$ where $L(x) \to \infty$ is slowly varying, then at decade endpoints leading digits converge to uniform ($\alpha \to 1$). For the subfamily of Theorem~\mainThmUniversality, the rate is $O(1/\log_{10} N)$ with explicit constants $\beta \cdot c_d$. No additional hypothesis on digit distribution is needed: the slowly varying condition itself forces uniformity. Standard examples: primes, $k$-almost primes, and, conditionally on the quantitative Hardy--Littlewood hypothesis of Corollary~\ref{cor:twin}, twin primes.
+\end{enumerate}
+The boundaries are continuous: as $\theta \to 0^+$, $\GBL(\theta) \to$ Benford; as $\theta \to 1^-$, $\GBL(\theta) \to$ Uniform.
+\end{theorem}
+
+\begin{proof}
+The three classes rest on three different mechanisms: equidistribution modulo~1 for class B, regular variation with geometric decay of the earlier decades for class S, and slow variation for class U. We take them in turn.
+
+\emph{Class B.} The significand of $a_n$ is below $s \in [1,10)$ exactly when $\{\log_{10} a_n\} < \log_{10} s$, and the $a_n \leq N$ are the first $A(N)$ terms, with $A(N) \to \infty$. So the significand distribution tends to $\log_{10} s$ for every $s$ if and only if the fractional parts are equidistributed modulo~1; taking $s = d+1$ and $s = d$ gives the leading-digit law. Proposition~\ref{prop:powers_of_2} is the standard case.
+
+\emph{Class S.} By the uniform convergence theorem for regularly varying functions~\cite{bingham1987regular},
+\[
+A(ty)/A(y) \to t^\theta \quad \text{uniformly for } t \in [1, 10].
+\] So for $K - k$ bounded, $A((d+1)10^k) - A(d \cdot 10^k) = A(10^K)\,10^{-\theta(K-k)}\,[(d+1)^\theta - d^\theta]\,(1 + o(1))$; this difference counts $(d \cdot 10^k, (d+1)10^k]$, and it differs from the count on $[d \cdot 10^k, (d+1)10^k)$ by two jumps of $A$, each $o(A(10^k))$ by regular variation. Potter's bounds~\cite{bingham1987regular} give $A(10^k)/A(10^K) \leq C\,10^{-(\theta/2)(K-k)}$ for $k \geq k_0$, so the decades with $K - k$ large contribute an arbitrarily small fraction of $A(10^K)$, and those with $k < k_0$ contribute $O(1)$. Since $\sum_{m \geq 1} 10^{-\theta m} = 1/(10^\theta - 1)$, the complete decades $k < K$ contribute $A(10^K)\,p_d(\theta)\,(1 + o(1))$ to $A_d(\eta \cdot 10^K)$. The partial decade adds nothing if $\eta \leq d$ and otherwise $A(\min(d+1, \eta)\,10^K) - A(d \cdot 10^K)$, up to the jumps of $A$ at the two ends, which are $o(A(10^K))$ by regular variation, so in both cases it adds $A(10^K)\bigl(\min(d+1,\eta)^\theta - d^\theta\bigr)_+ + o(A(10^K))$. Dividing by $A(\eta \cdot 10^K) = \eta^\theta A(10^K)(1 + o(1))$ gives $S_d^{(\theta)}(\eta)$, uniformly in $\eta$. Proposition~\ref{prop:perfect_powers} is the case $\theta = 1/k$; Proposition~\ref{prop:esm_power_map} explains it through the significands.
+
+\emph{Class U.} This is Theorem~\ref{thm:uasymp_general}, where the uniform convergence of slowly varying functions removes any leading-order digit bias at decade endpoints without any equidistribution input. For boundary continuity: as $\theta \to 0^+$ in $p_d(\theta) = [(d+1)^\theta - d^\theta]/(10^\theta - 1)$, L'H\^opital's rule gives $p_d(0) = \log_{10}((d+1)/d)$, which is Benford. As $\theta \to 1^-$, $p_d(\theta) \to 1/9$, which is uniform. Both limits are continuous in $\theta$, establishing the claimed boundary behavior.
+\end{proof}
+
+\begin{remark}[Scope and Limitations]
+Each class carries its own hypothesis: B-class requires equidistributed log-significands, S-class requires regular variation, and U-class requires only the slowly varying condition. Growth alone decides the S-class and U-class limits, but not B-class membership. The number-theoretic sequences examined in this paper (primes, $k$-almost primes, perfect powers, Fibonacci numbers, factorials) all satisfy the relevant conditions; we expect the same holds for other classical sequences with monotone or smoothly distributed counting functions, though we have not verified every case. These mechanisms are not exhaustive. Counting functions that grow faster than every power of $\log x$ and slower than $x^\theta$ for every $\theta > 0$ fall outside the S- and U-class growth hypotheses; such a sequence may still belong to class B if its log-significands are equidistributed. Positive-density sequences fall outside this taxonomy, and positive density alone gives no rate. With a power-saving error term, $A(x) = cx + O(x^{1-\delta})$ with $0 < \delta < 1$, the proportions at $N = 10^k$ are $1/9 + O(10^{-\delta k})$; for $\delta = 1$ the bound becomes $O(k \cdot 10^{-k})$. Squarefree integers, with $Q(x) = 6x/\pi^2 + O(\sqrt{x})$, are the standard case (Section~\ref{sec:conclusion}). The classification assumes a \emph{single} monotone counting function; empirical datasets that arise as mixtures of several underlying populations (e.g., financial or census data) may not map cleanly to a single class, and non-monotone or heavily noise-contaminated counting functions may exhibit transient digit behavior that does not match any asymptotic regime at finite~$N$.
+\end{remark}
+
+
+\subsection{Proof of General U-ASYMP Criterion (Theorem~\ref{thm:uasymp_general})}
+\label{sec:proof_general}
+
+The prime case established the template; we now generalize.
+
+\begin{proof}[Proof sketch]
+The argument parallels the prime case. For the digit interval $I_{k,d} = [d \cdot 10^k, (d+1) \cdot 10^k)$, the counting function gives $A_{k,d} = A((d+1)\cdot 10^k) - A(d\cdot 10^k)$ (up to two jumps of $A$, each $o(A(10^k))$) $\sim (d+1)\cdot 10^k/L((d+1)\cdot 10^k) - d \cdot 10^k/L(d\cdot 10^k)$. By the uniform convergence theorem for slowly varying functions (Bingham--Goldie--Teugels~\cite{bingham1987regular}), $L(t \cdot 10^k)/L(10^k) \to 1$ uniformly for $t \in [1,10]$, so $A_{k,d} \sim 10^k/L(10^k)$. This is asymptotically independent of $d$. The slowly varying property eliminates the digit-dependent structure that produces Benford or structural limits. Normalization at decade endpoints gives $A_d(10^K)/A(10^K) = 1/9 + o(1)$. The full proof appears in Section~\ref{sec:esm_proof_uasymp}.
+\end{proof}
+
+\begin{remark}[Qualitative vs.\ Explicit Rates]\label{rem:uasymp_rates}
+The qualitative convergence $o(1)$ in Theorem~\ref{thm:uasymp_general} holds for any slowly varying $L$, because the rate at which $L(tx)/L(x) \to 1$ can be arbitrarily slow for general slowly varying functions. For the important subfamily of the Universality Theorem~\mainThmUniversality{} (including primes and, conditionally on the quantitative Hardy--Littlewood hypothesis of Corollary~\ref{cor:twin}, twin primes), the theorem provides the explicit rate: the digit deviation from $1/9$ is $\beta \cdot c_d / K + o(1/K)$, and $\beta \cdot c_d / K + O(1/K^2)$ under the stronger error bound $E = O(x/(\log x)^{\beta+2})$, which primes satisfy. The convergence rate is always $O(1/\log_{10} N)$ regardless of $\beta$. The exponent $\beta$ controls the \emph{amplitude} of the correction (how large the deviation is), not the \emph{rate} (how fast it decays). Thus all sequences in this subfamily share the same $O(1/K)$ rate, among them primes ($\beta = 1$) and, conditionally, twin primes ($\beta = 2$). The correction shape $c_d$ is universal, and only the amplitude $\beta$ varies. For general $N$ between decade endpoints the leading term is the significand law $P_d(\eta)$, which differs from $1/9$ and so rules out any $O(1/\log N)$ bound on $|A_d(N)/A(N) - 1/9|$ uniformly in $N$.
+\end{remark}
+
+The U-ASYMP criterion captures a broad class of sequences, but it does not apply universally to sequences of zero density. The counterexample below clarifies the boundary.
+
+\subsection{Counterexample: Powers of 2}
+\label{sec:counterexample}
+
+\begin{proposition}[Powers of 2 Are Benford]
+\label{prop:powers_of_2}
+The sequence $(2^n)_{n \geq 1}$ has zero natural density, and its leading-digit frequencies tend to Benford's law.
+\end{proposition}
+
+\begin{proof}
+The counting function is $A(x) = \lfloor \log_2 x \rfloor$. Since $A(x)/x = \log_2 x / x \to 0$, the sequence has zero natural density. However, $A(x) = O(\log x)$, which is \emph{not} of the form $x/L(x)$ for any slowly varying $L$ with $L(x) \to \infty$.
+
+For the Benford property, consider $\log_{10}(2^n) = n \log_{10} 2$. Since $\log_{10} 2 \approx 0.30103$ is irrational, Weyl's equidistribution theorem~\cite{weyl1916uber} implies that the fractional parts $\{n \log_{10} 2\}$ are equidistributed modulo~1.
+
+The leading digit of~$2^n$ is~$d$ if and only if $\{n \log_{10} 2\} \in [\log_{10} d, \log_{10}(d+1))$. By equidistribution, the proportion approaches $\log_{10}((d+1)/d)$, the Benford probability.
+\end{proof}
+
+The contrast with primes illustrates the boundary of Theorem~\ref{thm:uasymp_general}. This comparison reveals a \emph{three-class taxonomy}, not a simple dichotomy.
+
+\subsection{Structural Limits: Perfect Powers}
+\label{sec:structural}
+
+Between B-class (Benford) and U-class (uniform) lies a third regime: sequences with fixed structural limits.
+
+\begin{proposition}[Perfect $k$-th Powers Have Structural Limits]
+\label{prop:perfect_powers}
+For $k \geq 2$, perfect $k$-th powers $\{n^k : n \geq 1\}$ have, at decade endpoints, limiting digit distribution $\GBL(1/k)$, not uniform:
+\[
+\lim_{K \to \infty} \frac{\#\{n^k \leq 10^K : \text{leading digit } = d\}}{\#\{n^k \leq 10^K\}} = \frac{(d+1)^{1/k} - d^{1/k}}{10^{1/k} - 1}.
+\]
+At $N = \eta \cdot 10^K$ the limit is $S_d^{(1/k)}(\eta)$ of Theorem~\ref{thm:classification}(ii).
+\end{proposition}
+
+\begin{proof}
+The counting function is $A(x) = \lfloor x^{1/k} \rfloor$. On the digit interval $[d \cdot 10^m, (d+1) \cdot 10^m)$ the number of $k$-th powers is
+\[
+[(d+1) \cdot 10^m]^{1/k} - [d \cdot 10^m]^{1/k} + O(1) = 10^{m/k} \bigl[(d+1)^{1/k} - d^{1/k}\bigr] + O(1).
+\]
+Summing over $m < K$, the fraction with leading digit $d$ tends to $(d+1)^{1/k} - d^{1/k}$ divided by the total $10^{1/k} - 1$, which is $p_d(1/k)$. The general cutoff is the case $\theta = 1/k$ of Theorem~\ref{thm:classification}(ii).
+\end{proof}
+
+\begin{remark}[Why Powers Don't Reach Uniform]
+Perfect $k$-th powers have counting function $A(x) = x^{1/k}$, which is \emph{not} of the form $x/L(x)$ for slowly varying $L$. Writing $x^{1/k} = x/x^{1-1/k}$ shows $L(x) = x^{1-1/k}$, but $L(2x)/L(x) = 2^{1-1/k} \neq 1$, violating the slowly varying condition. Perfect powers thus fall outside U-ASYMP and retain their structural limit forever.
+\end{remark}
+
+This establishes the S-class for perfect powers. Together with Proposition~\ref{prop:powers_of_2} (B-class) and Theorem~\ref{thm:uasymp_general} (U-class), this provides the model-family results underlying the three-class taxonomy in Section~\ref{sec:taxonomy}.
+
+\subsection{Implications and Open Questions}
+\label{sec:conclusion}
+
+\paragraph{Duality and the explicit formula.} The sign reversal $c_d^{(\zeta)} = -c_d^{(p)}$ is derived independently of the explicit formula: the proof of main Corollary~\mainCorDuality\ uses only the Riemann--von Mangoldt counting function $N(T)$, which is unconditional (no assumption on RH). The duality arises because primes and zeros have counting functions of reciprocal form: $\pi(x) \sim x/\log x$ (logarithm in denominator) versus $N(T) \sim (T/2\pi)\log T$ (logarithm in numerator). Expanding around the leading term, the denominator produces $-\delta_d$ corrections while the numerator produces $+\delta_d$, yielding opposite signs from the same digit-interval constants $\mathcal{A}_d$.
+
+This structural mirror is consistent with, but not logically derived from, the explicit formula $\psi(x) = x - \sum_\rho x^\rho/\rho + \ldots$, which encodes the same arithmetic with opposite sign conventions. Whether the digit duality can be recovered \emph{as a consequence of} the explicit formula (rather than merely reflecting its structure) remains an open question (main Open Problem~3).
+
+\paragraph{A transfer principle for reciprocal counting functions.} The sign reversal provides a concrete template for a broader phenomenon: any pair of sequences with reciprocal counting-function structures ($A(x) \sim x/f(x)$ versus $B(x) \sim x \cdot f(x)$) should exhibit opposite digit corrections. This suggests a transfer principle: digit-distribution results proved for one side of such a pair may have automatic counterparts on the other. The prime-zero case is the first worked example, although $N(T)$ itself is not of the form below: its term $-(\ln 2\pi)\,T/(2\pi)$ is not $o(T)$, and main Proposition~\mainPropZeroLaw\ treats the zeros directly. One case follows by the same proof as main Theorem~\mainThmUniversality, which goes through with $\beta$ replaced by $-\beta$: for any ``zero-like'' sequence with counting function $B(x) = C\int_1^x (\log t)^\beta\, dt + o(x(\log x)^{\beta-1})$, the digit corrections are $c_d^{(B)} = -\beta \cdot c_d$, the sign-reversed universality constants. The open part is whether such a transfer holds beyond explicit counting functions, for instance for specific $L$-function zero families; recent work connecting Benford's Law to circular $\beta$-ensembles~\cite{bradinoff2025benfords} suggests that random-matrix analogues may offer a complementary approach. This transfer-principle formulation is programmatic; proving it in generality is an open problem.
+
+
+\textbf{Semiprimes.} Semiprimes have $A(x) \sim x \log\log x / \log x$. This counting function is \emph{not} of the integral form of Theorem~\mainThmUniversality\ of the main paper, so that theorem does not apply directly. However, the additional factor $\log\log x$ is slowly varying and does not produce digit-dependent corrections at leading order; heuristically, the correction shape matches that of primes. A rigorous extension of the universality theorem to counting functions of a regular form $x \cdot L_0(x) / (\log x)^\beta$ with slowly varying $L_0$ and a suitable error term remains an open problem; by the remark after that theorem in the main paper, an asymptotic equivalence alone will not do.
+
+The explicit constants do more than quantify a single convergence rate. They expose structural phenomena (universality, duality, and a three-class taxonomy) that were invisible from the convergence statement alone. This section visualizes the classification framework, explores applications and base dependence; open problems and limitations are in Section~\mainSecDiscussion\ of the main paper.
+
+\subsubsection{The Fundamental Trichotomy}
+
+The Classification Theorem~\ref{thm:classification} established three regimes for zero-density sequences. Figure~\ref{fig:dichotomy} shows them at decade endpoints. The trichotomy explains why many natural sequences violate Benford's Law: they either fill the integers densely enough to shed Benford's signature (U-class), or have power-law counting functions that lock them into intermediate structural limits (S-class).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+% Title
+\node[font=\bfseries\small] at (5.5, 5.8) {Fitted GBL parameter at decade endpoints};
+
+% Axes: x = 0.75 (log10 N - 2), y = 5 alpha
+\draw[->, thick] (0,0) -- (11,0);
+\draw[->, thick] (0,0) -- (0,5.3);
+\node[font=\small] at (5.25, -0.8) {$\log_{10} N$};
+\node[rotate=90, font=\small] at (-1.2, 2.5) {GBL $\alpha$};
+
+\foreach \x/\label in {0.75/3, 3/6, 5.25/9, 7.5/12, 9.75/15} {
+    \draw (\x, -0.1) -- (\x, 0.1);
+    \node[below, font=\tiny] at (\x, -0.15) {\label};
+}
+\foreach \y/\label in {0/0, 2.5/0.5, 5/1.0} {
+    \draw (-0.1, \y) -- (0.1, \y);
+    \node[left, font=\tiny] at (-0.15, \y) {\label};
+}
+
+% Benford and Uniform reference lines
+\draw[blue!70, thin, dashed] (0, 0) -- (10.5, 0);
+\draw[red!70, thin, dashed] (0, 5) -- (10.5, 5);
+\node[blue!70, font=\scriptsize, anchor=west] at (10.55, 0.3) {Benford};
+\node[red!70, font=\scriptsize, anchor=west] at (10.55, 5) {Uniform};
+
+% B-class (schematic: at Benford)
+\draw[blue!60, very thick] (0.75, 0.08) -- (9.75, 0.08);
+\node[blue!60, font=\scriptsize, anchor=south] at (5.25, 0.15) {B-class ($2^n$)};
+
+% S-class (limit alpha = 1/2 at decade endpoints)
+\draw[green!60!black, very thick] (0.75, 2.5) -- (9.75, 2.5);
+\node[green!60!black, font=\scriptsize, anchor=south] at (5.25, 2.6) {S-class ($n^2$, limit $\tfrac12$)};
+
+% U-class: primes, fitted alpha from exact counts (main paper, prime frequency table)
+\draw[red!70, very thick] plot[smooth] coordinates {(0.75, 3.95) (1.5, 4.35) (2.25, 4.5) (3, 4.6) (3.75, 4.65) (4.5, 4.7) (5.25, 4.75) (7.5, 4.8) (9.75, 4.85)};
+\fill[red!70] (0.75, 3.95) circle (1.6pt) (1.5, 4.35) circle (1.6pt) (2.25, 4.5) circle (1.6pt) (3, 4.6) circle (1.6pt) (3.75, 4.65) circle (1.6pt) (4.5, 4.7) circle (1.6pt) (5.25, 4.75) circle (1.6pt) (7.5, 4.8) circle (1.6pt) (9.75, 4.85) circle (1.6pt);
+\node[red!70, font=\scriptsize, anchor=north] at (6.4, 4.55) {U-class (primes)};
+
+\end{tikzpicture}
+\caption{\textbf{Fitted GBL parameter at decade endpoints for the three classes.} Primes (dots): the fitted $\alpha$ at $N = 10^3, \ldots, 10^9, 10^{12}, 10^{15}$ from exact counts, as in the Table~\ref{tab:esm_prime_frequencies}; they rise toward~1 at the rate $1/\log_{10} N$. The B-class and S-class lines are schematic limits: Benford for $2^n$, and $\alpha = 1/2$ for perfect squares at decade endpoints. Between decade endpoints neither the S-class proportions nor those of the primes lie on the GBL curve (Theorem~\ref{thm:classification}(ii) and main Theorem~\mainThmTwoScale).}
+\label{fig:dichotomy}
+\end{figure}
+
+\subsubsection{Applications to Other Sequences}
+
+\textbf{Sequences satisfying the uniform endpoint-limit criterion, and the status of their rates.} Theorem~\ref{thm:uasymp_general} gives the uniform limit at decade endpoints for each sequence below. The rate in the last column is a theorem only where Theorem~\mainThmUniversality\ applies; see the note.
+
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+Sequence & $A(x)$ & $L(x)$ & Rate (Thm~\mainThmUniversality) \\
+\midrule
+Primes & $\operatorname{li}(x)$ & $\log x$ & $O(1/\log N)$ \\
+Twin primes & $2C_2\int_2^x dt/(\log t)^2$ & $(\log x)^2$ & $O(1/\log N)$, conditional \\
+$k$-almost primes & $\frac{x(\log\log x)^{k-1}}{(k-1)!\log x}$ & $\frac{\log x}{(\log\log x)^{k-1}}$ & expected, unproved$^*$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textit{*Note.} For sequences whose counting function has the form required by Theorem~\mainThmUniversality, the theorem gives the explicit convergence rate $O(1/\log_{10} N)$ with digit constants $\beta \cdot c_d$, regardless of $\beta$. For $k$-almost primes ($k \geq 2$), the additional slowly varying factor $(\log\log x)^{k-1}$ places them outside the strict hypothesis of Theorem~\mainThmUniversality; the rate $O(1/\log N)$ is expected at leading order (since the slowly varying factor does not produce digit-dependent corrections) but a rigorous proof requires extending the universality theorem to counting functions of a regular form $x \cdot L_0(x)/(\log x)^\beta$ with slowly varying $L_0$, with an error term small enough in the sense of Remark~\ref{rem:univ_sharp}; an asymptotic equivalence alone does not suffice. The twin-prime row is conditional on the quantitative Hardy--Littlewood conjecture in the integral form of Corollary~\ref{cor:twin}.
+
+Squarefree integers have positive natural density ($6/\pi^2 \approx 0.608$) and their counting function $Q(x) = 6x/\pi^2 + O(\sqrt{x})$ grows linearly. Since $Q(x) \sim cx$ for $c > 0$, the proportion of squarefrees with leading digit $d$ in $[d \cdot 10^k, (d+1) \cdot 10^k)$ is simply $(c \cdot 10^k + O(10^{k/2})) / (9c \cdot 10^k + O(10^{k/2})) = 1/9 + O(10^{-k/2})$. The power-saving error term gives this rate; positive density alone gives none. The integers with the primes of leading digit~1 removed form a set of density one whose digit-1 proportion at $10^k$ differs from $1/9$ by an amount of order $1/k$. Positive-density sequences lie outside the B/S/U taxonomy, which concerns zero-density sequences.
+
+The framework also generates testable predictions for sequences not previously analyzed in the Benford context. For example, \emph{practical numbers} (integers $n$ such that every $m \leq n$ is a sum of distinct divisors of $n$) have counting function $A(x) \sim cx/\log x$ for an explicit constant $c$ related to a product over primes~\cite{weingartner2015practical}. If their counting function also has the integral form of Theorem~\mainThmUniversality{} with $\beta = 1$, practical numbers have the same digit convergence constants $c_d$ as primes: the same correction shape, the same rate $O(1/\log N)$, and the same digit-1 bias of ${\approx}0.057/\log_{10} N$. The asymptotic $A(x) \sim cx/\log x$ alone does not decide this (Remark~\ref{rem:univ_sharp}), and the prediction can be tested computationally.
+
+
+
+All results in this paper are stated for base~10. How do they depend on the choice of base?
+
+The formula generalizes directly. For any integer base $b \geq 2$, at base-$b$ decade endpoints $N = b^K$:
+\[
+\frac{\pi_d^{(b)}(b^K)}{\pi(b^K)} = \frac{1}{b-1} + \frac{c_{d,b}}{K} + O\left(\frac{1}{K^2}\right),
+\]
+with $c_{d,b} = \frac{1}{b-1}\left(\frac{b}{b-1} - (d+1)\log_b(d+1) + d\log_b d\right)$ and $\sum_{d=1}^{b-1} c_{d,b} = 0$. The normalization constraint holds for every base $b \geq 2$ by the telescoping identity used for $b = 10$ in Section~\ref{sec:esm_two_scale}: $\sum_{d=1}^{b-1}[(d+1)\log_b(d+1) - d\log_b d] = b\log_b b = b$. No pathological base exists; the constants $c_{d,b}$ are well-defined for all $b$ and all $d \in \{1, \ldots, b-1\}$.
+
+The convergence rate is base-independent: the $O(1/\log N)$ rate is determined by the Prime Number Theorem, not the representation base. For base~2 the leading digit is always~1, so $c_{1,2} = 0$ trivially. For larger bases, the constants exhibit the same qualitative pattern: low digits overrepresented, high digits underrepresented. For $b \geq 3$ the GBL framework extends with $\alpha_N^{(b)} = 1 - O(1/\log N)$; for $b = 2$ the parameter is not identifiable, since only one leading digit occurs. Explicit numerical values of $c_{d,b}$ for commonly used bases appear in Table~\ref{tab:base_constants}.
+
+Three structural properties of the base dependence merit attention. The first two follow from the closed-form expression for $c_{d,b}$; the third remains open.
+
+\begin{proposition}[Digit-1 Maximum Bias]\label{prop:digit1_max}
+For every integer base $b \geq 3$, the first digit carries the largest convergence correction:
+\[
+\max_{1 \leq d \leq b-1} |c_{d,b}| = c_{1,b}.
+\]
+For $b \geq 4$ the inequality is strict; for $b = 3$, $|c_{1,3}| = |c_{2,3}|$.
+\end{proposition}
+
+\begin{proof}
+Write $c_{d,b} = (\bar{f} - f(d))/((b-1)\ln b)$, where $f(d) = (d+1)\ln(d+1) - d\ln d$ and $\bar{f} = b\ln b/(b-1)$ is the mean of $f$ over $d = 1, \ldots, b-1$ (by the same telescoping identity). Since $f'(d) = \ln((d+1)/d) > 0$ and $f''(d) = -1/(d(d+1)) < 0$, the function $f$ is strictly increasing and strictly concave.
+
+For digits with $c_d \geq 0$ (i.e., $f(d) \leq \bar{f}$): $|\bar{f} - f(d)| = \bar{f} - f(d) \leq \bar{f} - f(1)$ since $f$ is increasing.
+
+For digits with $c_d < 0$ (i.e., $f(d) > \bar{f}$): $|f(d) - \bar{f}| \leq f(b-1) - \bar{f}$, so it suffices to show $f(b-1) - \bar{f} \leq \bar{f} - f(1)$, equivalently $\bar{f} \geq (f(1) + f(b-1))/2$. By strict concavity, $f(d) \geq f(1) + \frac{d-1}{b-2}(f(b-1) - f(1))$ for each $d \in \{1, \ldots, b-1\}$. Averaging over $d$ and using $\frac{1}{b-1}\sum_{d=1}^{b-1}(d-1) = (b-2)/2$ yields $\bar{f} \geq (f(1) + f(b-1))/2$, with equality only when $f$ is affine on $\{1, \ldots, b-1\}$. For $b = 3$ this holds trivially (two points); for $b \geq 4$, strict concavity forces $\bar{f} > (f(1) + f(b-1))/2$.
+\end{proof}
+
+\begin{proposition}[Asymptotic Scaling of Maximum Bias]\label{prop:bias_scaling}
+As the base $b \to \infty$, the maximum digit bias satisfies
+\[
+c_{1,b} = \frac{1}{b}\left(1 - \frac{2\ln 2}{\ln b} + O\!\left(\frac{1}{b}\right)\right).
+\]
+In particular, $c_{1,b} \cdot b \to 1$ as $b \to \infty$.
+\end{proposition}
+
+\begin{proof}
+From the closed form: $c_{1,b} = \frac{1}{b-1}\bigl(\frac{b}{b-1} - \frac{2\ln 2}{\ln b}\bigr)$, since $f(1) = 2\ln 2$. Expanding $\frac{1}{b-1} = \frac{1}{b}(1 + \frac{1}{b} + O(b^{-2}))$ and $\frac{b}{b-1} = 1 + \frac{1}{b} + O(b^{-2})$:
+\[
+c_{1,b} = \frac{1}{b}\!\left(1 + O(b^{-1})\right)\!\left(1 - \frac{2\ln 2}{\ln b} + O(b^{-1})\right) = \frac{1}{b}\!\left(1 - \frac{2\ln 2}{\ln b} + O\!\left(\frac{1}{b}\right)\right),
+\]
+using $1/b = o(1/\ln b)$. Table~\ref{tab:base_scaling}\ confirms this: $c_{1,b} \cdot b$ increases from $0.357$ at $b = 3$ toward~$1$, with the correction $1 - 2\ln 2/\ln b$ accounting for the approach.
+\end{proof}
+
+Finally, the total variation $\mathrm{TV}(b)$ between Benford and uniform in base~$b$ increases with $b$ over the bases of Table~\ref{tab:base_scaling}, while Proposition~\ref{prop:bias_scaling} shows that the per-digit bias $c_{1,b}$ decreases like $1/b$. Neither quantity is the power of a test, which also depends on the sample size and the test used. Whether some base is optimal for Benford testing, for a stated test and sample size, is open.
+
+
+\bibliography{main}
+
+\end{document}

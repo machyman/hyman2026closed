@@ -1,0 +1,33 @@
+{
+ "KMAX": 20,
+ "NSUB": 64,
+ "iv_prec_bits": 96,
+ "plant": "shift_digit1",
+ "all_margins_positive_16_to_KMAX": false,
+ "min_margin": {
+  "K": 16,
+  "margin": -9.547311075317172e-05
+ },
+ "rows": {
+  "16": {
+   "K_dev_upper": 0.06003683835916977,
+   "margin_lower": -9.547311075317172e-05
+  },
+  "17": {
+   "K_dev_upper": 0.05953504809458936,
+   "margin_lower": 0.0004427115406535636
+  },
+  "18": {
+   "K_dev_upper": 0.05935744680860598,
+   "margin_lower": 0.0006342046105533324
+  },
+  "19": {
+   "K_dev_upper": 0.05919991917827553,
+   "margin_lower": 0.0007969758621912156
+  },
+  "20": {
+   "K_dev_upper": 0.05905923579718963,
+   "margin_lower": 0.0009396189928185064
+  }
+ }
+}

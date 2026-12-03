@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper (preferred-citation below)."
+title: "Code and data for: Leading Digits of Primes: Closed Forms to All Orders, Divergence and the Riemann Hypothesis"
+authors:
+  - family-names: Hyman
+    given-names: James M.
+    affiliation: Tulane University
+    email: mhyman@tulane.edu
+    orcid: "https://orcid.org/0000-0001-5247-5794"
+version: v1_15_1
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/machyman/hyman2026closed"
+keywords:
+  - Benford's law
+  - leading digits
+  - prime numbers
+  - Riemann hypothesis
+  - asymptotic expansion
+preferred-citation:
+  type: article
+  title: "Leading Digits of Primes: Closed Forms to All Orders, Divergence and the Riemann Hypothesis"
+  authors:
+    - family-names: Hyman
+      given-names: James M.
+      orcid: "https://orcid.org/0000-0001-5247-5794"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.00674"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.00674"
+      description: arXiv identifier
+    - type: doi
+      value: 10.48550/arXiv.2612.00674
+      description: arXiv-issued DOI

@@ -1,0 +1,409 @@
+== start 2026-12-03T16:21:06Z
+python 3.13.18 mpmath 1.3.0 sympy 1.14.0 numpy 2.5.3 matplotlib 3.11.2
+== tables_v1_1_0
+K= 3 pi=168                  p1=0.148810 p5=0.101190 p9=0.089286 D1=+0.037698 KD1=0.1131 D9=-0.021825 KD9=-0.0655 Kmax=0.1131 alpha=0.792
+K= 4 pi=1229                 p1=0.130187 p5=0.106591 p9=0.103336 D1=+0.019076 KD1=0.0763 D9=-0.007775 KD9=-0.0311 Kmax=0.0763 alpha=0.874
+K= 5 pi=9592                 p1=0.124374 p5=0.109987 p9=0.104879 D1=+0.013263 KD1=0.0663 D9=-0.006232 KD9=-0.0312 Kmax=0.0663 alpha=0.905
+K= 6 pi=78498                p1=0.122105 p5=0.109748 p9=0.104843 D1=+0.010994 KD1=0.0660 D9=-0.006268 KD9=-0.0376 Kmax=0.0660 alpha=0.920
+K= 7 pi=664579               p1=0.120407 p5=0.109770 p9=0.105811 D1=+0.009296 KD1=0.0651 D9=-0.005300 KD9=-0.0371 Kmax=0.0651 alpha=0.932
+K= 8 pi=5761455              p1=0.119075 p5=0.110030 p9=0.106713 D1=+0.007964 KD1=0.0637 D9=-0.004398 KD9=-0.0352 Kmax=0.0637 alpha=0.941
+K= 9 pi=50847534             p1=0.118069 p5=0.110188 p9=0.107245 D1=+0.006958 KD1=0.0626 D9=-0.003866 KD9=-0.0348 Kmax=0.0626 alpha=0.948
+K=10 pi=455052511            p1=0.117301 p5=0.110304 p9=0.107641 D1=+0.006190 KD1=0.0619 D9=-0.003470 KD9=-0.0347 Kmax=0.0619 alpha=0.954
+K=11 pi=4118054813           p1=0.116689 p5=0.110386 p9=0.107966 D1=+0.005578 KD1=0.0614 D9=-0.003146 KD9=-0.0346 Kmax=0.0614 alpha=0.958
+K=12 pi=37607912018          p1=0.116188 p5=0.110454 p9=0.108236 D1=+0.005077 KD1=0.0609 D9=-0.002875 KD9=-0.0345 Kmax=0.0609 alpha=0.962
+K=13 pi=346065536839         p1=0.115769 p5=0.110510 p9=0.108464 D1=+0.004658 KD1=0.0605 D9=-0.002647 KD9=-0.0344 Kmax=0.0605 alpha=0.965
+K=14 pi=3204941750802        p1=0.115414 p5=0.110558 p9=0.108659 D1=+0.004303 KD1=0.0602 D9=-0.002452 KD9=-0.0343 Kmax=0.0602 alpha=0.968
+K=15 pi=29844570422669       p1=0.115109 p5=0.110598 p9=0.108827 D1=+0.003998 KD1=0.0600 D9=-0.002284 KD9=-0.0343 Kmax=0.0600 alpha=0.970
+K=16 pi=279238341033925      p1=0.114845 p5=0.110633 p9=0.108973 D1=+0.003734 KD1=0.0597 D9=-0.002138 KD9=-0.0342 Kmax=0.0597 alpha=0.972
+K=17 pi=2623557157654233     p1=0.114613 p5=0.110664 p9=0.109102 D1=+0.003502 KD1=0.0595 D9=-0.002009 KD9=-0.0342 Kmax=0.0595 alpha=0.974
+K=18 pi=24739954287740860    p1=0.114409 p5=0.110690 p9=0.109216 D1=+0.003298 KD1=0.0594 D9=-0.001895 KD9=-0.0341 Kmax=0.0594 alpha=0.975
+all digits at selected K:
+   3: 0.149 0.113 0.113 0.119 0.101 0.107 0.107 0.101 0.089
+   4: 0.130 0.119 0.113 0.113 0.107 0.110 0.102 0.103 0.103
+   5: 0.124 0.118 0.114 0.111 0.110 0.106 0.107 0.105 0.105
+   6: 0.122 0.116 0.114 0.111 0.110 0.108 0.107 0.106 0.105
+   7: 0.120 0.116 0.113 0.112 0.110 0.109 0.108 0.107 0.106
+   8: 0.119 0.115 0.113 0.111 0.110 0.109 0.108 0.107 0.107
+   9: 0.118 0.115 0.113 0.111 0.110 0.109 0.108 0.108 0.107
+  12: 0.116 0.114 0.112 0.111 0.110 0.110 0.109 0.109 0.108
+  15: 0.115 0.113 0.112 0.111 0.111 0.110 0.110 0.109 0.109
+  18: 0.114 0.113 0.112 0.111 0.111 0.110 0.110 0.110 0.109
+c2: +0.046937 +0.015468 +0.001384 -0.005904 -0.009779 -0.011700 -0.012406 -0.012317 -0.011683
+ratios first-order/observed (d=1, d=9):
+   3: pred1=+0.01885 obs1=+0.03770 50%   pred9=-0.01114 obs9=-0.02183 51%   2nd-order err d1=-1.4e-02 d9=+9.4e-03
+   4: pred1=+0.01414 obs1=+0.01908 74%   pred9=-0.00835 obs9=-0.00778 107%   2nd-order err d1=-2.0e-03 d9=-1.3e-03
+   5: pred1=+0.01131 obs1=+0.01326 85%   pred9=-0.00668 obs9=-0.00623 107%   2nd-order err d1=-7.4e-05 d9=-9.2e-04
+   6: pred1=+0.00943 obs1=+0.01099 86%   pred9=-0.00557 obs9=-0.00627 89%   2nd-order err d1=-2.6e-04 d9=+3.7e-04
+   7: pred1=+0.00808 obs1=+0.00930 87%   pred9=-0.00477 obs9=-0.00530 90%   2nd-order err d1=-2.6e-04 d9=+2.9e-04
+   8: pred1=+0.00707 obs1=+0.00796 89%   pred9=-0.00418 obs9=-0.00440 95%   2nd-order err d1=-1.6e-04 d9=+3.9e-05
+  10: pred1=+0.00566 obs1=+0.00619 91%   pred9=-0.00334 obs9=-0.00347 96%   2nd-order err d1=-6.5e-05 d9=+1.2e-05
+  12: pred1=+0.00471 obs1=+0.00508 93%   pred9=-0.00278 obs9=-0.00288 97%   2nd-order err d1=-3.7e-05 d9=+9.6e-06
+  15: pred1=+0.00377 obs1=+0.00400 94%   pred9=-0.00223 obs9=-0.00228 98%   2nd-order err d1=-1.8e-05 d9=+4.9e-06
+  18: pred1=+0.00314 obs1=+0.00330 95%   pred9=-0.00186 obs9=-0.00190 98%   2nd-order err d1=-1.0e-05 d9=+2.8e-06
+   ok (0 s)
+== two_scale_check
+max |jump| of P_d or Phi_d across integer eta: 4.44e-10
+K= 6 eta=1     actual p1=0.1221 two-scale p1=0.1205 max err two-scale=1.57e-03 li-model=5.00e-04
+K= 6 eta=1.5   actual p1=0.3963 two-scale p1=0.3963 max err two-scale=5.85e-04 li-model=3.56e-04
+K= 6 eta=2     actual p1=0.5373 two-scale p1=0.5380 max err two-scale=6.82e-04 li-model=3.21e-04
+K= 6 eta=3     actual p1=0.3691 two-scale p1=0.3695 max err two-scale=5.15e-04 li-model=1.96e-04
+K= 6 eta=5     actual p1=0.2296 two-scale p1=0.2299 max err two-scale=6.77e-04 li-model=2.83e-04
+K= 6 eta=9     actual p1=0.1328 two-scale p1=0.1330 max err two-scale=5.85e-04 li-model=1.58e-04
+K= 6 eta=1.25  actual p1=0.2856 two-scale p1=0.2849 max err two-scale=7.01e-04 li-model=4.09e-04
+K= 6 eta=2.5   actual p1=0.4371 two-scale p1=0.4376 max err two-scale=5.56e-04 li-model=3.17e-04
+K= 6 eta=4     actual p1=0.2826 two-scale p1=0.2829 max err two-scale=3.68e-04 li-model=1.50e-04
+K= 6 eta=6.5   actual p1=0.1799 two-scale p1=0.1801 max err two-scale=4.54e-04 li-model=2.64e-04
+K= 6 eta=8     actual p1=0.1482 two-scale p1=0.1484 max err two-scale=5.17e-04 li-model=1.90e-04
+K= 6 eta=9.9   actual p1=0.1215 two-scale p1=0.1217 max err two-scale=4.56e-04 li-model=1.55e-04
+K=12 eta=1.5   actual p1=0.4018 two-scale p1=0.4019 max err two-scale=1.50e-04 li-model=3.07e-07
+K=12 eta=2     actual p1=0.5466 two-scale p1=0.5468 max err two-scale=2.07e-04 li-model=2.27e-07
+K=12 eta=3     actual p1=0.3698 two-scale p1=0.3699 max err two-scale=1.50e-04 li-model=1.57e-07
+K=12 eta=5     actual p1=0.2260 two-scale p1=0.2261 max err two-scale=1.17e-04 li-model=1.67e-07
+K=12 eta=9     actual p1=0.1282 two-scale p1=0.1282 max err two-scale=1.39e-04 li-model=1.54e-07
+   ok (2 s)
+== check_compare_pi
+checked 180 mismatches 0
+   ok (0 s)
+== esm_closed_form
+PASS failures: 0
+   ok (0 s)
+== asymptotics_model
+wrote regen_out/model_endpoints.json
+   ok (2 s)
+== e1_offendpoint
+max |C0 - P_d| = 5.55e-17, max |C1 - Phi_d| = 1.53e-16 over 8 eta, 9 digits
+eta=2.5 K=20: 2.35e-03 6.06e-05 2.27e-06 2.60e-07 3.02e-08 4.21e-09 6.78e-10
+eta=2.5 K=40: 1.18e-03 1.49e-05 2.67e-07 1.52e-08 8.73e-10 6.00e-11 4.76e-12
+eta=2.5 K=80: 5.90e-04 3.68e-06 3.24e-08 9.22e-10 2.63e-11 8.98e-13 3.54e-14
+eta=2.5 empirical orders (expect n+1): [1.0, 2.01, 3.04, 4.04, 5.05, 6.06]
+eta=7.3 K=20: 2.81e-03 4.54e-05 2.68e-06 9.96e-08 1.36e-08 1.75e-09 2.79e-10
+eta=7.3 K=40: 1.41e-03 1.17e-05 3.35e-07 5.77e-09 3.95e-10 2.49e-11 1.96e-12
+eta=7.3 K=80: 7.07e-04 2.96e-06 4.19e-08 3.48e-10 1.20e-11 3.73e-13 1.46e-14
+eta=7.3 empirical orders (expect n+1): [1.0, 1.98, 3.0, 4.05, 5.05, 6.06]
+   ok (2 s)
+== coeff_asymptotics
+d=1: c1=0.056561 c2=0.046937 c3=0.054869 c8=7.2510 sigma=0.18992 t1,8,14,30,80=0.1302,0.1421,0.1646,0.1788,0.1859 n^2*dev={10: -0.5368145089553559, 20: -0.3977317036430092, 30: -0.35781633851699485, 40: -0.34300706531074077, 60: -0.3301619436290901, 80: -0.3243083633989511} fourier_ok=True
+d=3: c1=0.014915 c2=0.001384 c3=-0.000010 c8=0.4120 sigma=0.01383 t1,8,14,30,80=0.0343,0.0081,0.0104,0.0122,0.0132 n^2*dev={10: 0.012262592377952485, 20: 0.012856663604873409, 30: 0.013348038213758608, 40: 0.013382968469674976, 60: 0.013351736626552398, 80: 0.0133193621470446} fourier_ok=True
+d=4: c1=0.002722 c2=-0.005904 c3=-0.006575 c8=-0.6134 sigma=-0.01420 t1,8,14,30,80=0.0063,-0.0120,-0.0133,-0.0139,-0.0141 n^2*dev={10: 0.07819904104495061, 20: 0.06222372660611339, 30: 0.057782946191400626, 40: 0.05603782776907757, 60: 0.05448110935755304, 80: 0.053758573487831016} fourier_ok=True
+d=9: c1=-0.033412 c2=-0.011683 c3=-0.014395 c8=-2.3511 sigma=-0.06535 t1,8,14,30,80=-0.0769,-0.0461,-0.0547,-0.0605,-0.0636 n^2*dev={10: 0.11058030417722893, 20: 0.0737344833013293, 30: 0.06284014424062054, 40: 0.0589787939386739, 60: 0.055708284495650656, 80: 0.05424175462025902} fourier_ok=True
+   ok (27 s)
+== berger_g2_check
+max |g1 - P_d| = 2.33e-61 ; max |g2 - L Phi_d| = 3.99e-61
+   ok (0 s)
+== c2_closed_form
+c^(0) = 1/9
+c^(1) = -(9*A_d - 10*L)/(81*L)
+c^(2) = A_d*(-20/(81*L) - 1/(9*L**2)) + B_d/(9*L**2) + 110/729 + 10/(81*L)
+d=1  c1=+0.056561 (series +0.056561)  c2=+0.046937 (series +0.046937)
+d=2  c1=+0.031312 (series +0.031312)  c2=+0.015468 (series +0.015468)
+d=3  c1=+0.014915 (series +0.014915)  c2=+0.001384 (series +0.001384)
+d=4  c1=+0.002722 (series +0.002722)  c2=-0.005904 (series -0.005904)
+d=5  c1=-0.006994 (series -0.006994)  c2=-0.009779 (series -0.009779)
+d=6  c1=-0.015074 (series -0.015074)  c2=-0.011700 (series -0.011700)
+d=7  c1=-0.021991 (series -0.021991)  c2=-0.012406 (series -0.012406)
+d=8  c1=-0.028039 (series -0.028039)  c2=-0.012317 (series -0.012317)
+d=9  c1=-0.033412 (series -0.033412)  c2=-0.011683 (series -0.011683)
+   ok (0 s)
+== n4_algebra
+elimination ideal in c (x != u): [c*(c - 1)]
+generators free of t, mu: [c*(c - 1), c*u + c*x - 3*c - u*x + u + x - 1, -(u - 2)*(u - 1)*(-c + x - 1), (u - 2)*(u - 1)*(x - 2)*(x - 1)]
+e3 after eliminating q: -c*(c - 1)*(4*p - 3)
+e2 at p=3/4: 9*c*(c - 1)/4
+d=1  H^(n+1)(0), n=0..4: ['0.0', '2.8699e-42', '0.098577', '1.0862', '8.7215']  predicted |H'''(0)| = |m'(0) p_d'(1)| = 0.098577
+d=4  H^(n+1)(0), n=0..4: ['0.0', '2.8699e-42', '0.0047446', '0.01599', '0.40931']  predicted |H'''(0)| = |m'(0) p_d'(1)| = 0.0047446
+d=9  H^(n+1)(0), n=0..4: ['0.0', '7.1746e-43', '0.058232', '0.51475', '3.5987']  predicted |H'''(0)| = |m'(0) p_d'(1)| = 0.058232
+   ok (1 s)
+== n5_control_closedform
+M=500  |phi-closed|=5.37e-04  |phi_d-closed|=2.86e-07
+M=4000  |phi-closed|=6.71e-05  |phi_d-closed|=6.13e-09
+   ok (1 s)
+== rh_constants
+M0 = 16.5968  E<0 below 2657: True
+1 {'delta': 0.0, 'small_endpoints': [10, 20, 100, 200, 1000, 2000], 'B': 34.8081, 'S': 3.1165, 'C': 0.2027}
+2 {'delta': -0.1184, 'small_endpoints': [20, 30, 200, 300, 2000], 'B': 27.3814, 'S': 3.4551, 'C': 0.2081}
+3 {'delta': 0.196, 'small_endpoints': [30, 40, 300, 400], 'B': 20.8097, 'S': 3.726, 'C': 0.2118}
+4 {'delta': -0.667, 'small_endpoints': [40, 50, 400, 500], 'B': 22.187, 'S': 3.9591, 'C': 0.2225}
+5 {'delta': 0.4124, 'small_endpoints': [50, 60, 500, 600], 'B': 23.2869, 'S': 4.167, 'C': 0.232}
+6 {'delta': -0.5348, 'small_endpoints': [60, 70, 600, 700], 'B': 25.5975, 'S': 4.3564, 'C': 0.2421}
+7 {'delta': 0.5033, 'small_endpoints': [70, 80, 700, 800], 'B': 25.8293, 'S': 4.5317, 'C': 0.2493}
+8 {'delta': -0.4675, 'small_endpoints': [80, 90, 800, 900], 'B': 26.2963, 'S': 4.6955, 'C': 0.2563}
+9 {'delta': -0.4444, 'small_endpoints': [90, 100, 900, 1000], 'B': 28.1337, 'S': 4.8499, 'C': 0.2644}
+C = 0.26444067518512154 -> stated 0.27
+li margin at 1e4: 42.51870050900018  sqrt condition: 68.91240106559047
+bound/gap ratios: {4: 64, 5: 61, 6: 103, 7: 98, 8: 315, 9: 225, 10: 222, 11: 299, 12: 428, 13: 514, 14: 644, 15: 987, 16: 1084, 17: 1196, 18: 1227}
+E3 margin K=15 (RH route): -0.00012028920503087097
+E3 min margin K>=16: {'K': 16, 'margin': 0.00020515849167050597} all positive: True  model monotone: False
+lemma check: {'K': 1000, 'max_dev': 4.6991608713173906e-05, 'bound_0.44_over_K': 0.00044}
+exact holds: [15, 16, 17, 18]  fails: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+   ok (1 s)
+== cor32_certificate
+plant=None certified=True min margin 2.045e-04 at K=16
+   ok (30 s)
+== cor32_dusart
+fails at K = [20, 21]; passes for every K = 22..10000; largest upper bound there 0.059933873118; U(27) = 0.059276869589; U(10000) = 0.056568185823; 27.9 s
+   ok (28 s)
+== models_gap
+ K   gap_li*sqrtN   gap_R*sqrtN   (max over d)
+ 3        0.442        0.556
+ 4        0.360        0.320
+ 5        0.586        0.620
+ 6        0.500        0.516
+ 7        0.717        0.761
+ 8        0.291        0.307
+ 9        0.516        0.476
+10        0.645        0.606
+11        0.579        0.540
+12        0.482        0.444
+13        0.471        0.504
+14        0.436        0.414
+15        0.326        0.313
+16        0.338        0.323
+17        0.346        0.332
+18        0.378        0.411
+li-model K*max|rho-1/9|: {10: 0.06193, 15: 0.05997, 16: 0.05974, 20: 0.05906, 30: 0.05819, 60: 0.05736, 100: 0.05704, 200: 0.0568, 500: 0.05666, 1000: 0.05661}
+   ok (11 s)
+== rmodel_shift
+4 max 0.12982 digit 1
+5 max 0.12432 digit 1
+6 max 0.11422 digit 1
+7 max 0.10552 digit 1
+8 max 0.0992 digit 1
+9 max 0.09484 digit 1
+10 max 0.09185 digit 1
+11 max 0.08977 digit 1
+12 max 0.08829 digit 1
+13 max 0.0872 digit 1
+14 max 0.08639 digit 1
+15 max 0.08575 digit 1
+16 max 0.08526 digit 1
+17 max 0.08485 digit 1
+18 max 0.08452 digit 1
+summary {'max_abs_6_18': 0.11421836669003568, 'argmax_digits_6_18': [1], 'max_abs_all': 0.12981935168424816}
+   ok (4 s)
+== ll_moments
+primes: asymptotic Luque-Lacasa constant (method of moments) a = 1.1423
+zeros:  1 + ln(2 pi) = 2.8379; kappa = -0.1423; a_zeta (MoM) = 2.9802
+difference a_zeta - a_primes = 1.8379 (ln 2 pi = 1.8379)
+ K   alpha_MoM   a(K)
+ 3   0.799994   +1.9079
+ 4   0.877985   +1.0146
+ 5   0.906139   +0.8589
+ 6   0.919976   +1.3192
+ 7   0.932061   +1.3991
+ 8   0.941603   +1.2967
+ 9   0.948649   +1.2495
+10   0.954124   +1.2279
+11   0.958517   +1.2220
+12   0.962143   +1.2161
+13   0.965185   +1.2101
+14   0.967775   +1.2046
+15   0.970005   +1.1998
+16   0.971946   +1.1957
+17   0.973651   +1.1921
+18   0.975160   +1.1890
+   ok (0 s)
+== ll_constants_s12
+identity c2 = (p2-p1)/L^2: max err 6.098450916741604e-42  a_LS 1.2158353472  LS rel residual 0.1824
+kappa -0.142274798785601  a_p 1.1422747987856  a_zeta 2.98015186519495  diff 1.83787706640935
+zero law max dev K=6,10,20: [1.2442355441704803e-07, 6.622276454397765e-12, 3.0511141249364106e-22]
+zero a(K) K=6,10,20,40: [2.98583, 2.9833, 2.98162, 2.98086]
+prime model a(K) K=6,12,18,100,400: [1.34322, 1.21738, 1.189, 1.1499, 1.14415]
+prime exact a(K) K=6,12,18: [1.31921, 1.21614, 1.189]
+   ok (1 s)
+== ll_identity_symbolic
+a_p - (1 - kappa) simplifies to: 0
+kappa = (-550*L**2 + 20*L*T_A - 9*T_B)/(18*(50*L - T_A))
+   ok (1 s)
+== ll_fits_s34
+zeros 2 {'N(10^K)': 29, 'alpha_hat': 1.5183096593516097, 'a_K': 2.6758216161563597}
+zeros 3 {'N(10^K)': 649, 'alpha_hat': 1.25313141523766, 'a_K': 2.957238117526219}
+zeros 4 {'N(10^K)': 10142, 'alpha_hat': 1.1605449187489456, 'a_K': 2.981554012416814}
+zeros 5 {'N(10^K)': 138069, 'alpha_hat': 1.1172733015072969, 'a_K': 2.985835435550546}
+zeros 6 {'N(10^K)': 1747146, 'alpha_hat': 1.092338717779161, 'a_K': 2.985817185010807}
+zeros 7 {'N(10^K)': 21136125, 'alpha_hat': 1.0761431375809396, 'a_K': 2.9849357659062075}
+prime fits {'3-11': 1.6876273588836972, '4-11': 1.0475462061525882, '5-11': 1.0918503382952927, '6-11': 1.321700569577149}
+zero smooth fits {'4-7': 2.9841184908200606}
+zero actual fits {'3-7': 2.9620403804063016, '4-7': 2.9828377088003353, '2-7': 2.6913141733556722}
+   ok (2 s)
+== check_singular
+W1 = 3.7982e-65  W2 = 0.0  W3 = -0.00018641696166
+   ok (0 s)
+== check_singular2
+w = ['1.0', '-3.3185', '3.1745']  W3 = -0.081499
+   ok (0 s)
+== esm_rratio_tables
+Fibonacci (1000 terms)   n=    1000 alpha=0.00 Rsp_raw=5.78e+03 Rsp_sig=1.07 Rsp_GBL=1.00 Rmean=0.999 Rmean_GBL=1.000 excess=-0.001
+Factorials (1000 terms)  n=    1000 alpha=0.03 Rsp_raw=1.27e+191 Rsp_sig=1.51 Rsp_GBL=1.06 Rmean=1.012 Rmean_GBL=1.014 excess=-0.003
+Catalan (1000 terms)     n=    1000 alpha=0.00 Rsp_raw=2.06e+49 Rsp_sig=2.04 Rsp_GBL=1.00 Rmean=0.977 Rmean_GBL=1.000 excess=-0.023
+Powers of 3 (1000 terms) n=    1000 alpha=0.00 Rsp_raw=1.42e+07 Rsp_sig=1.03 Rsp_GBL=1.01 Rmean=1.003 Rmean_GBL=1.002 excess=+0.001
+Primes <= 10^3           n=     168 alpha=0.79 Rsp_raw=4.16 Rsp_sig=3.83 Rsp_GBL=4.33 Rmean=1.367 Rmean_GBL=1.363 excess=+0.004
+Primes <= 10^6           n=   78498 alpha=0.92 Rsp_raw=5.47 Rsp_sig=5.45 Rsp_GBL=5.47 Rmean=1.419 Rmean_GBL=1.419 excess=-0.000
+Primes <= 10^8           n= 5761455 alpha=0.94 Rsp_raw=5.7 Rsp_sig=5.69 Rsp_GBL=5.69 Rmean=1.429 Rmean_GBL=1.429 excess=+0.000
+Squares <= 10^10         n=  100000 alpha=0.50 Rsp_raw=2.53 Rsp_sig=2.53 Rsp_GBL=2.53 Rmean=1.231 Rmean_GBL=1.231 excess=-0.000
+Cubes <= 10^12           n=   10000 alpha=0.33 Rsp_raw=1.85 Rsp_sig=1.85 Rsp_GBL=1.85 Rmean=1.153 Rmean_GBL=1.153 excess=+0.000
+Semiprimes <= 10^6       n=  210035 alpha=0.96 Rsp_raw=5.87 Rsp_sig=5.86 Rsp_GBL=5.83 Rmean=1.435 Rmean_GBL=1.434 excess=+0.000
+Squarefree <= 10^5       n=   60794 alpha=1.00 Rsp_raw=6.34 Rsp_sig=6.34 Rsp_GBL=6.33 Rmean=1.453 Rmean_GBL=1.453 excess=+0.000
+phi(n), n <= 10^5        n=  100000 alpha=0.25 Rsp_raw=2.87 Rsp_sig=1.77 Rsp_GBL=1.58 Rmean=1.025 Rmean_GBL=1.112 excess=-0.088
+sigma(n), n <= 10^5      n=  100000 alpha=0.00 Rsp_raw=14.2 Rsp_sig=2.66 Rsp_GBL=1.00 Rmean=1.084 Rmean_GBL=1.000 excess=+0.084
+d(n), n <= 10^5          n=  100000 alpha=0.29 Rsp_raw=36.4 Rsp_sig=138.86 Rsp_GBL=1.73 Rmean=1.144 Rmean_GBL=1.135 excess=+0.009
+   ok (19 s)
+== rratio_endpoints
+sequence              alpha   excess
+phi_1e4               0.247  -0.0890
+sigma_1e4             0.000  +0.0834
+tau_1e4               0.332  -0.0043
+squarefree_1e4        0.999  -0.0000
+semiprimes_1e4        0.949  -0.0004
+squares_upto_1e4      0.434  +0.0089
+phi_1e5               0.245  -0.0876
+sigma_1e5             0.000  +0.0842
+tau_1e5               0.295  +0.0090
+squarefree_1e5        1.000  +0.0001
+semiprimes_1e5        0.948  +0.0001
+squares_upto_1e5      0.485  +0.0041
+phi_1e6               0.245  -0.0878
+sigma_1e6             0.000  +0.0846
+tau_1e6               0.276  +0.0191
+squarefree_1e6        1.000  +0.0000
+semiprimes_1e6        0.955  +0.0002
+squares_upto_1e6      0.492  +0.0015
+   ok (5 s)
+== rratio_recompute
+sequence                          n  alpha  R_mean   R_GBL  excess  R_spread
+phi_50000                     50000  0.000   0.872   1.000  -0.128     23.07
+sigma_50000                   50000  0.445   1.135   1.205  -0.070      2.47
+tau_50000                     50000  0.300   1.143   1.138  +0.005     72.18
+squarefree_upto_50000         30401  0.146   0.872   1.067  -0.195     82.46
+semiprimes_upto_50000         12110  0.132   0.874   1.060  -0.186     73.75
+phi_100000                   100000  0.245   1.025   1.112  -0.088      2.87
+sigma_100000                 100000  0.000   1.084   1.000  +0.084     14.22
+tau_100000                   100000  0.295   1.144   1.135  +0.009     36.40
+squarefree_upto_100000        60794  1.000   1.453   1.453  +0.000      6.34
+semiprimes_upto_100000        23378  0.948   1.431   1.431  +0.000      5.72
+squares_50000_terms           50000  0.000   0.916   1.000  -0.084     20.63
+cubes_50000_terms             50000  0.129   1.091   1.059  +0.033      4.78
+fibonacci_39                     39  0.064   1.029   1.029  -0.000   1251.33
+factorials_170                  170  0.000   1.024   1.000  +0.024 10490950601081369973155943705281559964997998961556149231967073344684032.00
+catalan_30                       30  0.000   0.930   1.000  -0.070         -
+powers3_63                       63  0.006   1.010   1.003  +0.008 387420489.33
+primes_10^3                     168  0.792   1.367   1.363  +0.004         -
+primes_10^6                   78498  0.920   1.419   1.419  -0.000         -
+primes_10^9                50847534  0.949   1.432   1.432  +0.000         -
+primes_10^12               37607912018  0.962   1.437   1.437  +0.000         -
+primes_10^17               2623557157654233  0.974   1.442   1.442  +0.000         -
+primes_10^3_values              168  0.792   1.367   1.363  +0.004      4.16
+primes_10^6_values            78498  0.920   1.419   1.419  -0.000      5.47
+   ok (4 s)
+== tv_base100
+3 0.130929753571
+5 0.182606194486
+8 0.242606547859
+10 0.268726657995
+16 0.313815357055
+36 0.385405747326
+100 0.45909012829
+   ok (0 s)
+== s14_checks
+ohkubo_strauch PASS
+lemma_A1 PASS
+max |ours - observed| = 8.51e-07  max |ours - theirs| = 1.28e-07  (6.6) worst coefficient 3.4549  direct worst 2.5382
+   ok (80 s)
+== s17_checks
+PASS 
+shift h_d/(9 ln10): [0.092, -0.071, -0.136, -0.114, -0.056, 0.006, 0.058, 0.098, 0.123]
+C1_integral_form {'0.5': True, '1.0': True, '2.0': True}
+C2_counterexample {'1.0': True, '2.0': True}
+C3_smooth_perturbation True
+C4_next_order_oscillation True
+C5_twin_constants True
+   ok (0 s)
+== hero_coords
+1 (3,0.14881) (4,0.13019) (5,0.12437) (6,0.12211) (7,0.12041) (8,0.11908) (9,0.11807) (10,0.11730) (11,0.11669) (12,0.11619) (13,0.11577) (14,0.11541) (15,0.11511) (16,0.11484) (17,0.11461) (18,0.11441)
+  (3,0.12996) (4,0.12525) (5,0.12242) (6,0.12054) (7,0.11919) (8,0.11818) (9,0.11740) (10,0.11677) (11,0.11625) (12,0.11582) (13,0.11546) (14,0.11515) (15,0.11488) (16,0.11465) (17,0.11444) (18,0.11425)
+5 (3,0.10119) (4,0.10659) (5,0.10999) (6,0.10975) (7,0.10977) (8,0.11003) (9,0.11019) (10,0.11030) (11,0.11039) (12,0.11045) (13,0.11051) (14,0.11056) (15,0.11060) (16,0.11063) (17,0.11066) (18,0.11069)
+  (3,0.10878) (4,0.10936) (5,0.10971) (6,0.10995) (7,0.11011) (8,0.11024) (9,0.11033) (10,0.11041) (11,0.11048) (12,0.11053) (13,0.11057) (14,0.11061) (15,0.11064) (16,0.11067) (17,0.11070) (18,0.11072)
+9 (3,0.08929) (4,0.10334) (5,0.10488) (6,0.10484) (7,0.10581) (8,0.10671) (9,0.10724) (10,0.10764) (11,0.10797) (12,0.10824) (13,0.10846) (14,0.10866) (15,0.10883) (16,0.10897) (17,0.10910) (18,0.10922)
+  (3,0.09997) (4,0.10276) (5,0.10443) (6,0.10554) (7,0.10634) (8,0.10693) (9,0.10740) (10,0.10777) (11,0.10807) (12,0.10833) (13,0.10854) (14,0.10872) (15,0.10888) (16,0.10902) (17,0.10915) (18,0.10925)
+   ok (0 s)
+== fig_hero_collapse
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+wrote regen_out/fig_hero_collapse.pdf
+   ok (1 s)
+== fig_Pd_sawtooth
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+   ok (1 s)
+== fig_sawtooth_exact
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+max |exact - two-scale| by K: {6: '1.57e-03', 9: '6.74e-04', 12: '3.63e-04', 18: '1.55e-04'}
+max |exact - limit| by K:    {6: '1.83e-02', 9: '1.21e-02', 12: '9.00e-03', 18: '5.95e-03'}
+   ok (1 s)
+== crosscheck_s25
+(1) eta=1: ['0.1221', '0.1111', '0.1205'] vs (0.1221, 0.1111, 0.1205) OK
+(1) eta=2: ['0.5373', '0.5556', '0.5380'] vs (0.5373, 0.5556, 0.538) OK
+(1) eta=3: ['0.3691', '0.3704', '0.3695'] vs (0.3691, 0.3704, 0.3695) OK
+(1) eta=5: ['0.2296', '0.2222', '0.2299'] vs (0.2296, 0.2222, 0.2299) OK
+(1) eta=9: ['0.1328', '0.1235', '0.1330'] vs (0.1328, 0.1235, 0.133) OK
+(2) K=6: ['0.0110', '-0.0063'] vs (0.011, -0.0063) OK
+(2) K=12: ['0.0051', '-0.0029'] vs (0.0051, -0.0029) OK
+(2) K=18: ['0.0033', '-0.0019'] vs (0.0033, -0.0019) OK
+(3) eta=1 two-scale = 1/9 + c_d/K: OK
+--- planted fault (expect FAIL) ---
+(1) eta=1: ['0.1221', '0.1111', '0.1205'] vs (0.1221, 0.1111, 0.1205) OK
+(1) eta=2: ['0.5383', '0.5556', '0.5380'] vs (0.5373, 0.5556, 0.538) FAIL
+(1) eta=3: ['0.3691', '0.3704', '0.3695'] vs (0.3691, 0.3704, 0.3695) OK
+(1) eta=5: ['0.2296', '0.2222', '0.2299'] vs (0.2296, 0.2222, 0.2299) OK
+(1) eta=9: ['0.1328', '0.1235', '0.1330'] vs (0.1328, 0.1235, 0.133) OK
+(2) K=6: ['0.0110', '-0.0063'] vs (0.011, -0.0063) OK
+(2) K=12: ['0.0051', '-0.0029'] vs (0.0051, -0.0029) OK
+(2) K=18: ['0.0033', '-0.0019'] vs (0.0033, -0.0019) OK
+(3) eta=1 two-scale = 1/9 + c_d/K: see above
+RESULT: PASS
+   ok (0 s)
+== make_figs_s12
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+wrote fig_rh_gap.pdf, fig_expansion.pdf, fig_ll_constants.pdf to regen_out
+   ok (1 s)
+== make_fig_ll_s34
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+wrote fig_ll_constants.pdf to regen_out
+   ok (1 s)
+== done 2026-12-03T16:24:53Z
