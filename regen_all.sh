@@ -8,7 +8,7 @@
 #
 # Inputs are read from data/. Outputs (JSON and figure PDFs) are written to OUTDIR,
 # never over data/ or paper/. Afterwards run
-#   python3 compare_outputs.py data OUTDIR
+#   python3 compare_outputs.py data OUTDIR            (add --mode full after a FULL=1 run)
 # to compare each regenerated JSON with the deposited one.
 #
 # Order matters: make_figs_s12.py also writes an older fig_ll_constants.pdf, which
@@ -29,7 +29,8 @@ run() {
 }
 PY="python3 -I"
 echo "== start $(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$LOG"
-$PY -c 'import sys, mpmath, sympy, numpy, matplotlib, primecountpy; print("python", sys.version.split()[0], "mpmath", mpmath.__version__, "sympy", sympy.__version__, "numpy", numpy.__version__, "matplotlib", matplotlib.__version__)' | tee -a "$LOG"
+$PY -c 'import mpmath, sympy, numpy, matplotlib, primecountpy' || { echo "missing dependency: see requirements.txt" | tee -a "$LOG"; exit 1; }
+$PY -c 'import sys, mpmath, sympy, numpy, matplotlib; print("python", sys.version.split()[0], "mpmath", mpmath.__version__, "sympy", sympy.__version__, "numpy", numpy.__version__, "matplotlib", matplotlib.__version__)' | tee -a "$LOG"
 
 # 1. Exact counts (optional: slow) and tables built from them
 if [ "${FULL:-0}" = "1" ]; then
@@ -44,6 +45,20 @@ run esm_closed_form       $PY $S/esm_closed_form_tables.py "$O/esm_closed_form_t
 run asymptotics_model     $PY $S/asymptotics.py model 3 40 "$O/model_endpoints.json"
 run e1_offendpoint        $PY $S/e1_offendpoint.py "$O/e1_offendpoint.json"
 run coeff_asymptotics     $PY $S/coeff_asymptotics.py 80 "$O/coeff_asymptotics.json"
+run ex02_general_weight   $PY $S/ex02_general_weight.py "$O/ex02_general_weight.json"
+run j2_example            $PY $S/j2_example.py $S "$O/j2_example.json"
+run n1_phase_divergence   $PY $S/n1_phase_divergence.py "$O/n1_phase.json"
+run n2_optimal_truncation $PY $S/n2_optimal_truncation.py "$O/n2_trunc.json"
+run offphase_1overK       $PY $S/offphase_1overK.py "$O/offphase_1overK.json"
+run d_constant            $PY $S/d_constant.py "$O/d_constant.json"
+run next_terms            $PY $S/next_terms.py "$O/next_terms.json"
+run rinf_check            $PY $S/rinf_check.py "$O/rinf_check.json"
+run borel_numerator       $PY $S/borel_numerator.py "$O/borel_numerator.json"
+run borel_quotient        $PY $S/borel_quotient.py "$O/borel_quotient.json"
+run lateral_sums          $PY $S/lateral_sums.py "$O/lateral_sums.json"
+run zero_phases           $PY $S/zero_phases.py "$O/zero_phases.json"
+run signed_errors         $PY $S/signed_errors.py "$O/signed_errors.json"
+run useful_length         $PY $S/useful_length.py $D/exact_counts.json "$O/useful_length.json"
 run berger_g2_check       $PY $S/berger_g2_check.py "$O/berger_g2_check.json"
 run c2_closed_form        $PY $S/c2_closed_form.py
 run n4_algebra            $PY $S/n4_algebra.py
@@ -79,11 +94,17 @@ run s17_checks            $PY $S/s17_checks.py "$O/s17_checks.json"
 
 # 7. Figures (written to OUTDIR)
 run hero_coords           $PY $S/hero_coords.py $D/exact_counts.json "$O/hero_coords.json"
-run fig_hero_collapse     $PY $S/fig_hero_collapse.py $D/exact_counts.json "$O/fig_hero_collapse.pdf"
+# offgrid_counts.json (pi at half-integer cutoffs, about 20 minutes with offgrid_counts.py) is read as deposited data
+run fig_hero_collapse     $PY $S/fig_hero_collapse.py $D/exact_counts.json $D/offgrid_counts.json "$O/fig_hero_collapse.pdf" "$O/hero_collapse.json"
+run fig_headline          $PY $S/fig_headline.py "$O/coeff_asymptotics.json" "$O/fig_headline.pdf"
+run fig_divergence        $PY $S/fig_divergence.py $D/exact_counts.json "$O/fig_divergence.pdf" "$O/fig_divergence.json"
 run fig_Pd_sawtooth       $PY $S/fig_Pd_sawtooth.py "$O/Pd_sawtooth.pdf"
 run fig_sawtooth_exact    $PY $S/fig_sawtooth_exact.py $D/exact_counts.json "$O/fig_sawtooth_exact.pdf" "$O/sawtooth_exact.json"
 run crosscheck_s25        $PY $S/crosscheck_s25.py "$O/sawtooth_exact.json"
 run make_figs_s12         $PY $S/make_figs_s12.py $D/rh_constants.json $D/exact_counts.json $D/ll_constants_s12.json "$O"
 run make_fig_ll_s34       $PY $S/make_fig_ll_s34.py $D/ll_constants_s12.json $D/ll_fits_s34.json "$O"
+
+# 8. Printed numbers of the main paper against the regenerated outputs (NUMBER_LEDGER.csv; RCS1 W6, 2026-12-14)
+run check_ledger          $PY tools/check_ledger.py "$O"
 
 echo "== done $(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$LOG"

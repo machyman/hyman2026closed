@@ -6,31 +6,95 @@ This repository holds the code, data and verification records for
 
 Every computed number in the paper and its electronic supplementary material (ESM) comes from a script in `scripts/`, run on the inputs in `data/`. The driver `regen_all.sh` reruns them all and logs the run, and `compare_outputs.py` checks the new outputs against the deposited ones.
 
-Repository version: **v1_15_1** (2026-12-03). The arXiv v1 text is manuscript v1_15_0 with the completed AI statement; v1_15_1 corrects two typographical errors in that statement, points to this repository and lists one more script in ESM §D3. No result changes.
+This release reproduces manuscript **v1_39_1** (December 2026). Table, figure and result numbers below refer to that version.
 
 ## Quick start
 
-Python 3.10 or later.
+Python 3.12 or later (the pinned numpy needs 3.12).
 
 ```
 python3 -m pip install -r requirements.txt
-sh regen_all.sh regen_out                 # about 4 minutes
-python3 compare_outputs.py data regen_out # every regenerated JSON should report MATCH
+sh regen_all.sh regen_out                 # about 15 minutes on two cores
+python3 compare_outputs.py data regen_out # 38 JSON outputs and 7 figures; 0 failures expected
 ```
 
-On 2026-12-03, a run from a fresh copy of this repository reproduced all 22 deposited JSON outputs (`records/logs/regen_all_2026-12-03.log`). The six figures it wrote matched the figures in `paper/` pixel for pixel at 100 dpi. Three of them differ in bytes only through the creation date stored in the PDF.
+`primecountpy` is required even in the default run: `two_scale_check.py` calls it for the counts between decade cutoffs. `FULL=1 sh regen_all.sh` also recomputes the exact prime counts to $9\cdot10^{18}$ with `primecount` and repeats the independent `sympy` count to $10^{12}$. Both take hours. The half-integer counts of Figure 1 [fig:hero], panel (b) (`data/offgrid_counts.json`) are read as deposited data; `scripts/offgrid_counts.py` recomputes them in about 20 minutes.
 
-`FULL=1 sh regen_all.sh` also recomputes the exact prime counts to $9\cdot10^{18}$ with `primecount` and repeats the independent `sympy` count to $10^{12}$. Both take hours.
+**Exit codes.** Every checking script exits nonzero when a check fails, so `regen_all.sh` (which runs under `set -e`) stops at the first failure. Fifteen scripts also take `--plant`, which plants a known error (`lateral_sums.py --plant --cf` plants a second one, in the constant C_f): `d_constant.py`, `next_terms.py`, `rinf_check.py`, `borel_numerator.py`, `borel_quotient.py`, `lateral_sums.py`, `zero_phases.py`, `signed_errors.py`, `ex02_general_weight.py`, `n1_phase_divergence.py`, `n2_optimal_truncation.py`, `s13_crosschecks.py`, `s14_checks.py`, `s17_checks.py` and `cor32_certificate.py`. With `--plant` a script exits 0 only if its checks catch the planted error. `scripts/check_exit.py` implements the rule for the first seven.
 
-To rebuild the paper (pdfLaTeX and BibTeX; compile the ESM first, so the cross-document numbers can be checked):
+## Where each output comes from
 
-```
-cd paper
-pdflatex hyman2026closed_SI_v1_15_1 ; bibtex hyman2026closed_SI_v1_15_1 ; pdflatex hyman2026closed_SI_v1_15_1 ; pdflatex hyman2026closed_SI_v1_15_1
-pdflatex hyman2026closed_v1_15_1    ; bibtex hyman2026closed_v1_15_1    ; pdflatex hyman2026closed_v1_15_1    ; pdflatex hyman2026closed_v1_15_1
-```
+One row per step of `regen_all.sh`, in the order it runs them. Inputs are in `data/`; outputs go to the folder named on the command line.
 
-The two documents give each other's numbers through macros (`\esm…` in the main text, `\main…` in the ESM). `tools/check_esm_refs.py` checks them against the other document's `.aux` file.
+| Step | Script | Inputs | Output | In the paper |
+|---|---|---|---|---|
+| `exact_counts` (FULL=1) | `scripts/exact_counts.py` | — | `exact_counts.json` | Input `exact_counts.json` (FULL=1 only; hours) |
+| `tables_v1_1_0` | `scripts/tables_v1_1_0.py` | `data/exact_counts.json` | `tables_v1_1_0.json` | Main Table 1 [tab:discovery]; SI Tables 8–11 [SI:tab:esm_prime_frequencies]–[SI:tab:esm_verification] (Table 10 [SI:tab:esm_alpha_comparison] also uses `ll_constants_s12.py`; ESM Tables 7–10 before v1_36_0) [VERIFY: the SI table range] |
+| `two_scale_check` | `scripts/two_scale_check.py` | — | `two_scale_check.json` | Main Table 4 [tab:two_scale_validation], including the Decade-only column (calls `primecount` directly) |
+| `check_compare_pi` | `tools/check_compare_pi.py` | `data/compare_endpoints.json`, `data/exact_counts.json` | — (prints a check) | Data check: `compare_endpoints.json` against `exact_counts.json` |
+| `esm_closed_form` | `scripts/esm_closed_form_tables.py` | — | `esm_closed_form_tables.json` | Corollary 2.2 [cor:constants]; SI Tables 5–7 [SI:tab:gbl_probs]–[SI:tab:base_scaling] |
+| `asymptotics_model` | `scripts/asymptotics.py` | — | `model_endpoints.json` | Theorem 2.4 [thm:all_orders]; model values behind Corollary 3.2 [cor:effective] |
+| `e1_offendpoint` | `scripts/e1_offendpoint.py` | — | `e1_offendpoint.json` | Coefficients off the decade cutoffs; SI, after Proposition A.24 [SI:prop:esm_phase] |
+| `coeff_asymptotics` | `scripts/coeff_asymptotics.py` | — | `coeff_asymptotics.json` | Corollary 2.6 [cor:divergence]; Figure 2 [fig:headline] and Figure 4 [fig:divergence], panel (a) |
+| `ex02_general_weight` | `scripts/ex02_general_weight.py` | — | `ex02_general_weight.json` | Theorem 2.5 [thm:divergence], parts (i)–(iii); SI Proposition A.23 [SI:prop:esm_general_weights] |
+| `j2_example` | `scripts/j2_example.py` | — | `j2_example.json` | Degenerate weight with $j = 2$ (§2.3 [sec:divergence]; SI, after Proposition A.23 [SI:prop:esm_general_weights]) |
+| `n1_phase_divergence` | `scripts/n1_phase_divergence.py` | — | `n1_phase.json` | Theorem 2.5 [thm:divergence] at every cutoff phase; SI Proposition A.24 [SI:prop:esm_phase] |
+| `n2_optimal_truncation` | `scripts/n2_optimal_truncation.py` | — | `n2_trunc.json` | Theorem 2.5 [thm:divergence], part (iv), the bound; SI Proposition A.25 [SI:prop:esm_trunc] |
+| `offphase_1overK` | `scripts/offphase_1overK.py` | — | `offphase_1overK.json` | Corollary 2.6 [cor:divergence] in powers of $1/K$; SI, after Proposition A.24 [SI:prop:esm_phase] |
+| `d_constant` | `scripts/d_constant.py` | — | `d_constant.json` | Theorem 2.5 [thm:divergence], part (iv), the constant $\mathcal D(f,\eta)$; SI Proposition A.26 [SI:prop:esm_D] |
+| `next_terms` | `scripts/next_terms.py` | — | `next_terms.json` | Theorem 2.5 [thm:divergence], part (iv), the next two terms; SI Proposition A.27 [SI:prop:esm_next] |
+| `rinf_check` | `scripts/rinf_check.py` | — | `rinf_check.json` | SI Proposition A.28 [SI:prop:esm_rinf], the coefficient of $\lambda^{-3/2}$ |
+| `borel_numerator` | `scripts/borel_numerator.py` | — | `borel_numerator.json` | SI Proposition A.29 [SI:prop:esm_borel], the Borel transform of the numerator |
+| `borel_quotient` | `scripts/borel_quotient.py` | — | `borel_quotient.json` | SI Proposition A.30 [SI:prop:esm_quotient], the Borel transform of the quotient: local form at 1 and the expansion of t_n in 1/n |
+| `lateral_sums` | `scripts/lateral_sums.py` | — | `lateral_sums.json` | SI Proposition A.31 [SI:prop:esm_lateral], the lateral Borel sums of the quotient series and the dependence of D on the lower limit |
+| `zero_phases` | `scripts/zero_phases.py` | — | `zero_phases.json` | §2.3 [sec:divergence], the sign rule, the 18 zero phases of the strength and the 10 of the truncation constant; Figure 4 [fig:divergence], panel (c); SI Table 4 [SI:tab:esm_phases] |
+| `signed_errors` | `scripts/signed_errors.py` | — | `signed_errors.json` | §2.3 [sec:divergence], signed prime and model errors for digit 9 at 10^16 |
+| `useful_length` | `scripts/useful_length.py` | `data/exact_counts.json` | `useful_length.json` | §2.3 [sec:divergence], the useful length of the series |
+| `berger_g2_check` | `scripts/berger_g2_check.py` | — | `berger_g2_check.json` | §2.1 [sec:two_scale] (Theorem 2.1 [thm:prime_main]), identity with Berger and Rahmatidehkordi's $g_2$ |
+| `c2_closed_form` | `scripts/c2_closed_form.py` | — | — (prints a check) | SI Table 1 [SI:tab:esm_cd2_values] |
+| `n4_algebra` | `scripts/n4_algebra.py` | — | — (prints a check) | Algebra check cited in the ESM |
+| `n5_control_closedform` | `scripts/n5_control_closedform.py` | — | — (prints a check) | Closed-form control cited in the ESM |
+| `rh_constants` | `scripts/rh_constants.py` | `data/exact_counts.json` | `rh_constants.json` | Theorem 3.1 [thm:rh]; SI Table 2 [SI:tab:esm_rh_constants] and Table 3 [SI:tab:esm_effective] |
+| `cor32_certificate` | `scripts/cor32_certificate.py` | — | `cor32_certificate.json` | Corollary 3.2 [cor:effective], interval certificate ($16 \le K \le 1000$) |
+| `cor32_dusart` | `scripts/cor32_dusart_certificate.py` | `data/exact_counts.json` | `cor32_dusart_certificate.json` | Corollary 3.2 [cor:effective], Dusart enclosures ($K = 19$, $22 \le K \le 10^4$) |
+| `models_gap` | `scripts/models_gap.py` | `data/exact_counts.json` | `models_gap.json` | §3 [sec:rh], gap ranges; SI Figure 1 [SI:fig:esm_rh_gap], $R(x)$-model comparison |
+| `rmodel_shift` | `scripts/rmodel_shift.py` | — | `rmodel_shift.json` | SI, $R(x)$-model comparison after Figure 1 [SI:fig:esm_rh_gap] |
+| `ll_moments` | `scripts/ll_moments.py` | `data/compare_endpoints.json` | `ll_moments.json` | §4 [sec:luque_lacasa], method-of-moments inputs |
+| `ll_constants_s12` | `scripts/ll_constants_s12.py` | `data/ll_moments.json` | `ll_constants_s12.json` | Theorem 4.1 [thm:ll_constants], Corollary 4.3 [cor:ll_any_estimator] |
+| `ll_identity_symbolic` | `scripts/ll_identity_symbolic.py` | — | — (prints a check) | Theorem 4.1 [thm:ll_constants], the identity $a_p = 1 - \Xi$ (symbolic) |
+| `ll_fits_s34` | `scripts/ll_fits_s34.py` | `data/ll_constants_s12.json` | `ll_fits_s34.json` | §4 [sec:luque_lacasa], finite-range fits for primes and zeta zeros (about 3 minutes) |
+| `check_singular` | `scripts/check_singular.py` | — | — (prints a check) | Singular weights after Corollary 4.3 [cor:ll_any_estimator] |
+| `check_singular2` | `scripts/check_singular2.py` | — | — (prints a check) | Singular weights after Corollary 4.3 [cor:ll_any_estimator] |
+| `esm_rratio_tables` | `scripts/esm_rratio_tables.py` | — | `esm_rratio_tables.json` | ESM applications table of earlier versions; not in v1_39_1 |
+| `rratio_endpoints` | `scripts/rratio_endpoints.py` | — | `rratio_endpoints.json` | ESM applications table of earlier versions; not in v1_39_1 |
+| `rratio_recompute` | `scripts/rratio_recompute.py` | `data/compare_endpoints.json` | `rratio_recompute.json` | ESM applications table of earlier versions; not in v1_39_1 |
+| `tv_base100` | `scripts/tv_base100.py` | — | — (prints a check) | SI Table 7 [SI:tab:base_scaling], TV column |
+| `s13_crosschecks` (FULL=1) | `scripts/s13_crosschecks.py` | `data/exact_counts.json`, `data/rh_constants.json` | `s13_crosschecks.json` | Independent second program (FULL=1 only) |
+| `s14_checks` | `scripts/s14_checks.py` | — | `s14_checks.json` | SI §F1 [SI:sec:esm_zeros], zero law (Proposition F.2 [SI:prop:zero_law]) and its table check |
+| `s17_checks` | `scripts/s17_checks.py` | — | `s17_checks.json` | SI §F1 [SI:sec:esm_zeros], universality (Theorem F.1 [SI:thm:universality]) |
+| `hero_coords` | `scripts/hero_coords.py` | `data/exact_counts.json` | `hero_coords.json` | Figure 1 [fig:hero], panel (a), drawn in the LaTeX source from this output |
+| `fig_hero_collapse` | `scripts/fig_hero_collapse.py` | `data/exact_counts.json`, `data/offgrid_counts.json` | `fig_hero_collapse.pdf`, `hero_collapse.json` | Figure 1 [fig:hero], panel (b) |
+| `fig_divergence` | `scripts/fig_divergence.py` | `data/exact_counts.json` | `fig_divergence.pdf`, `fig_divergence.json` | Figure 4 [fig:divergence] |
+| (none) | drawn in TikZ in the SI source | `data/esm_closed_form_tables.json` (key `main_table5_c_d`) | — | SI Figure 3 [SI:fig:esm_duality], the prime-zero duality: bars are the constants c_d and their negatives |
+| `fig_headline` | `scripts/fig_headline.py` | output of `coeff_asymptotics` | `fig_headline.pdf` | Figure 2 [fig:headline] |
+| `fig_Pd_sawtooth` | `scripts/fig_Pd_sawtooth.py` | — | `Pd_sawtooth.pdf` | SI Figure 2 [SI:fig:esm_sawtooth] |
+| `fig_sawtooth_exact` | `scripts/fig_sawtooth_exact.py` | `data/exact_counts.json` | `fig_sawtooth_exact.pdf`, `sawtooth_exact.json` | Legacy: in neither document; its JSON feeds `crosscheck_s25.py` |
+| `crosscheck_s25` | `scripts/crosscheck_s25.py` | — | `sawtooth_exact.json` | Cross-check of the sawtooth points |
+| `make_figs_s12` | `scripts/make_figs_s12.py` | `data/rh_constants.json`, `data/exact_counts.json`, `data/ll_constants_s12.json` | `(figure files in OUTDIR)` | Figure 3 [fig:expansion] (`fig_expansion.pdf`); SI Figure 1 [SI:fig:esm_rh_gap] (`fig_rh_gap.pdf`) |
+| `make_fig_ll_s34` | `scripts/make_fig_ll_s34.py` | `data/ll_constants_s12.json`, `data/ll_fits_s34.json` | `(figure files in OUTDIR)` | Figure 5 [fig:ll_constants] (`fig_ll_constants.pdf`) |
+
+`make_figs_s12.py` also writes an older `fig_ll_constants.pdf`; the driver runs `make_fig_ll_s34.py` after it, which writes the figure printed in the paper. `luque_lacasa.py` is the original Luque–Lacasa calculation and is not legacy: `ll_moments.py` imports two of its functions. Main Tables 2 (results) and 3 (notation) are text. SI Figure 3 [SI:fig:esm_duality] is drawn in the LaTeX source from tabulated values, and so is panel (a) of main Figure 1 [fig:hero]. (The ESM mechanisms table, the eleventh ESM table before v1_36_0, has left the paper.) `legacy/make_figs_s33.py` is kept for history only: it is not in the driver and does not run as deposited (it imports `asymptotics` from `scripts/`).
+
+`compare_outputs.py` compares every numerical output with the deposited one, exactly for integers (an integer on one side and a non-integer on the other is a failure) and to a relative tolerance of $10^{-9}$ otherwise. It checks only that each figure file exists and is nonempty; figures are not compared pixel by pixel. `python3 test_compare_outputs.py` runs its regression tests.
+
+## Inputs
+
+| File | What it is | Source |
+|---|---|---|
+| `data/exact_counts.json` | $\pi(d\cdot10^k)$ for $d = 1,\dots,10$ and $k \le 18$ | `scripts/exact_counts.py` with `primecount` (Kim Walisch's implementation, via `primecountpy` 0.2.1) |
+| `data/offgrid_counts.json` | $\pi$ at the half-integer cutoffs of Figure 1 [fig:hero], panel (b) | `scripts/offgrid_counts.py` |
+| `data/compare_endpoints.json` | Digit counts and first-order residuals at $N = 10^K$, $K = 1,\dots,18$ | Assembled by an earlier version of the pipeline; its counts agree with `exact_counts.json` (`tools/check_compare_pi.py`, run by the driver) |
+| `data/ll_moments.json`, `data/ll_constants_s12.json`, `data/ll_fits_s34.json`, `data/rh_constants.json` | Inputs that later steps read as deposited | The steps of the same names |
 
 ## Repository structure
 
@@ -38,82 +102,17 @@ The two documents give each other's numbers through macros (`\esm…` in the mai
 |---|---|
 | `paper/` | LaTeX sources of the main text and the ESM, `main.bib`, the figure PDFs they include, and the compiled PDFs |
 | `scripts/` | Every script the paper names. Each header states its inputs, outputs and usage |
-| `data/` | Inputs (the exact prime counts and two derived tables) and the deposited outputs of the scripts, as JSON |
-| `records/` | Verification records: the claim map, the planted-error runs of the checkers (`negative_controls/`) and logs of earlier runs (`logs/`) |
-| `legacy/` | Earlier scripts kept as a record: `make_figs_s33.py` and the driver `regen_s27.sh`. They are not needed for any number or figure. `make_figs_s33.py` writes figure files with the same names as the current scripts, so do not run it |
-| `tools/` | `check_esm_refs.py` (cross-document numbers) and `check_compare_pi.py` (checks the counts stored in `data/compare_endpoints.json` against `data/exact_counts.json`) |
-| `regen_all.sh` | Runs every generator in order and writes to an output folder, never over `data/` or `paper/` |
-| `compare_outputs.py` | Compares regenerated JSON with the deposited JSON, to a relative tolerance of $10^{-9}$ |
+| `data/` | Inputs and the deposited outputs of the scripts, as JSON |
+| `records/` | Verification records: the claim map, the planted-error runs of the checkers, logs of earlier runs, and in `records/verification/` the packets and verbatim reports of the separate proofs of ESM Propositions A.23–A.27 and A.30, of main Theorem 2.5 [thm:divergence], part (v), and of the partial endpoint converse (SI Section A11 [SI:sec:esm_endpoint]) |
+| `legacy/` | Earlier scripts kept as a record; not needed for any number or figure |
+| `tools/` | `check_esm_refs.py` (cross-document numbers) and `check_compare_pi.py` |
+| `regen_all.sh`, `compare_outputs.py` | The driver and the comparator |
 | `requirements.txt` | Pinned package versions |
 | `AI_DOCUMENTATION.md` | How AI tools were used and where the records are |
-| `CITATION.cff` | How to cite this repository and the paper |
-| `CHANGELOG.md` | Changes between repository versions |
+| `CITATION.cff`, `CHANGELOG.md` | How to cite; changes between releases |
 | `LICENSE`, `LICENSE-DATA` | MIT licence for the code; CC BY 4.0 for the data and records |
 
-## Inputs
-
-| File | What it is | Source |
-|---|---|---|
-| `data/exact_counts.json` | $\pi(d\cdot10^k)$ for $d = 1,\dots,10$ and $k \le 18$ (171 values) | `scripts/exact_counts.py` with `primecount` (Kim Walisch's implementation, via `primecountpy` 0.2.1) |
-| `data/compare_endpoints.json` | Digit counts and first-order residuals at $N = 10^K$, $K = 1,\dots,18$ | Assembled by an earlier version of the pipeline. Its counts agree with `exact_counts.json` at all 180 entries (`tools/check_compare_pi.py`, run by `regen_all.sh`) |
-| `data/ll_moments.json` | Method-of-moments inputs for the Luque–Lacasa constants | `scripts/ll_moments.py` from `compare_endpoints.json` |
-
-## Where each table and figure comes from
-
-**Main text**
-
-| Item | Generator | Inputs | Output |
-|---|---|---|---|
-| Tables 1 and 2 | `tables_v1_1_0.py` | `exact_counts.json` | `tables_v1_1_0.json` |
-| Tables 3 and 4 | Text (summary and notation); no data | | |
-| Table 5 | `esm_closed_form_tables.py` (closed form, checked against the printed values) | none | `esm_closed_form_tables.json` |
-| Table 6 | `two_scale_check.py` (calls `primecount` directly) | none | `two_scale_check.json` |
-| Figure 1(a) | `hero_coords.py`; the panel is drawn in the LaTeX source from its output | `exact_counts.json` | `hero_coords.json` |
-| Figure 1(b) | `fig_hero_collapse.py` | `exact_counts.json` | `fig_hero_collapse.pdf` |
-| Figure 2 | `fig_Pd_sawtooth.py` | none | `Pd_sawtooth.pdf` |
-| Figure 3 | `make_figs_s12.py` | `rh_constants.json`, `exact_counts.json`, `ll_constants_s12.json` | `fig_expansion.pdf` |
-| Figure 4 | `fig_sawtooth_exact.py`; points checked by `crosscheck_s25.py` | `exact_counts.json` | `fig_sawtooth_exact.pdf`, `sawtooth_exact.json` |
-| Figure 5 | `make_fig_ll_s34.py` | `ll_constants_s12.json`, `ll_fits_s34.json` | `fig_ll_constants.pdf` |
-
-**Results in the main text**
-
-| Result | Scripts |
-|---|---|
-| Coefficients of the expansion to all orders, and their checks against the li-model | `asymptotics.py`, `e1_offendpoint.py` |
-| Coefficient asymptotics (divergence) | `coeff_asymptotics.py` |
-| Identity with Berger and Rahmatidehkordi's $g_2$ | `berger_g2_check.py` |
-| Constants of the Riemann hypothesis theorem | `rh_constants.py` |
-| Effective bound (Corollary 3.2) | `cor32_certificate.py` (interval certificate, $16 \le K \le 1000$), `cor32_dusart_certificate.py` (Dusart enclosures, $K = 19$ and $22 \le K \le 10^4$) |
-| Gap ranges and the $R(x)$-model comparison | `models_gap.py`, `rmodel_shift.py` |
-| Luque–Lacasa constants and the identity $a_p = 1-\kappa$ | `ll_moments.py`, `ll_constants_s12.py`, `ll_identity_symbolic.py` |
-| Finite-range Luque–Lacasa fits, primes and actual zeta zeros | `ll_fits_s34.py` (zeros counted with `mpmath.nzeros`; about 3 minutes) |
-| Singular weights after the any-estimator corollary | `check_singular.py`, `check_singular2.py` |
-| Independent second program | `s13_crosschecks.py` (exact counts to $10^{12}$ with `sympy`, the RH constants, the coefficients to fourth order) |
-
-**ESM**
-
-| Item | Generator |
-|---|---|
-| Table 1 | `c2_closed_form.py` |
-| Tables 2 and 3 | `rh_constants.py` |
-| Tables 4, 5 and 6 | `esm_closed_form_tables.py`; the TV column of Table 6 also by `tv_base100.py` |
-| Tables 7, 8, 9 and 10 | `tables_v1_1_0.py`; Table 9 also uses `ll_constants_s12.py` |
-| Table 11 | Text (taxonomy); no data |
-| Applications table (unnumbered) | `esm_rratio_tables.py`, `rratio_endpoints.py`, `rratio_recompute.py` |
-| Figure 1 | `make_figs_s12.py` (`fig_rh_gap.pdf`) |
-| Figures 2 and 3 | Drawn in the LaTeX source from tabulated values |
-| Checks cited in the ESM | `s14_checks.py`, `s17_checks.py`, `n4_algebra.py`, `n5_control_closedform.py` |
-
-`make_figs_s12.py` also writes an older `fig_ll_constants.pdf`; `regen_all.sh` runs `make_fig_ll_s34.py` after it, which writes the figure printed in the paper. `luque_lacasa.py` is the original Luque–Lacasa calculation. The ESM keeps it as a legacy record, and `ll_moments.py` imports two of its functions, so it stays in `scripts/`.
-
-## Verification records
-
-- `records/hyman2026closed_v1_15_1_ClaimMap.md`: each headline claim, where it is stated and proved, and whether it is proved, conditional, computed or numerical.
-- `data/cor32_certificate.json`, `data/cor32_dusart_certificate.json`: the interval certificates.
-- `data/s13_crosschecks.json`, `data/s14_checks.json`, `data/s17_checks.json`: outputs of the separately written checkers.
-- `records/negative_controls/`: the same checkers run with a planted error (`--plant`). Each one fails, as it should.
-- `records/logs/`: logs of earlier logged runs.
-- `regen_out/regen_all.log` (after you run the driver): the log of your own run.
+To rebuild the paper (pdfLaTeX and BibTeX), compile the ESM first so that the cross-document numbers can be checked; `tools/check_esm_refs.py` checks the `\esm…` macros of the main text and the `\main…` macros of the ESM against the other document's `.aux` file.
 
 ## Use of AI
 
