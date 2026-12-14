@@ -4,9 +4,9 @@ This file records how AI tools were used in this work and where the records are.
 
 ## Statement in the paper
 
-The paper's statement on the use of AI technologies (manuscript v1_15_1) reads:
+The paper's statement on the use of AI technologies (manuscript v1_39_1) reads:
 
-> During this work (November 2025 to November 2026), the author primarily used Claude (Anthropic; Opus models 5.1–5.5). Claude wrote and ran the Python code for the exact counts, interval certificates, tables and figures; all of this code is deposited, and no figure was made by an image-generating model. It searched the literature, checked citations against the sources, and drafted and substantively edited text, which the author checked and revised. Several results began as proposals and proof sketches in AI reviews. The author and Claude wrote the proofs given here for these and the other results. Claude checked them by computation and interval arithmetic where possible. ChatGPT (OpenAI; GPT 6.2), Gemini (Google; Neon), DeepSeek, Kimi (Moonshot AI; K3.1), GLM (Zhipu AI; GLM model) and Grok (xAI; 4.7) reviewed the manuscript independently in separate conversations and cross-checked literature claims. The author directed the work, made all decisions about what to state, prove and include, checked the mathematics and the computations, and takes full responsibility for the article. Records of the verification steps and outputs are deposited with the code.
+> The author used Claude (Anthropic; Opus 5.1–5.5 and Fable 5.2) to edit prose, search and check citations, write and test the Python code, and draft and check proofs. ChatGPT (OpenAI; GPT 6.2) and Kimi (Moonshot AI; K3.1) helped check proofs and code and reviewed drafts independently. These tools were used from November 2025 to December 2026. The author directed the work, decided what to state, prove and include, verified every proof and computation, and takes full responsibility for the article. The code, its outputs and the verification records are deposited (Data Accessibility).
 
 ## What this repository holds
 
@@ -23,9 +23,10 @@ The paper's statement on the use of AI technologies (manuscript v1_15_1) reads:
 | Further checkers of results stated in the ESM | `data/s14_checks.json`, `data/s17_checks.json` |
 | Negative controls: each checker run with a deliberately planted error, to show it detects one | `records/negative_controls/` |
 | Closed-form tables checked against the printed values | `scripts/esm_closed_form_tables.py`, `data/esm_closed_form_tables.json` |
-| Each headline claim, where it is proved and in which category (proved, conditional, computed, numerical) | `records/hyman2026closed_v1_15_1_ClaimMap.md` |
+| Each headline claim, where it is proved and in which category (proved, conditional, computed, numerical) | `records/hyman2026closed_v1_39_1_ClaimMap.md` |
+| Separate proofs: for ESM Propositions A.23–A.27, a fresh conversation given only the statement proved it again and checked it numerically; for ESM Proposition A.30 and the transfer of main Theorem 2.5(v), a fresh sub-agent did the same (its scratch scripts were not kept; neither check is needed to reproduce a published result, since `borel_quotient.py` checks Proposition A.30 numerically and Theorem 2.5(v) rests on the written proof of ESM Proposition A.23, Step 5); for the partial endpoint converse (ESM Section A11, formerly main Proposition 3.3), a fresh conversation or sub-agent given only a packet proved it again (`records/verification/P33_*`); the packets and verbatim reports | `records/verification/` |
 | Logs of earlier logged runs | `records/logs/` |
 
 ## What this repository does not hold
 
-Conversation transcripts and the independent review reports are not deposited here. The paper's statement above describes their role.
+Conversation transcripts and the independent review reports are not deposited here; the packets and reports of the separate proofs are, in `records/verification/`. This file gives more detail than the paper's statement; ESM Propositions A.27–A.29 were also derived independently by ChatGPT, and ESM Proposition A.31 by both the ChatGPT and the Claude reviewer, in review rounds that are not deposited.

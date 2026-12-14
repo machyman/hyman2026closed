@@ -3,7 +3,7 @@
 """Figures for v1_2_0 (Session 12).
 
 fig_rh_gap.pdf       sqrt(N) * max_d |pi_d/pi - rho_d| at N = 10^K (exact counts), with the RH bound
-                     C (ln N)^2 of Theorem E2(ii) on the same (log) axis.
+                     C (ln N)^2 of Theorem 3.1 [thm:rh], part (ii), on the same (log) axis.
 fig_expansion.pdf    K * Delta_d(10^K) for d = 1 and d = 9 (exact counts, K = 3..18), with the 1-, 2-
                      and 3-term truncations of Theorem E1. Two panels, each with its own y-range.
 fig_ll_constants.pdf Method-of-moments Luque-Lacasa a(K): primes (exact and li-model) converging to

@@ -578,6 +578,7 @@
  "summary": {
   "dps": 60,
   "max_err_g1_P": "2.33e-61",
-  "max_err_g2_LPhi": "3.99e-61"
+  "max_err_g2_LPhi": "3.99e-61",
+  "pass": true
  }
 }

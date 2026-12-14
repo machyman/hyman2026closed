@@ -1,0 +1,59 @@
+{
+ "plant": false,
+ "rho_1": "0.344090049",
+ "abs_z1": "2.906215983",
+ "cases": {
+  "digit1_eta1": {
+   "L_f": "0.301029995664",
+   "ghat_1": "(0.151043892 + 0.2093150726j)",
+   "err_series": "1.6e-42",
+   "err_mittag_leffler": "2.92e-5",
+   "err_residue": "2.2e-21",
+   "err_moments": "1.1e-13",
+   "max_rate_ratio": "0.5519",
+   "checks": {
+    "series": true,
+    "mittag_leffler": true,
+    "residue": true,
+    "moments": true,
+    "rate": true
+   },
+   "pass": true
+  },
+  "digit1_eta2.5": {
+   "L_f": "0.301029995664",
+   "ghat_1": "(0.004176011069 - 0.2580883916j)",
+   "err_series": "1.43e-41",
+   "err_mittag_leffler": "1.03e-8",
+   "err_residue": "1.44e-21",
+   "err_moments": "7.61e-13",
+   "max_rate_ratio": "0.5251",
+   "checks": {
+    "series": true,
+    "mittag_leffler": true,
+    "residue": true,
+    "moments": true,
+    "rate": true
+   },
+   "pass": true
+  },
+  "digits1to4_eta3.3": {
+   "L_f": "0.698970004336",
+   "ghat_1": "(0.1257290759 - 0.2254312676j)",
+   "err_series": "2.3e-41",
+   "err_mittag_leffler": "6.83e-9",
+   "err_residue": "2.56e-21",
+   "err_moments": "4.01e-13",
+   "max_rate_ratio": "0.5159",
+   "checks": {
+    "series": true,
+    "mittag_leffler": true,
+    "residue": true,
+    "moments": true,
+    "rate": true
+   },
+   "pass": true
+  }
+ },
+ "all_pass": true
+}
