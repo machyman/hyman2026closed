@@ -100,19 +100,19 @@ One row per step of `regen_all.sh`, in the order it runs them. Inputs are in `da
 
 | Path | Contents |
 |---|---|
-| `paper/` | LaTeX sources of the main text and the ESM, `main.bib`, the figure PDFs they include, and the compiled PDFs |
+| `paper/` | The compiled PDFs of the main text and the SI. The LaTeX sources are on arXiv (2612.00674) |
 | `scripts/` | Every script the paper names. Each header states its inputs, outputs and usage |
 | `data/` | Inputs and the deposited outputs of the scripts, as JSON |
 | `records/` | Verification records: the claim map, the planted-error runs of the checkers, logs of earlier runs, and in `records/verification/` the packets and verbatim reports of the separate proofs of ESM Propositions A.23–A.27 and A.30, of main Theorem 2.5 [thm:divergence], part (v), and of the partial endpoint converse (SI Section A11 [SI:sec:esm_endpoint]) |
 | `legacy/` | Earlier scripts kept as a record; not needed for any number or figure |
-| `tools/` | `check_esm_refs.py` (cross-document numbers) and `check_compare_pi.py` |
+| `tools/` | `check_ledger.py` (printed numbers against outputs; `NUMBER_LEDGER.csv`), `check_esm_refs.py` (cross-document numbers, run on the arXiv source) and `check_compare_pi.py` |
 | `regen_all.sh`, `compare_outputs.py` | The driver and the comparator |
 | `requirements.txt` | Pinned package versions |
 | `AI_DOCUMENTATION.md` | How AI tools were used and where the records are |
 | `CITATION.cff`, `CHANGELOG.md` | How to cite; changes between releases |
 | `LICENSE`, `LICENSE-DATA` | MIT licence for the code; CC BY 4.0 for the data and records |
 
-To rebuild the paper (pdfLaTeX and BibTeX), compile the ESM first so that the cross-document numbers can be checked; `tools/check_esm_refs.py` checks the `\esm…` macros of the main text and the `\main…` macros of the ESM against the other document's `.aux` file.
+To rebuild the paper (pdfLaTeX and BibTeX), take the LaTeX source from arXiv (2612.00674) and compile the ESM first so that the cross-document numbers can be checked; `tools/check_esm_refs.py` checks the `\esm…` macros of the main text and the `\main…` macros of the ESM against the other document's `.aux` file.
 
 ## Use of AI
 
@@ -122,7 +122,7 @@ AI tools were used in this work; see the article's statement on the use of AI te
 
 - Code (`scripts/`, `tools/`, `legacy/`, `regen_all.sh`, `compare_outputs.py`): MIT licence, in `LICENSE`.
 - Data and records (`data/`, `records/`): Creative Commons Attribution 4.0 International (CC BY 4.0), in `LICENSE-DATA`.
-- `paper/`: the manuscript, © 2026 James M. Hyman. It is included so that the paper can be rebuilt and checked; it is not covered by either licence above.
+- `paper/`: the manuscript PDFs, © 2026 James M. Hyman. They are included so that the paper can be read beside the code; they are not covered by either licence above.
 
 ## Citation
 

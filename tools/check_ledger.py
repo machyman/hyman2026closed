@@ -13,7 +13,7 @@ script and output key that produce it, and the tolerance:
   rule             a stated rule holds on the computed range
   visual           a figure; checked only through compare_outputs.py
 The script reads the JSON files in OUTDIR (data/ for the deposited outputs, or the folder regen_all.sh wrote) and,
-for main Figure 1(a), the coordinates printed in paper/hyman2026closed_v1_39_1.tex. It prints one line per row and
+for main Figure 1(a), the coordinates printed in the LaTeX source (on arXiv), copied below as FIG1A. It prints one line per row and
 exits 1 if any row disagrees, except the rows in KNOWN, which wait for the author's ruling and are reported loudly.
 With --write it also writes NUMBER_LEDGER.csv (RCS ledger format plus an output_key column).
 The SI is not covered yet.
@@ -222,17 +222,24 @@ row("L36", "2.938 = ln 2 pi + 1.1", "§4 l.650", "sec:luque_lacasa", "closed for
 for d, key in ((1, "1"), (5, "5"), (9, "9")):
     row(f"L37_{d}", f"Fig. 1(a) coordinates, d = {d}: exact and first-order series (16 points each)", "Fig. 1(a) (pgfplots in main.tex)",
         "fig:hero", "scripts/hero_coords.py", "round",
-        (lambda key: lambda b: None)(key), "filled from main.tex below")
+        (lambda key: lambda b: None)(key), "coordinates copied from the LaTeX source (FIG1A)")
 row("L38", "Fig. 1(b)", "Fig. 1(b)", "fig:hero", "scripts/fig_hero_collapse.py", "visual", None, "figure; JSON compared by compare_outputs.py")
 row("L39", "Fig. 2", "Fig. 2", "fig:headline", "scripts/fig_headline.py", "visual", None, "figure")
 row("L40", "Fig. 3", "Fig. 3", "fig:expansion", "scripts/make_figs_s12.py", "visual", None, "figure fig_expansion.pdf (README table names the producer)")
 row("L41", "Fig. 4", "Fig. 4", "fig:divergence", "scripts/fig_divergence.py", "visual", None, "figure")
 row("L42", "Fig. 5", "Fig. 5", "fig:ll_constants", "scripts/make_fig_ll_s34.py", "visual", None, "figure")
 
-# Figure 1(a) coordinates are read from main.tex itself
-MAIN = open(os.path.join(REPO, "paper", "hyman2026closed_v1_39_1.tex"), encoding="utf-8").read()
-series = re.findall(r"\\addplot\[[^\]]*\] coordinates \{([^}]*)\}", MAIN)
-pts = [[(int(a), b) for a, b in re.findall(r"\((\d+),([\d.]+)\)", s)] for s in series]
+# Figure 1(a) is drawn by pgfplots in the LaTeX source, which this repository does not carry (it is on arXiv,
+# 2612.00674). Its 96 printed coordinates are copied here from the v1_39_1 source.
+FIG1A = [  # first-order d = 1, 5, 9, then exact d = 1, 5, 9; as printed in main Figure 1(a) [fig:hero], v1_39_1
+    [(3, "0.12996"), (4, "0.12525"), (5, "0.12242"), (6, "0.12054"), (7, "0.11919"), (8, "0.11818"), (9, "0.11740"), (10, "0.11677"), (11, "0.11625"), (12, "0.11582"), (13, "0.11546"), (14, "0.11515"), (15, "0.11488"), (16, "0.11465"), (17, "0.11444"), (18, "0.11425")],
+    [(3, "0.10878"), (4, "0.10936"), (5, "0.10971"), (6, "0.10995"), (7, "0.11011"), (8, "0.11024"), (9, "0.11033"), (10, "0.11041"), (11, "0.11048"), (12, "0.11053"), (13, "0.11057"), (14, "0.11061"), (15, "0.11064"), (16, "0.11067"), (17, "0.11070"), (18, "0.11072")],
+    [(3, "0.09997"), (4, "0.10276"), (5, "0.10443"), (6, "0.10554"), (7, "0.10634"), (8, "0.10693"), (9, "0.10740"), (10, "0.10777"), (11, "0.10807"), (12, "0.10833"), (13, "0.10854"), (14, "0.10872"), (15, "0.10888"), (16, "0.10902"), (17, "0.10915"), (18, "0.10925")],
+    [(3, "0.14881"), (4, "0.13019"), (5, "0.12437"), (6, "0.12211"), (7, "0.12041"), (8, "0.11908"), (9, "0.11807"), (10, "0.11730"), (11, "0.11669"), (12, "0.11619"), (13, "0.11577"), (14, "0.11541"), (15, "0.11511"), (16, "0.11484"), (17, "0.11461"), (18, "0.11441")],
+    [(3, "0.10119"), (4, "0.10659"), (5, "0.10999"), (6, "0.10975"), (7, "0.10977"), (8, "0.11003"), (9, "0.11019"), (10, "0.11030"), (11, "0.11039"), (12, "0.11045"), (13, "0.11051"), (14, "0.11056"), (15, "0.11060"), (16, "0.11063"), (17, "0.11066"), (18, "0.11069")],
+    [(3, "0.08929"), (4, "0.10334"), (5, "0.10488"), (6, "0.10484"), (7, "0.10581"), (8, "0.10671"), (9, "0.10724"), (10, "0.10764"), (11, "0.10797"), (12, "0.10824"), (13, "0.10846"), (14, "0.10866"), (15, "0.10883"), (16, "0.10897"), (17, "0.10910"), (18, "0.10922")],
+]
+pts = FIG1A
 # order in the source: first-order d=1, 5, 9, then exact d=1, 5, 9
 for r in ROWS:
     if r["id"].startswith("L37_"):
@@ -281,7 +288,7 @@ for r in ROWS:
         output_key = f"data/{jname}.json" + ("#" + anchor.group(1).replace(" ", "_") if anchor else "")
         extra = "also " + ", ".join(paths[1:]) if len(paths) > 1 else ""
     else:
-        producer = "paper/hyman2026closed_v1_39_1.tex#closed-form" if "closed form" in r["producer"] else ""
+        producer = "paper/hyman2026closed_v1_39_1.pdf#closed-form" if "closed form" in r["producer"] else ""
         output_key, extra = "", f"producer: {r['producer']}"
     labs = [x.strip() for x in r["label"].split(";")]
     lab = labs[0].replace(" (SI)", "")
