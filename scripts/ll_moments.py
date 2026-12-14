@@ -30,7 +30,7 @@ def mean_digit_gbl(alpha):
 
 
 def mom_alpha(mean):
-    lo, hi = 0.0, 1.0  # mean digit increases with alpha (Theorem 4.3)
+    lo, hi = 0.0, 1.0  # mean digit increases with alpha (Theorem 4.3 of v1_14_0; [VERIFY: no numbered result in v1_39_1])
     for _ in range(200):
         mid = (lo + hi) / 2
         if mean_digit_gbl(mid) < mean:

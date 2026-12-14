@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check of Theorem E1 away from decade endpoints.
+"""Check of the all-orders expansion away from decade endpoints (Theorem 2.4 [thm:all_orders]; "Theorem E1" in
+earlier versions).
 
 At N = eta 10^K the li-model numerator is
     I_d(N)/10^K = sum_{k<K} 10^{k-K} int_d^{d+1} ds/(kL + ln s) + int_{[d,d+1) cap [1,eta)} ds/(KL + ln s),

@@ -1,4 +1,4 @@
-"""Exact-count coordinates for hero Fig. 1(a): pi_d(10^K)/pi(10^K), d = 1, 5, 9, K = 3..18, and 1/9 + c_d/K.
+"""Exact-count coordinates for hero Fig. 1 [fig:hero], panel (a): pi_d(10^K)/pi(10^K), d = 1, 5, 9, K = 3..18, and 1/9 + c_d/K.
 Usage: python3 -I hero_coords.py EXACT.json OUT.json"""
 import json
 import math

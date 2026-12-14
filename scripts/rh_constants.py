@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Explicit constants for the RH form of the prime digit law (Theorem E2(ii)) and
-the effective bound max_d |Delta_d(10^K)| < 0.06/K (Corollary E3).
+"""Explicit constants for the RH form of the prime digit law (Theorem 3.1 [thm:rh], part (ii)) and
+the effective bound max_d |Delta_d(10^K)| < 0.06/K (Corollary 3.2 [cor:effective]).
 
-Notation. E(x) = pi(x) - li(x), li the principal-value logarithmic integral
+Notation (guide v1.4.1). Delta(x) = pi(x) - li(x), li the principal-value logarithmic integral.
+The JSON key E_negative_on_primes_below_2657 predates the rename and means Delta < 0
 (li(2) = 1.0451...). The li-model is rho_d(N) = I_d(N)/I(N), where I_d(N) is the
 integral of 1/ln t over the points of [2, N] with leading digit d and
 I(N) = li(N) - li(2).
 
 Bound used (Schoenfeld 1976, eq. 6.18, conditional on RH):
-    |E(x)| < sqrt(x) ln x / (8 pi)   for real x >= 2657.
+    |Delta(x)| < sqrt(x) ln x / (8 pi)   for real x >= 2657.
 
 Decomposition. For N >= 10^4, digit d, the k = 0 block [d, d+1) contributes
 delta_d = 1(d prime) - integral_{max(d,2)}^{d+1} dt/ln t, and each block k >= 1,
-[d 10^k, min((d+1) 10^k, N)], contributes E(b) - E(a) (both endpoints composite
+[d 10^k, min((d+1) 10^k, N)], contributes Delta(b) - Delta(a) (both endpoints composite
 for k >= 1, or b = N). Endpoints below 2657 are evaluated exactly (B_d); the rest
 are bounded by Schoenfeld, and their square roots sum to at most S_d sqrt(N) with
 S_d = 2 + (sqrt(d) + sqrt(d+1)) / (sqrt(10) - 1). Then, with rho_d <= 1 and
@@ -55,10 +56,10 @@ def main() -> int:
         c += flags[x]
         pi_small[x] = c
 
-    def E(x):
+    def Delta(x):
         return mp.mpf(pi_small[x]) - mp.li(x)
 
-    # M0 = sup_{2 <= x < 2657} |E(x)|; E < 0 there, so sup at left limits of primes.
+    # M0 = sup_{2 <= x < 2657} |Delta(x)|; Delta < 0 there, so sup at left limits of primes.
     primes = [p for p in range(2, SCH_X0 + 1) if flags[p]]
     m0 = mp.mpf(0)
     sign_ok = True
@@ -84,7 +85,7 @@ def main() -> int:
             for x in (d * 10 ** k, (d + 1) * 10 ** k):
                 if x < SCH_X0:
                     small.append(x)
-        Bd = abs(delta) + sum(abs(E(x)) for x in small)
+        Bd = abs(delta) + sum(abs(Delta(x)) for x in small)
         Sd = 2 + (mp.sqrt(d) + mp.sqrt(d + 1)) / (mp.sqrt(10) - 1)
         Cd = (Sd + 1) / (8 * mp.pi) + (Bd + LI2) / denom
         per_d[d] = {"delta": float(delta), "small_endpoints": small, "B": float(Bd), "S": float(Sd), "C": float(Cd)}
@@ -125,7 +126,7 @@ def main() -> int:
         K += 1
     out["endpoint_gap_vs_bound"] = rows
 
-    # Corollary E3: K * max_d |Delta_d| < 0.06 for K >= 15 under RH.
+    # Corollary 3.2 [cor:effective]: K * max_d |Delta_d| < 0.06 for K >= 15 under RH.
     # Model values K * max_d |rho_d - 1/9| for K = 1..kmax, cumulative over decades.
     Id = {d: mp.mpf(0) for d in range(1, 10)}
     model = {}
@@ -153,7 +154,7 @@ def main() -> int:
     out["model_monotone_decreasing_K2_to_kmax"] = all(
         model[K]["K_model"] < model[K - 1]["K_model"] for K in range(3, kmax + 1))
 
-    # Lemma (K >= 1000): |K(rho_d - 1/9) - c_d| <= 0.44/K (ESM Lemma A.9). Report the actual value at kmax.
+    # Lemma (K >= 1000): |K(rho_d - 1/9) - c_d| <= 0.44/K (SI Lemma A.9 [SI:lem:esm_dusart_tail]). Report the actual value at kmax.
     cd = {d: (10 * L - 9 * ((d + 1) * mp.log(d + 1) - d * mp.log(d))) / (81 * L) for d in range(1, 10)}
     tot = sum(Id.values())
     dev = max(abs(kmax * (Id[d] / tot - mp.mpf(1) / 9) - cd[d]) for d in Id)
@@ -178,7 +179,7 @@ def main() -> int:
 
     with open(sys.argv[3], "w") as fh:
         json.dump(out, fh, indent=1)
-    print("M0 =", round(out["M0"], 4), " E<0 below 2657:", sign_ok)
+    print("M0 =", round(out["M0"], 4), " Delta<0 below 2657:", sign_ok)
     for d in per_d:
         print(d, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in per_d[d].items()})
     print("C =", out["C"], "-> stated", C_round)

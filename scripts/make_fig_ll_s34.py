@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 5 of v1_14_0 (S34): the Luque-Lacasa constants. Replaces Figure C of make_figs_s33.py.
+"""Figure 5 [fig:ll_constants] (since v1_14_0, S34): the Luque-Lacasa constants. Replaces Figure C of make_figs_s33.py.
 
 Left (primes): method-of-moments a(K) from exact counts (points; open markers at K = 4, 5) and from the
 li-model (line), converging to 1 - kappa (dashed); band = Luque-Lacasa 2009 published value 1.1 +- 0.1
@@ -61,7 +61,7 @@ def main():
 
     ax = axes[0]
     ax.axhspan(1.0, 1.2, color=BAND, alpha=0.7, linewidth=0, label=r"Luque–Lacasa $1.1 \pm 0.1$")
-    ax.axhline(a_p, color=S2, linestyle="--", label=rf"$1-\kappa = {a_p:.4f}$")
+    ax.axhline(a_p, color=S2, linestyle="--", label=rf"$1-\Xi = {a_p:.4f}$")
     ks = sorted(pm)
     ax.plot(ks, [pm[k] for k in ks], color=S1, label="li-model")
     ks = sorted(pe)
@@ -75,7 +75,7 @@ def main():
 
     ax = axes[1]
     ax.axhspan(2.87, 2.97, color=BAND, alpha=0.7, linewidth=0, label=r"Luque–Lacasa $2.92 \pm 0.05$")
-    ax.axhline(a_z, color=S2, linestyle="--", label=rf"$1+\ln 2\pi-\kappa = {a_z:.4f}$")
+    ax.axhline(a_z, color=S2, linestyle="--", label=rf"$1+\ln 2\pi-\Xi = {a_z:.4f}$")
     ks = sorted(zm)
     ax.plot(ks, [zm[k] for k in ks], color=S1, label="smooth zero count")
     ks = sorted(za)

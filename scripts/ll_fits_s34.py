@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Luque-Lacasa finite-range fits for main Section 5.3 and Figure 5 (S34, v1_14_0).
+"""Luque-Lacasa finite-range fits for main §4 [sec:luque_lacasa] and Fig. 5 [fig:ll_constants] (S34, v1_14_0; §5.3 then).
 
 Primes: method-of-moments a(K) from exact counts (ll_constants_s12.json, prime_exact_a_K), turned back
 into alpha_hat(K) = 1 - 1/(K ln 10 - a(K)), then least-squares fits of 1/(ln N - a) to 1 - alpha_hat

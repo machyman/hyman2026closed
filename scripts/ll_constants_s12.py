@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Luque-Lacasa constants (Theorem E4) and the exact zero digit law, at high precision.
+"""Luque-Lacasa constants (Theorem 4.1 [thm:ll_constants]) and the exact zero digit law, at high precision.
 
 Conventions (manuscript): GBL(alpha), p_d(alpha) = ((d+1)^alpha - d^alpha)/(10^alpha - 1),
 alpha = 0 Benford, alpha = 1 uniform; p'_d, p''_d are alpha-derivatives at alpha = 1.
@@ -70,7 +70,7 @@ def main() -> int:
     out["ln_2pi"] = mp.nstr(mp.log(2 * mp.pi), 15)
     out["sigmas_from_LL"] = {"primes": float((a_p - mp.mpf("1.10")) / mp.mpf("0.05")),
                              "zeros": float((a_z - mp.mpf("2.92")) / mp.mpf("0.05"))}
-    # Identity c_d^(2) = (p''_d - p'_d)/L^2 (elementwise), with c_d^(2) from Proposition 2.4
+    # Identity c_d^(2) = (p''_d - p'_d)/L^2 (elementwise), with c_d^(2) from Proposition 2.3 [prop:second_order]
     c2 = {d: mp.mpf(110) / 729 + (10 - 20 * A(d)) / (81 * L) + (B(d) - A(d)) / (9 * L ** 2) for d in DIG}
     out["identity_c2_max_err"] = float(max(abs(c2[d] - (p2(d) - p1(d)) / L ** 2) for d in DIG))
     # least-squares constant: residual p''_d/2 - (1 - a) p'_d, minimized over a

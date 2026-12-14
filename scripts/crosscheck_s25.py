@@ -1,9 +1,9 @@
 """S25 cross-check of sawtooth_exact.json against independently built tables of the paper.
 
 Checks (tolerance = rounding of the printed table):
- (1) K = 6, eta in {1, 2, 3, 5, 9}: actual pi_1/pi, P_1, P_1 + Phi_1/K against main Table 4 (S11 generator).
- (2) eta = 1, K in {6, 12, 18}: exact pi_d/pi - 1/9 for d = 1, 9 against main Table 3 Delta_obs.
- (3) eta = 1: two-scale value equals 1/9 + c_d/K with c_d from Corollary 2.2 (closed form, log10).
+ (1) K = 6, eta in {1, 2, 3, 5, 9}: actual pi_1/pi, P_1, P_1 + Phi_1/K against main Table 4 [tab:two_scale_validation] (S11 generator).
+ (2) eta = 1, K in {6, 12, 18}: exact pi_d/pi - 1/9 for d = 1, 9 against the observed deviations, now SI Table 9 [SI:tab:esm_error_analysis] (main Table 3 until v1_28_0).
+ (3) eta = 1: two-scale value equals 1/9 + c_d/K with c_d from Corollary 2.2 [cor:constants] (closed form, log10).
  (4) planted fault: perturb one exact value by 1e-3 and confirm check (1) fails.
 Usage: python3 -I crosscheck_s25.py sawtooth_exact.json
 """
@@ -60,3 +60,5 @@ def planted(K, m, d, f):
 print("--- planted fault (expect FAIL) ---")
 planted_ok = run(planted)
 print("RESULT:", "PASS" if main_ok and not planted_ok else "CHECK FAILED")
+# RCS1 W3 (2026-12-14): exit status from the check (0 pass, 1 fail), so set -e in regen_all.sh stops on a failure.
+sys.exit(0 if main_ok and not planted_ok else 1)

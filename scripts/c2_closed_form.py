@@ -42,9 +42,15 @@ print("c^(2) =", sp.collect(sp.expand(c2), [A, B]))
 import math  # noqa: E402
 
 num = rho_coeffs(3)
+worst = 0.0
 for d in range(1, 10):
     Ad = (d + 1) * math.log(d + 1) - d * math.log(d)
     Bd = (d + 1) * math.log(d + 1) ** 2 - d * math.log(d) ** 2
     v1 = float(c1.subs({L: math.log(10), A: Ad}))
     v2 = float(c2.subs({L: math.log(10), A: Ad, B: Bd}))
     print(f"d={d}  c1={v1:+.6f} (series {float(num[d][1]):+.6f})  c2={v2:+.6f} (series {float(num[d][2]):+.6f})")
+    worst = max(worst, abs(v1 - float(num[d][1])), abs(v2 - float(num[d][2])))
+# RCS1 W3 (2026-12-14): exit status from the check (0 pass, 1 fail), so set -e in regen_all.sh stops on a failure.
+# Pass: the closed forms equal the series coefficients to 1e-10 (pick; double precision on both sides).
+print("closed form vs series, max |difference| =", f"{worst:.2e}", "PASS" if worst < 1e-10 else "FAIL")
+sys.exit(0 if worst < 1e-10 else 1)

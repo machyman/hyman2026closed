@@ -3,7 +3,7 @@
 
 For each sequence: leading-digit counts n_d, least-squares GBL fit alpha_hat
 (manuscript convention: 0 Benford, 1 uniform), the mean-ratio
-R = (sum d n_d / sum n_d) / mu_B (main Definition 4.2), R_GBL(alpha_hat), and
+R = (sum d n_d / sum n_d) / mu_B (main Definition 4.2 of an earlier version; [VERIFY: the R ratio is not in v1_39_1]), R_GBL(alpha_hat), and
 the ESM spread variant R_spread = max_d S_d / min_d S_d, S_d = sum of the
 values whose leading digit is d.
 

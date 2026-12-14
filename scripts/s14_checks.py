@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Session 14 checks.
 
-1. Ohkubo-Strauch (2025), Corollary 1.3 (r = 1) against Proposition 4.5 of this paper.
+1. ohkubo2025distribution (Ohkubo-Strauch 2025) Corollary 1.3 (r = 1) against SI Proposition F.2 [SI:prop:zero_law]
+   (Proposition 4.5 in earlier versions).
    Imported values (named origin: Ohkubo & Strauch, Unif. Distrib. Theory 20(1), 2025, table after
-   Cor. 1.4; zeros from LMFDB): N_6 = 1747146 and, for D = 1..9, the observed relative frequency of
+   ohkubo2025distribution Cor. 1.4; zeros from LMFDB): N_6 = 1747146 and, for D = 1..9, the observed relative frequency of
    leading digit D among the first N_6 zeros and their "approximate value".
    We compute (a) their formula, 1/9 + (ln10/18pi)(A_D/ln10 - 10/9)(10^6 - 10)/N_6, and
    (b) ours, 1/9 + p'_D / ln(T/(2 pi e)) at T = 10^6, and compare both with their table.
-2. SI Lemma A.1 constant C0 = 4: the upper bound pi(y) <= y/L (1 + 1/L + 4/L^2), L = ln y, for all
+2. SI Lemma A.1 [SI:lem:esm_pnt] constant C0 = 4: the upper bound pi(y) <= y/L (1 + 1/L + 4/L^2), L = ln y, for all
    y >= 599, assembled from Dusart (arXiv:1002.0442, Thm 6.9):
      (6.5) pi(y) <= y/L (1 + 1.2762/L), y > 1;
      (6.6) pi(y) <= y/(L - 1.1), y > 60184;
@@ -56,7 +57,7 @@ for D in range(1, 10):
 out["ohkubo_strauch"] = {"rows": rows, "max_ours_minus_observed": max(abs(r["ours_minus_observed"]) for r in rows),
                          "max_ours_minus_theirs": max(abs(r["ours_minus_theirs"]) for r in rows), "pass": ok1}
 
-# 2. Lemma A.1 constant
+# 2. SI Lemma A.1 [SI:lem:esm_pnt] constant
 c67 = 4.5 if plant else 2.334
 iv.prec = 80
 ok2 = c67 <= 4
@@ -85,3 +86,9 @@ for k in ("ohkubo_strauch", "lemma_A1"):
 print("max |ours - observed| =", f"{out['ohkubo_strauch']['max_ours_minus_observed']:.2e}",
       " max |ours - theirs| =", f"{out['ohkubo_strauch']['max_ours_minus_theirs']:.2e}",
       " (6.6) worst coefficient", round(worst66, 4), " direct worst", round(worst_direct, 4))
+
+# S44: exit status from the report's verdicts (nonzero on failure; in --plant mode, zero only if a check failed)
+import os as _os  # noqa: E402
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import check_exit  # noqa: E402
+sys.exit(check_exit.finish(sys.argv))

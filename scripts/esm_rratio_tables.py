@@ -7,7 +7,7 @@ and its GBL value for a continuous significand density proportional to s^(alpha-
     R_spread_GBL(alpha) = (10^(alpha+1) - 9^(alpha+1)) / (2^(alpha+1) - 1),
 which is 1 at Benford (alpha = 0) and 19/3 at uniform (alpha = 1).
 Value-cutoff sequences use decade endpoints (values <= 10^K) so that the significand
-effect of the main paper's Theorem 2.1 is absent; index-cutoff sequences use the stated
+effect of the main paper's Theorem 2.1 [thm:prime_main] is absent; index-cutoff sequences use the stated
 number of terms.
 
 Usage: python3 esm_rratio_tables.py OUT.json

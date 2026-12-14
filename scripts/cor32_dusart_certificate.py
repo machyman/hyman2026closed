@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Unconditional certificate for Corollary 3.2 at 19 <= K <= KMAX (S27; MACR round 2, EX-A).
+"""Unconditional certificate for Corollary 3.2 [cor:effective] at 19 <= K <= KMAX (S27; MACR round 2, EX-A).
 
 For each K, encloses max_d K|pi_d(10^K)/pi(10^K) - 1/9| in interval arithmetic from
   * exact counts pi(d*10^k), k <= 18 (exact_counts.json, primecount), and
-  * Dusart (2018), Ramanujan J. 45, Cor. 5.2, eq. (5.4): for l = ln x,
+  * dusart2018explicit (Dusart 2018, Ramanujan J. 45) Cor. 5.2, eq. (5.4): for l = ln x,
         x/l (1 + 1/l + 2/l^2) <= pi(x)              (x >= 88789),
         pi(x) <= x/l (1 + 1/l + 2.53816/l^2)         (x > 1),
     used only at x >= 10^19.

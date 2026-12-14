@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""S25 figure EX-D: exact prime counts on the off-endpoint sawtooth (main Fig. fig:sawtooth_exact).
+"""S25 figure EX-D: exact prime counts on the off-endpoint sawtooth. LEGACY since v1_19_0: the figure was folded into main Figure 1 [fig:hero], panel (b)
+(fig_hero_collapse.py); this script still writes sawtooth_exact.json, read by crosscheck_s25.py.
 
 Panel (a): pi_1(N)/pi(N) at N = eta * 10^K, eta = 1..9 and K = 6, 9, 12, 18 (exact counts), with the
 limit P_1(eta) and the two-scale curves P_1(eta) + Phi_1(eta)/K of Theorem 2.1.
 Panels (b), (c): the data collapse K * (pi_d(N)/pi(N) - P_d(eta)) against Phi_d(eta), d = 1 and d = 9.
 
 Input: exact_counts.json (pi(d*10^k), k <= 18, primecount; registered S11). P_d and Phi_d use the
-closed forms of Theorem 2.1 with the exact constants c_d = (10/9 - A_d/ln 10)/9.
+closed forms of Theorem 2.1 [thm:prime_main] with the exact constants c_d = (10/9 - A_d/ln 10)/9.
 K is ordinal, so the four K series use one sequential blue ramp (dataviz reference palette steps
 250/400/550/650) and also differ by marker.
 
@@ -38,7 +39,7 @@ plt.rcParams.update({
 
 
 def P_Phi(d, eta):
-    """Closed forms of Theorem 2.1 (main eq. Pd and Phi_d)."""
+    """Closed forms of Theorem 2.1 [thm:prime_main] (main Eq. (3) [eq:Pd] and Eq. (4) [eq:Phi_d])."""
     m = math.floor(eta)
     if m >= 10:
         m, eta = 9, 10 - 1e-12

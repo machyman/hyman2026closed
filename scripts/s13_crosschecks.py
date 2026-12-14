@@ -9,9 +9,9 @@ Written without reusing code from rh_constants.py, asymptotics.py or exact_count
      against rh_constants.json (rh_constants.py).
   C. Higher coefficients: c_d^(n), n = 1..4, extracted from the li-model itself (mpmath li at
      K = 200..440, polynomial fit in 1/K of K*(rho_d - 1/9)), against the recursion of
-     Theorem 2.5 (asymptotics.rho_coeffs output stored in rho_coeffs_ref, computed here by
+     Theorem 2.5 [thm:divergence] (asymptotics.rho_coeffs output stored in rho_coeffs_ref, computed here by
      calling it only as the reference, never in the fit).
-  D. Lemma A.9 of the ESM: the constants 2.47, 0.6768, 5.63, 0.113, 0.44 recomputed from their formulas,
+  D. SI Lemma A.9 [SI:lem:esm_dusart_tail]: the constants 2.47, 0.6768, 5.63, 0.113, 0.44 recomputed from their formulas,
      and the true deviation |K(rho_d - 1/9) - c_d| at K = 200, 400, 1000 against 0.44/K.
 
 --plant: corrupts one value in each part (count +1; B_1 + 0.5; c^(2)_1 + 1e-3; lemma constant
@@ -105,7 +105,7 @@ for d in (1, 5, 9):
                 "abs_err": [float(e) for e in errs], "agree": ok}
 out["C_coefficients"] = {"Ks": Ks, "rows": rowsC, "pass": C_ok}
 
-# D. Lemma A.9 constants and the true deviation
+# D. SI Lemma A.9 [SI:lem:esm_dusart_tail] constants and the true deviation
 L = math.log(10)
 mean_i = 2 * (10 / 81) / 0.1
 c_ratio = (10 * L - 9) / (9 * L)
@@ -132,3 +132,9 @@ for part in ("A_counts", "B_rh_constants", "C_coefficients", "D_lemma"):
     print(part, "PASS" if out[part]["pass"] else "FAIL")
 print("A:", out["A_counts"]["points"], "points to", out["A_counts"]["max_point"], "| max C", round(out["B_rh_constants"]["max_C"], 6),
       "| D total const", round(lemma_const, 4), "dev", {k: f"{v:.2e}" for k, v in dev.items()})
+
+# S44: exit status from the report's verdicts (nonzero on failure; in --plant mode, zero only if a check failed)
+import os as _os  # noqa: E402
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import check_exit  # noqa: E402
+sys.exit(check_exit.finish(sys.argv))

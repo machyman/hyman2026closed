@@ -22,6 +22,7 @@ Checks
 """
 import json
 import math
+import os
 import sys
 
 import numpy as np
@@ -29,7 +30,7 @@ import numpy as np
 LN10 = math.log(10.0)
 D = np.arange(1, 10)
 A_D = (D + 1) * np.log(D + 1) - D * np.log(D)   # A_d, natural log
-C_D = (10.0 / 9.0 - A_D / LN10) / 9.0            # c_d of Corollary 2.2
+C_D = (10.0 / 9.0 - A_D / LN10) / 9.0            # c_d of Corollary 2.2 [cor:constants]
 H_D = (D + 1) * np.sin(2 * np.pi * np.log10(D + 1)) - D * np.sin(2 * np.pi * np.log10(D))
 GL_X, GL_W = np.polynomial.legendre.leggauss(40)
 
@@ -144,3 +145,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import check_exit  # noqa: E402  (S44: exit status from the report's verdicts)
+    sys.exit(check_exit.finish(sys.argv))

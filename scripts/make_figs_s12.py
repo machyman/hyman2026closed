@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Figures for v1_2_0 (Session 12).
 
-fig_rh_gap.pdf       sqrt(N) * max_d |pi_d/pi - rho_d| at N = 10^K (exact counts), with the RH bound
-                     C (ln N)^2 of Theorem E2(ii) on the same (log) axis.
+fig_rh_gap.pdf       sqrt(N) * max_d |pi_d/pi - r_d| at N = 10^K (exact counts), with the RH bound
+                     C (log N)^2 of Theorem 3.1 [thm:rh], part (ii), on the same (log) axis.
 fig_expansion.pdf    K * Delta_d(10^K) for d = 1 and d = 9 (exact counts, K = 3..18), with the 1-, 2-
                      and 3-term truncations of Theorem E1. Two panels, each with its own y-range.
 fig_ll_constants.pdf Method-of-moments Luque-Lacasa a(K): primes (exact and li-model) converging to
-                     1 - kappa, zeros (smooth count) converging to 1 + ln 2pi - kappa; Luque-Lacasa
+                     1 - Xi, zeros (smooth count) converging to 1 + ln 2pi - Xi; Luque-Lacasa
                      2009 values shaded.
 
 Palette: categorical slots 1-3 of the dataviz reference palette (#2a78d6, #eb6834, #1baf7a),
@@ -67,11 +67,11 @@ def main() -> int:
     bnd = [C * (K * math.log(10)) ** 2 for K in Ks]
     fig, ax = plt.subplots(figsize=(4.8, 3.0))
     style(ax)
-    ax.plot(Ks, bnd, color=S2, linestyle="--", label=rf"RH bound ${C}\,(\ln N)^2$")
+    ax.plot(Ks, bnd, color=S2, linestyle="--", label=rf"RH bound ${C}\,(\log N)^2$")
     ax.plot(Ks, obs, color=S1, marker="o", markersize=4, label=r"exact counts")
     ax.set_yscale("log")
     ax.set_xlabel(r"$K$  ($N = 10^K$)")
-    ax.set_ylabel(r"$\sqrt{N}\,\max_d |\pi_d(N)/\pi(N) - \rho_d(N)|$")
+    ax.set_ylabel(r"$\sqrt{N}\,\max_d |\pi_d(N)/\pi(N) - r_d(N)|$")
     ax.set_xticks(range(4, 19, 2))
     ax.legend(frameon=False, loc="center right")
     fig.savefig(os.path.join(outdir, "fig_rh_gap.pdf"))
@@ -117,17 +117,17 @@ def main() -> int:
         ax.set_xlabel(r"$K$")
     ax = axes[0]
     ax.axhspan(1.05, 1.15, color=BAND, alpha=0.7, linewidth=0, label=r"Luque–Lacasa $1.10 \pm 0.05$")
-    ax.axhline(a_p, color=S2, linestyle="--", label=rf"$1-\kappa = {a_p:.4f}$")
+    ax.axhline(a_p, color=S2, linestyle="--", label=rf"$1-\Xi = {a_p:.4f}$")
     ks = sorted(pm)
     ax.plot(ks, [pm[k] for k in ks], color=S1, label=r"li-model")
     ks = sorted(pe)
     ax.plot(ks, [pe[k] for k in ks], linestyle="none", marker="o", markersize=3.5, color=INK, label="exact counts")
     ax.set_title("primes", color=INK)
-    ax.set_ylabel(r"$a(K) = \ln N - 1/\hat\alpha_{\mathrm{LL}}$")
+    ax.set_ylabel(r"$a(K) = \log N - 1/\hat\alpha_{\mathrm{LL}}$")
     ax.legend(frameon=False, loc="upper right")
     ax = axes[1]
     ax.axhspan(2.87, 2.97, color=BAND, alpha=0.7, linewidth=0, label=r"Luque–Lacasa $2.92 \pm 0.05$")
-    ax.axhline(a_z, color=S2, linestyle="--", label=rf"$1+\ln 2\pi-\kappa = {a_z:.4f}$")
+    ax.axhline(a_z, color=S2, linestyle="--", label=rf"$1+\ln 2\pi-\Xi = {a_z:.4f}$")
     ks = sorted(zm)
     ax.plot(ks, [zm[k] for k in ks], color=S1, label=r"smooth zero count")
     ax.set_title(r"zeros of $\zeta$", color=INK)

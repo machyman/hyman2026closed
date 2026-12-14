@@ -21,5 +21,9 @@ sdp2 = (9 * TB - 10 * L ** 2 * SD) / 81 - 20 * L * (9 * TA - 10 * L * SD) / 729
 sdc2 = sp.Rational(110, 729) * SD + (10 * SD - 20 * TA) / (81 * L) + (TB - TA) / (9 * L ** 2)
 kappa = sdp2 / (2 * sdp1)
 a_p = (sdp2 / 2 - L ** 2 * sdc2) / sdp1
-print("a_p - (1 - kappa) simplifies to:", sp.simplify(a_p - (1 - kappa)))
+diff = sp.simplify(a_p - (1 - kappa))
+print("a_p - (1 - kappa) simplifies to:", diff)
 print("kappa =", sp.simplify(kappa))
+# RCS1 W3 (2026-12-14): exit status from the check (0 pass, 1 fail), so set -e in regen_all.sh stops on a failure.
+print("identity:", "PASS" if diff == 0 else "FAIL")
+raise SystemExit(0 if diff == 0 else 1)

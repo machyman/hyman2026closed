@@ -2,10 +2,10 @@
 """esm_closed_form_tables.py -- closed-form tables of hyman2026closed, checked against the printed values.
 
 Computes, from their closed forms,
-  main Table 5:  c_d = (1/9)(10/9 - (d+1) log10(d+1) + d log10 d), d = 1..9  (b = 10 case below);
-  ESM Table 4:   GBL probabilities p_d(alpha) = ((d+1)^alpha - d^alpha)/(10^alpha - 1), p_d(0) = log10(1+1/d);
-  ESM Table 5:   c_{d,b} = (1/(b-1)) (b/(b-1) - (d+1) log_b(d+1) + d log_b d);
-  ESM Table 6:   c_{1,b}, c_{1,b} * b, 1 - 2 ln 2 / ln b and TV(b) = (1/2) sum |log_b(1+1/d) - 1/(b-1)|;
+  Cor. 2.2 [cor:constants]:  c_d = (1/9)(10/9 - (d+1) log10(d+1) + d log10 d), d = 1..9  (b = 10 case below);
+  SI Table 5 [SI:tab:gbl_probs]:   GBL probabilities p_d(alpha) = ((d+1)^alpha - d^alpha)/(10^alpha - 1), p_d(0) = log10(1+1/d);
+  SI Table 6 [SI:tab:base_constants]:   c_{d,b} = (1/(b-1)) (b/(b-1) - (d+1) log_b(d+1) + d log_b d);
+  SI Table 7 [SI:tab:base_scaling]:   c_{1,b}, c_{1,b} * b, 1 - 2 ln 2 / ln b and TV(b) = (1/2) sum |log_b(1+1/d) - 1/(b-1)|;
 and asserts that each value printed in the paper equals the computed value rounded to the
 printed number of decimals. Writes every computed value to OUT.json.
 

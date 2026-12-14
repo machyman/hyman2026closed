@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Scaled shift sqrt(N) * (R-model proportion - li-model proportion) at N = 10^K, every digit, every K in a range.
-Checks main §3 (the R(x)-model paragraph). S35: every integer K (was K = 6, 9, 12, 15, 18), with the maximizing digit.
+Checks main §3 [sec:rh] (the R(x)-model paragraph; SI Figure 1 [SI:fig:esm_rh_gap]). S35: every integer K (was K = 6, 9, 12, 15, 18), with the maximizing digit.
 
 Usage: python3 -I rmodel_shift.py OUT.json [KMIN=4] [KMAX=18]
 """

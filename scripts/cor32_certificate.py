@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interval-arithmetic certificate for Corollary 3.2, 16 <= K <= KMAX (research-exploration R7_3:
+"""Interval-arithmetic certificate for Corollary 3.2 [cor:effective], 16 <= K <= KMAX (research-exploration R7_3:
 no uncontrolled floating-point step inside a proof).
 
 For each decade k and digit d, the li-model integral
@@ -86,6 +86,10 @@ def main() -> int:
            "rows": rows}
     json.dump(res, open(out, "w"), indent=1)
     print(f"plant={plant} certified={ok} min margin {float(worst[1]):.3e} at K={worst[0]}")
+    # Exit convention of the README (RCS1 W3, 2026-12-14): normal run 0 if certified, 2 if not (unchanged);
+    # --plant run 0 if the planted fault was caught (not certified), 1 if it went unnoticed.
+    if plant:
+        return 0 if not ok else 1
     return 0 if ok else 2
 
 

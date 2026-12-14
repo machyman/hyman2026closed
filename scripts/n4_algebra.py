@@ -17,6 +17,8 @@ t = sp.symbols('t')
 G = sp.groebner(eqs + [t*(x - u) - 1], t, mu, x, u, c, order='lex')
 elim = [g for g in G.exprs if g.free_symbols <= {c}]
 print("elimination ideal in c (x != u):", [sp.factor(g) for g in elim])
+# Claim checked: the elimination ideal forces c in {0, 1}.
+claim_ok = bool(elim) and all(set(sp.roots(sp.Poly(g, c)).keys()) <= {0, 1} for g in elim)
 G2 = sp.groebner(eqs + [t*(x - u) - 1], t, mu, c, x, u, order='lex')
 print("generators free of t, mu:", [sp.factor(g) for g in G2.exprs if not ({t, mu} & g.free_symbols)][:6])
 
@@ -49,3 +51,9 @@ for d in (1, 4, 9):
     mp1 = mp.diff(m, 0)
     print("d=%d  H^(n+1)(0), n=0..4:" % d, [mp.nstr(abs(v), 5) for v in co[:5]],
           " predicted |H'''(0)| = |m'(0) p_d'(1)| =", mp.nstr(abs(mp1*pd1), 5))
+    # Control: H'(0) = H''(0) = 0 and |H'''(0)| = |m'(0) p_d'(1)| (tolerances: pick, at 40 digits).
+    claim_ok &= abs(co[0]) < mp.mpf(10) ** -30 and abs(co[1]) < mp.mpf(10) ** -30 and \
+        abs(abs(co[2]) - abs(mp1 * pd1)) < mp.mpf(10) ** -20 * abs(mp1 * pd1)
+# RCS1 W3 (2026-12-14): exit status from the check (0 pass, 1 fail), so set -e in regen_all.sh stops on a failure.
+print("claim and control:", "PASS" if claim_ok else "FAIL")
+raise SystemExit(0 if claim_ok else 1)

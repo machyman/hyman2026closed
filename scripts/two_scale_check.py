@@ -2,9 +2,9 @@
 """Check the two-scale theorem off decade endpoints.
 
 1. Continuity of Phi_d(eta) at integer eta, using the paper's closed form
-   (main_v25.tex eq. Phi_d): Phi_d = (P_d/L) (E_d/D_d - (1 - ln eta)).
+   (main Eq. (4) [eq:Phi_d]; main_v25.tex in 2026-11): Phi_d = (P_d/L) (E_d/D_d - (1 - ln eta)).
 2. Exact pi_d(eta*10^K)/pi(eta*10^K) (primecount) against P_d + Phi_d/K and
-   against the li-model rho_d(eta*10^K), for K = 6 and the eta of Table 4,
+   against the li-model rho_d(eta*10^K), for K = 6 and the eta of Table 4 [tab:two_scale_validation],
    plus a wider sweep.
 
 Usage: python3 two_scale_check.py OUT.json
@@ -67,7 +67,7 @@ def main() -> int:
             worst = max(worst, abs(Pl - Pr), abs(Fl - Fr))
     res["continuity"]["max_jump_P_or_Phi_at_integers"] = worst
     print(f"max |jump| of P_d or Phi_d across integer eta: {worst:.2e}")
-    # 2. Table 4 rows and a sweep, K = 6
+    # 2. Table 4 [tab:two_scale_validation] rows and a sweep, K = 6
     for K, etas, tag in ((6, [1, 1.5, 2, 3, 5, 9], "table4"),
                          (6, [1.25, 2.5, 4, 6.5, 8, 9.9], "sweep"),
                          (12, [1.5, 2, 3, 5, 9], "sweep")):
@@ -78,8 +78,12 @@ def main() -> int:
             two = {d: sum(paper_P_Phi(d, eta)[i] / (K ** i) for i in (0, 1)) for d in range(1, 10)}
             e_two = max(abs(ex[d] - two[d]) for d in ex)
             e_rho = max(abs(ex[d] - float(r[d])) for d in ex)
+            # Decade-cutoff formula 1/9 + c_d/log10 N applied off the cutoffs: the "Decade only" column of
+            # Table 4 [tab:two_scale_validation] and the "42 percentage points" of §2.1 [sec:two_scale] (v1_39_1; RCS1 W2).
+            e_dec = max(abs(ex[d] - (1 / 9 + C1[d] / math.log10(N))) for d in ex)
             res[tag][f"K{K}_eta{eta}"] = {"actual_p1": ex[1], "two_scale_p1": two[1],
-                                          "max_err_two_scale": e_two, "max_err_li_model": e_rho}
+                                          "max_err_two_scale": e_two, "max_err_li_model": e_rho,
+                                          "max_err_decade_only": e_dec}
             print(f"K={K:2d} eta={eta:<5} actual p1={ex[1]:.4f} two-scale p1={two[1]:.4f} "
                   f"max err two-scale={e_two:.2e} li-model={e_rho:.2e}")
     with open(sys.argv[1], "w") as fh:

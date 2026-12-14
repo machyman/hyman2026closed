@@ -1,4 +1,4 @@
-"""TV(b) = (1/2) sum_{d=1}^{b-1} |log_b(1+1/d) - 1/(b-1)| for SI Table 6 (S34 fills the b = 100 cell).
+"""TV(b) = (1/2) sum_{d=1}^{b-1} |log_b(1+1/d) - 1/(b-1)| for SI Table 7 [SI:tab:base_scaling] (S34 fills the b = 100 cell).
 Usage: python3 -I tv_base100.py"""
 import mpmath as mp
 
