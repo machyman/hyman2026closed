@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interval-arithmetic certificate for Corollary 3.2 [cor:effective], 16 <= K <= KMAX (research-exploration R7_3:
+"""Interval-arithmetic certificate for Corollary 3.3 [cor:effective], 16 <= K <= KMAX (research-exploration R7_3:
 no uncontrolled floating-point step inside a proof).
 
 For each decade k and digit d, the li-model integral

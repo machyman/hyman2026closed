@@ -1,0 +1,20 @@
+[1] own sieve vs deposit: 91 agree, 0 disagree, up to 1e+11
+[2] npd    250: C_A <= 3.60969, C_B <= 1.83966
+[2] npd   1000: C_A <= 3.59426, C_B <= 1.83352
+[2] npd   4000: C_A <= 3.59033, C_B <= 1.83193
+[2] npd  16000: C_A <= 3.58934, C_B <= 1.83154
+    point value of the bound at the argmax: A (d=1, N=2e7) 3.58902, B (d=3, N=3e5) 1.83141
+[3] Monte Carlo (3000 draws, seed 20261219): violations {'A': 0, 'B': 0}; max realized/bound A 1.000000, B 1.000000
+[4] fault sign_flipped: data containment fails at 170 of 170 points; the unchecked certificate would report A 3.686, B 3.921
+[4] fault U_times_0.85: data containment fails at 2 of 170 points; the unchecked certificate would report A 3.076, B 1.840
+[4] fault U_times_0.5: data containment fails at 104 of 170 points; the unchecked certificate would report A 1.853, B 1.840
+    correct model: containment fails at 0 points
+    fault offset li in (1.10): li(x)-li(2)-pi(x) > 0 fails at 5 points, first [2, 3, 4, 5, 7]
+[4] identity check, correct: 0 failures (0 at the 135 boundaries) over 167 cutoffs x 9 digits; max |diff| 2.75e-75
+[4] identity check, drop_partial: 32 failures (0 at the 135 boundaries) over 167 cutoffs x 9 digits; max |diff| 4.80e-04
+[4] fault box evaluated at one end only (npd 50): corner values certainly above it: left end 0 of 8000, right end 4026 of 8000; correct enclosure: 0
+[5] extremes: A at 1e4 1.2837, at 1e19 2.9279; B at 1e4 1.2837, at 1e19 1.2462; junction continuity max |diff| 2.59e-75
+[6] Buthe Lemma 3, a = 10: pi(10)-li(10)+(10-theta(10))/log 10 = -0.1449 (principal li); 0.9003 (li - li(2))
+[7] band constant on [1e14, 1e19]: model + arithmetic part <= 0.05242 (A), 0.05238 (B); the paper's arithmetic part at K = 14 is 0.00550
+[8] statement A at decade cutoffs: K=5 2.723, K=18 3.187, max over 135 3.589 (directions file: 3.65, 3.09, 4.12)
+time 57 s; wrote MACR_Claude_hyman2026closed_v1_42_1_2026-12-19_dev_EX-09_code_2_output.json

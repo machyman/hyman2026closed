@@ -1,0 +1,8 @@
+Output directory ./rerun.q3vJL7
+small and square-boundary tests: 7898 PASS
+PASS
+grid 18 integer 1 1 0.050320618782463
+grid 18 half 2 1 0.024363679053901
+data checks passed
+grid counts verified 9045 rows 8382 distinct
+PASS both methods and recount

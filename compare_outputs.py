@@ -20,7 +20,8 @@ EXPECTED_JSON = [
     "rh_constants.json", "cor32_certificate.json", "cor32_dusart_certificate.json", "models_gap.json",
     "rmodel_shift.json", "ll_moments.json", "ll_constants_s12.json", "ll_fits_s34.json",
     "esm_rratio_tables.json", "rratio_endpoints.json", "rratio_recompute.json", "s14_checks.json",
-    "s17_checks.json", "hero_coords.json", "sawtooth_exact.json"]
+    "s17_checks.json", "hero_coords.json", "sawtooth_exact.json",
+    "band_model_cert.json", "band_arith_cert.json", "band_check.json", "sharp_c2_cert.json"]
 EXPECTED_JSON_FULL = ["exact_counts.json", "s13_crosschecks.json"]
 EXPECTED_PDF = ["fig_hero_collapse.pdf", "Pd_sawtooth.pdf", "fig_expansion.pdf",
                 "fig_rh_gap.pdf", "fig_ll_constants.pdf", "fig_divergence.pdf", "fig_headline.pdf"]

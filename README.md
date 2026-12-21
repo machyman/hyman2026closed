@@ -6,7 +6,7 @@ This repository holds the code, data and verification records for
 
 Every computed number in the paper and its electronic supplementary material (ESM) comes from a script in `scripts/`, run on the inputs in `data/`. The driver `regen_all.sh` reruns them all and logs the run, and `compare_outputs.py` checks the new outputs against the deposited ones.
 
-This release reproduces manuscript **v1_39_1** (December 2026). Table, figure and result numbers below refer to that version.
+This release reproduces manuscript **v1_44_2** (December 2026). Table, figure and result numbers below refer to that version.
 
 ## Quick start
 
@@ -29,11 +29,11 @@ One row per step of `regen_all.sh`, in the order it runs them. Inputs are in `da
 | Step | Script | Inputs | Output | In the paper |
 |---|---|---|---|---|
 | `exact_counts` (FULL=1) | `scripts/exact_counts.py` | — | `exact_counts.json` | Input `exact_counts.json` (FULL=1 only; hours) |
-| `tables_v1_1_0` | `scripts/tables_v1_1_0.py` | `data/exact_counts.json` | `tables_v1_1_0.json` | Main Table 1 [tab:discovery]; SI Tables 8–11 [SI:tab:esm_prime_frequencies]–[SI:tab:esm_verification] (Table 10 [SI:tab:esm_alpha_comparison] also uses `ll_constants_s12.py`; ESM Tables 7–10 before v1_36_0) [VERIFY: the SI table range] |
+| `tables_v1_1_0` | `scripts/tables_v1_1_0.py` | `data/exact_counts.json` | `tables_v1_1_0.json` | Main Table 1 [tab:discovery]; SI Tables 8–11 [SI:tab:esm_prime_frequencies]–[SI:tab:esm_verification] (Table 10 [SI:tab:esm_alpha_comparison] also uses `ll_constants_s12.py`; ESM Tables 7–10 before v1_36_0) |
 | `two_scale_check` | `scripts/two_scale_check.py` | — | `two_scale_check.json` | Main Table 4 [tab:two_scale_validation], including the Decade-only column (calls `primecount` directly) |
 | `check_compare_pi` | `tools/check_compare_pi.py` | `data/compare_endpoints.json`, `data/exact_counts.json` | — (prints a check) | Data check: `compare_endpoints.json` against `exact_counts.json` |
 | `esm_closed_form` | `scripts/esm_closed_form_tables.py` | — | `esm_closed_form_tables.json` | Corollary 2.2 [cor:constants]; SI Tables 5–7 [SI:tab:gbl_probs]–[SI:tab:base_scaling] |
-| `asymptotics_model` | `scripts/asymptotics.py` | — | `model_endpoints.json` | Theorem 2.4 [thm:all_orders]; model values behind Corollary 3.2 [cor:effective] |
+| `asymptotics_model` | `scripts/asymptotics.py` | — | `model_endpoints.json` | Theorem 2.4 [thm:all_orders]; model values behind Corollary 3.3 [cor:effective] |
 | `e1_offendpoint` | `scripts/e1_offendpoint.py` | — | `e1_offendpoint.json` | Coefficients off the decade cutoffs; SI, after Proposition A.24 [SI:prop:esm_phase] |
 | `coeff_asymptotics` | `scripts/coeff_asymptotics.py` | — | `coeff_asymptotics.json` | Corollary 2.6 [cor:divergence]; Figure 2 [fig:headline] and Figure 4 [fig:divergence], panel (a) |
 | `ex02_general_weight` | `scripts/ex02_general_weight.py` | — | `ex02_general_weight.json` | Theorem 2.5 [thm:divergence], parts (i)–(iii); SI Proposition A.23 [SI:prop:esm_general_weights] |
@@ -55,8 +55,15 @@ One row per step of `regen_all.sh`, in the order it runs them. Inputs are in `da
 | `n4_algebra` | `scripts/n4_algebra.py` | — | — (prints a check) | Algebra check cited in the ESM |
 | `n5_control_closedform` | `scripts/n5_control_closedform.py` | — | — (prints a check) | Closed-form control cited in the ESM |
 | `rh_constants` | `scripts/rh_constants.py` | `data/exact_counts.json` | `rh_constants.json` | Theorem 3.1 [thm:rh]; SI Table 2 [SI:tab:esm_rh_constants] and Table 3 [SI:tab:esm_effective] |
-| `cor32_certificate` | `scripts/cor32_certificate.py` | — | `cor32_certificate.json` | Corollary 3.2 [cor:effective], interval certificate ($16 \le K \le 1000$) |
-| `cor32_dusart` | `scripts/cor32_dusart_certificate.py` | `data/exact_counts.json` | `cor32_dusart_certificate.json` | Corollary 3.2 [cor:effective], Dusart enclosures ($K = 19$, $22 \le K \le 10^4$) |
+| `cor32_certificate` | `scripts/cor32_certificate.py` | — | `cor32_certificate.json` | Corollary 3.3 [cor:effective], interval certificate ($16 \le K \le 1000$) |
+| `cor32_dusart` | `scripts/cor32_dusart_certificate.py` | `data/exact_counts.json` | `cor32_dusart_certificate.json` | Corollary 3.3 [cor:effective], Dusart enclosures ($K = 19$, $22 \le K \le 10^4$) |
+| `band_model` | `scripts/band_model_certificate.py` | — | `band_model_cert.json` | Corollary 3.4 [cor:band], model part: ball arithmetic (python-flint) for every $K \ge 14$ |
+| `sharp_c2` | `scripts/sharp_c2_certificate.py` | `scripts/band_model_certificate.py` | `sharp_c2_cert.json` | Corollary 3.4 [cor:band]: the sharp constant $c_1^{(2)}$ (ball and Taylor arithmetic; planted fault in `records/negative_controls/sharp_c2_cert_planted.json`) |
+| `band_arith` | `scripts/band_arith_certificate.py` | `data/exact_counts.json` | `band_arith_cert.json` | Corollary 3.4 [cor:band], arithmetic part (Theorem 3.1(ii); Johnston; Dusart Theorem 5.1 and (5.4)) |
+| `band_check` | `scripts/band_check.py` | the two band outputs | `band_check.json` | Corollary 3.4 [cor:band]: independent quadrature, the Dusart bound, the constants; planted faults in `records/negative_controls/band_*` (`scripts/build_band.sh` runs all six) |
+| `n3_buthe` | `scripts/n3_buthe_certificate.py` | `data/exact_counts.json` | `n3_buthe_cert.json` | SI Step 4 of the band proof: $\sqrt{N}\max_d|G_d(N)| \le 1.84$ on $[10^4, 10^{19}]$ from Büthe's bound (ball arithmetic; not run by `regen_all.sh`; attack and sieve in `records/n3_arith_bound/`) |
+| `scan_G` | `scripts/scan_G.c` | — | `scanG_1e10.json` (via `tools/summarize_external.py`) | §5.1 [sec:open_problems]: exact scan of $G_d$ to $10^{10}$ (C; not run by `regen_all.sh`) |
+| `n1_band_onset` | `records/n1_band_onset/run.sh` | `data/exact_counts.json`, `data/offgrid_counts.json` | `n1_band_onset.json`, `recount_1e14.json` (via `tools/summarize_external.py`, `tools/check_recount.py`) | Remark 3.5 [rem:band_onset] and the recount in Data Accessibility (interval arithmetic and C++; not run by `regen_all.sh`) |
 | `models_gap` | `scripts/models_gap.py` | `data/exact_counts.json` | `models_gap.json` | §3 [sec:rh], gap ranges; SI Figure 1 [SI:fig:esm_rh_gap], $R(x)$-model comparison |
 | `rmodel_shift` | `scripts/rmodel_shift.py` | — | `rmodel_shift.json` | SI, $R(x)$-model comparison after Figure 1 [SI:fig:esm_rh_gap] |
 | `ll_moments` | `scripts/ll_moments.py` | `data/compare_endpoints.json` | `ll_moments.json` | §4 [sec:luque_lacasa], method-of-moments inputs |
@@ -65,9 +72,9 @@ One row per step of `regen_all.sh`, in the order it runs them. Inputs are in `da
 | `ll_fits_s34` | `scripts/ll_fits_s34.py` | `data/ll_constants_s12.json` | `ll_fits_s34.json` | §4 [sec:luque_lacasa], finite-range fits for primes and zeta zeros (about 3 minutes) |
 | `check_singular` | `scripts/check_singular.py` | — | — (prints a check) | Singular weights after Corollary 4.3 [cor:ll_any_estimator] |
 | `check_singular2` | `scripts/check_singular2.py` | — | — (prints a check) | Singular weights after Corollary 4.3 [cor:ll_any_estimator] |
-| `esm_rratio_tables` | `scripts/esm_rratio_tables.py` | — | `esm_rratio_tables.json` | ESM applications table of earlier versions; not in v1_39_1 |
-| `rratio_endpoints` | `scripts/rratio_endpoints.py` | — | `rratio_endpoints.json` | ESM applications table of earlier versions; not in v1_39_1 |
-| `rratio_recompute` | `scripts/rratio_recompute.py` | `data/compare_endpoints.json` | `rratio_recompute.json` | ESM applications table of earlier versions; not in v1_39_1 |
+| `esm_rratio_tables` | `scripts/esm_rratio_tables.py` | — | `esm_rratio_tables.json` | ESM applications table of earlier versions; not in v1_44_2 |
+| `rratio_endpoints` | `scripts/rratio_endpoints.py` | — | `rratio_endpoints.json` | ESM applications table of earlier versions; not in v1_44_2 |
+| `rratio_recompute` | `scripts/rratio_recompute.py` | `data/compare_endpoints.json` | `rratio_recompute.json` | ESM applications table of earlier versions; not in v1_44_2 |
 | `tv_base100` | `scripts/tv_base100.py` | — | — (prints a check) | SI Table 7 [SI:tab:base_scaling], TV column |
 | `s13_crosschecks` (FULL=1) | `scripts/s13_crosschecks.py` | `data/exact_counts.json`, `data/rh_constants.json` | `s13_crosschecks.json` | Independent second program (FULL=1 only) |
 | `s14_checks` | `scripts/s14_checks.py` | — | `s14_checks.json` | SI §F1 [SI:sec:esm_zeros], zero law (Proposition F.2 [SI:prop:zero_law]) and its table check |
@@ -103,9 +110,9 @@ One row per step of `regen_all.sh`, in the order it runs them. Inputs are in `da
 | `paper/` | The compiled PDFs of the main text and the SI. The LaTeX sources are on arXiv (2612.00674) |
 | `scripts/` | Every script the paper names. Each header states its inputs, outputs and usage |
 | `data/` | Inputs and the deposited outputs of the scripts, as JSON |
-| `records/` | Verification records: the claim map, the planted-error runs of the checkers, logs of earlier runs, and in `records/verification/` the packets and verbatim reports of the separate proofs of ESM Propositions A.23–A.27 and A.30, of main Theorem 2.5 [thm:divergence], part (v), and of the partial endpoint converse (SI Section A11 [SI:sec:esm_endpoint]) |
+| `records/` | Verification records: the claim map, the planted-error runs of the checkers, logs of earlier runs, the band-onset programs (`records/n1_band_onset/`), the checks of the arithmetic bound (`records/n3_arith_bound/`), and in `records/verification/` the packets and verbatim reports of the separate proofs of ESM Propositions A.23–A.27 and A.30, of main Theorem 2.5 [thm:divergence], part (v), and of the partial endpoint converse (SI Section A11 [SI:sec:esm_endpoint]) |
 | `legacy/` | Earlier scripts kept as a record; not needed for any number or figure |
-| `tools/` | `check_ledger.py` (printed numbers against outputs; `NUMBER_LEDGER.csv`), `check_esm_refs.py` (cross-document numbers, run on the arXiv source) and `check_compare_pi.py` |
+| `tools/` | `check_ledger.py` (printed numbers against outputs; `NUMBER_LEDGER.csv`), `summarize_external.py` and `check_recount.py` (the external logs as JSON), `check_esm_refs.py` (cross-document numbers, run on the arXiv source) and `check_compare_pi.py` |
 | `regen_all.sh`, `compare_outputs.py` | The driver and the comparator |
 | `requirements.txt` | Pinned package versions |
 | `AI_DOCUMENTATION.md` | How AI tools were used and where the records are |

@@ -29,7 +29,7 @@ run() {
 }
 PY="python3 -I"
 echo "== start $(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$LOG"
-$PY -c 'import mpmath, sympy, numpy, matplotlib, primecountpy' || { echo "missing dependency: see requirements.txt" | tee -a "$LOG"; exit 1; }
+$PY -c 'import mpmath, sympy, numpy, matplotlib, primecountpy, flint' || { echo "missing dependency: see requirements.txt" | tee -a "$LOG"; exit 1; }
 $PY -c 'import sys, mpmath, sympy, numpy, matplotlib; print("python", sys.version.split()[0], "mpmath", mpmath.__version__, "sympy", sympy.__version__, "numpy", numpy.__version__, "matplotlib", matplotlib.__version__)' | tee -a "$LOG"
 
 # 1. Exact counts (optional: slow) and tables built from them
@@ -103,6 +103,16 @@ run fig_sawtooth_exact    $PY $S/fig_sawtooth_exact.py $D/exact_counts.json "$O/
 run crosscheck_s25        $PY $S/crosscheck_s25.py "$O/sawtooth_exact.json"
 run make_figs_s12         $PY $S/make_figs_s12.py $D/rh_constants.json $D/exact_counts.json $D/ll_constants_s12.json "$O"
 run make_fig_ll_s34       $PY $S/make_fig_ll_s34.py $D/ll_constants_s12.json $D/ll_fits_s34.json "$O"
+
+# 4b. Certified two-scale band (Corollary 3.4 [cor:band]; about 3 minutes). The certificates read and write one
+# folder, so they are copied there; scripts/build_band.sh also runs their planted faults.
+mkdir -p "$O/band"
+cp $S/band_model_certificate.py $S/band_arith_certificate.py $S/band_check.py "$O/band/"
+run band_model            $PY "$O/band/band_model_certificate.py" "$O/band/band_model_cert.json"
+run band_arith            $PY "$O/band/band_arith_certificate.py" $D/exact_counts.json "$O/band/band_arith_cert.json" --kmax 10000
+run band_check            $PY "$O/band/band_check.py" "$O/band"
+cp "$O/band/band_model_cert.json" "$O/band/band_arith_cert.json" "$O/band/band_check.json" "$O/"
+run sharp_c2              $PY $S/sharp_c2_certificate.py "$O/band/band_model_certificate.py" "$O/sharp_c2_cert.json"
 
 # 8. Printed numbers of the main paper against the regenerated outputs (NUMBER_LEDGER.csv; RCS1 W6, 2026-12-14)
 run check_ledger          $PY tools/check_ledger.py "$O"

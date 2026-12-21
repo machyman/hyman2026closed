@@ -110,14 +110,16 @@ def main():
     gs = fig.add_gridspec(2, 2, height_ratios=[1, 0.92])
     axes = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, :])]
     ax = axes[0]
+    # v1_40_0 (review I04): panel (a) shows the 1/n law of Corollary 2.6 [cor:divergence] itself,
+    # n (t_n - Delta_d^B) -> -(Delta_d^B + t_1), which Figure 2 [fig:headline] cannot show.
     for d, (col, mk) in DIG.items():
-        ax.axhline(float(tau[d]), color=col, linestyle="--", linewidth=0.8)
-        ax.plot(range(NMAX + 1), [float(x) for x in t[d]], linestyle="none", marker=mk, markersize=3,
-                color=col, markeredgecolor="white", markeredgewidth=0.3, label=rf"$d = {d}$")
+        ax.axhline(-float(tau[d] + t[d][1]), color=col, linestyle="--", linewidth=0.8)
+        ax.plot(range(1, NMAX + 1), [float(n * (t[d][n] - tau[d])) for n in range(1, NMAX + 1)], linestyle="none",
+                marker=mk, markersize=3, color=col, markeredgecolor="white", markeredgewidth=0.3, label=rf"$d = {d}$")
     ax.set_xlabel(r"order $n$")
-    ax.set_ylabel(r"$c_d^{(n)}(\ln 10)^n/n!$")
-    ax.set_title(r"(a) the $1/n$ approach to $\Delta_d^{\mathrm{B}}$ (dashed)", color=INK)
-    ax.set_xlim(-1, NMAX + 1)
+    ax.set_ylabel(r"$n\,(t_n - \Delta_d^{\mathrm{B}})$")
+    ax.set_title(r"(a) the $1/n$ law; dashed: $-(\Delta_d^{\mathrm{B}} + t_1)$", color=INK)
+    ax.set_xlim(0, NMAX + 1)
     ax.legend(frameon=False, loc="center right", handlelength=1.0)
     ax = axes[1]
     for K in KS:
@@ -142,8 +144,9 @@ def main():
     ax.set_title(r"(b) truncation error; dotted: arithmetic part", color=INK)
     ax.set_xlim(0, NMAX + 1)
     ax.set_ylim(1e-16, 1)
-    ax.legend(handles=ax.get_legend_handles_labels()[0] + guides, frameon=False, loc="lower right", ncol=2,
-              handlelength=1.4, columnspacing=1.0)
+    # v1_40_0 (review I07): legend outside the axes, so it no longer covers the K = 14 curve and its markers
+    ax.legend(handles=ax.get_legend_handles_labels()[0] + guides, frameon=False, loc="upper left",
+              bbox_to_anchor=(1.01, 1.0), ncol=1, handlelength=1.4, borderaxespad=0.0)
     ax = axes[2]
     ax.axhline(0, color=INK2, linewidth=0.6)
     for d in [2, 3, 4, 6, 7, 8, 1, 5, 9]:

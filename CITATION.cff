@@ -7,7 +7,7 @@ authors:
     affiliation: Tulane University
     email: mhyman@tulane.edu
     orcid: "https://orcid.org/0000-0001-5247-5794"
-version: v1_39_1
+version: v1_44_2
 date-released: 2026-12-05  # [AUTHOR: set to the date of the push]
 license: MIT
 repository-code: "https://github.com/machyman/hyman2026closed"

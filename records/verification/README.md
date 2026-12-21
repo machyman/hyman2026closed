@@ -1,6 +1,6 @@
 # Verification records: separate proofs
 
-Each pair below is a self-contained packet and the verbatim report that came back. A fresh Claude conversation was given the packet and nothing else: no manuscript, no project files, no earlier reports. It was asked to prove or refute the stated claim, check it numerically with planted controls, and say whether it knew the result. The proposition numbers refer to the ESM of manuscript v1_30_0. The last two pairs (S52) were run by a fresh Claude sub-agent that was told to read the packet and nothing else.
+Each pair below is a self-contained packet and the verbatim report that came back. A fresh Claude conversation was given the packet and nothing else: no manuscript, no project files, no earlier reports. It was asked to prove or refute the stated claim, check it numerically with planted controls, and say whether it knew the result. The proposition numbers are those of the ESM of manuscript v1_41_2; the checks were run on v1_30_0, whose numbering they share. The last two pairs (S52) were run by a fresh Claude sub-agent that was told to read the packet and nothing else.
 
 | Packet | Report | ESM result checked |
 |---|---|---|

@@ -1,0 +1,20 @@
+{
+ "script": "band_model_certificate.py v1_2_0 (A7 outward rounding)",
+ "arb_prec_bits": 160,
+ "nbox": 360,
+ "kmin": 14,
+ "plant": "shift_phi",
+ "all_ok": false,
+ "B_max_over_K": 0.06,
+ "rows": [
+  {
+   "K": 19,
+   "point_sup": 0.06697824923456938,
+   "target": 0.06,
+   "certified_upper": 0.06740198578653508,
+   "ok": false,
+   "boxes": 1
+  }
+ ],
+ "seconds": 0.1
+}

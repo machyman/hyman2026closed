@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unconditional certificate for Corollary 3.2 [cor:effective] at 19 <= K <= KMAX (S27; MACR round 2, EX-A).
+"""Unconditional certificate for Corollary 3.3 [cor:effective] at 19 <= K <= KMAX (S27; MACR round 2, EX-A).
 
 For each K, encloses max_d K|pi_d(10^K)/pi(10^K) - 1/9| in interval arithmetic from
   * exact counts pi(d*10^k), k <= 18 (exact_counts.json, primecount), and

@@ -1,0 +1,202 @@
+{
+ "sieve_check": {
+  "n_compared": 91,
+  "disagree": [],
+  "max_x": 100000000000
+ },
+ "convergence": {
+  "250": {
+   "A": 3.609689703883219,
+   "B": 1.8396577861976802
+  },
+  "1000": {
+   "A": 3.5942592415860046,
+   "B": 1.833515685387784
+  },
+  "4000": {
+   "A": 3.590331207110124,
+   "B": 1.831933959260603
+  },
+  "16000": {
+   "A": 3.5893445881997468,
+   "B": 1.8315387409800952
+  }
+ },
+ "point_values_at_argmax": {
+  "A_d1_N2e7": 3.5890154824272553,
+  "B_d3_N3e5": 1.8314070141093381
+ },
+ "monte_carlo": {
+  "n_draws": 3000,
+  "seed": 20261219,
+  "violations": {
+   "A": 0,
+   "B": 0
+  },
+  "max_realized_over_point_bound": {
+   "A": 1.0,
+   "B": 1.0
+  }
+ },
+ "faults": {
+  "correct_model_containment_failures": 0,
+  "sign_flipped": {
+   "containment_failures": 170,
+   "of": 170,
+   "first": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "certificate_would_report_A_B": [
+    3.6862306610626474,
+    3.9214493630119236
+   ]
+  },
+  "U_times_0.85": {
+   "containment_failures": 2,
+   "of": 170,
+   "first": [
+    70000,
+    300000
+   ],
+   "certificate_would_report_A_B": [
+    3.0762785047103254,
+    1.8396577861976802
+   ]
+  },
+  "U_times_0.5": {
+   "containment_failures": 104,
+   "of": 170,
+   "first": [
+    40,
+    60,
+    70,
+    100,
+    300
+   ],
+   "certificate_would_report_A_B": [
+    1.8525947001022993,
+    1.8396577861976802
+   ]
+  },
+  "offset_li_in_1_10": {
+   "failures": 5,
+   "first": [
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  "identity_correct": {
+   "failures": 0,
+   "on_grid_failures": 0,
+   "n_points": 167,
+   "max_diff": 2.7523813437265394e-75
+  },
+  "identity_drop_partial": {
+   "failures": 32,
+   "on_grid_failures": 0,
+   "n_points": 167,
+   "max_diff": 0.0004804347300029777
+  },
+  "one_end_only_box": {
+   "npd": 50,
+   "tests": 8000,
+   "violations_left_end_only": 0,
+   "violations_right_end_only": 4026,
+   "violations_correct": 0
+  }
+ },
+ "extremes": {
+  "A_N1e4": 1.283706545833703,
+  "A_N1e19": 2.9278976444628038,
+  "A_N1e19_minus": 2.927897647204311,
+  "B_N1e4": 1.283706545833703,
+  "B_N1e19": 1.2461510242426417,
+  "B_N1e19_minus": 1.2461510242431817,
+  "junction_continuity_max_diff": 2.5893855634022786e-75
+ },
+ "buthe_lemma3_a10": {
+  "principal_li": -0.14487398048869893,
+  "offset_li": 0.9002897996287939
+ },
+ "band_consequence": {
+  "A": {
+   "rows": {
+    "14": {
+     "model_part_deposited": 0.052356154192239046,
+     "arith_part": 6.540861695840539e-05,
+     "sum": 0.05242156280919746
+    },
+    "15": {
+     "model_part_deposited": 0.051907832676079124,
+     "arith_part": 2.3609376106301645e-05,
+     "sum": 0.05193144205218543
+    },
+    "16": {
+     "model_part_deposited": 0.05152944225119427,
+     "arith_part": 8.45319671364537e-06,
+     "sum": 0.05153789544790792
+    },
+    "17": {
+     "model_part_deposited": 0.051205888215918094,
+     "arith_part": 3.0049891544251155e-06,
+     "sum": 0.05120889320507252
+    },
+    "18": {
+     "model_part_deposited": 0.05092611670261249,
+     "arith_part": 1.0614156265371094e-06,
+     "sum": 0.05092717811823903
+    }
+   },
+   "max_sum": 0.05242156280919746
+  },
+  "B": {
+   "rows": {
+    "14": {
+     "model_part_deposited": 0.052356154192239046,
+     "arith_part": 2.7197079210758972e-05,
+     "sum": 0.05238335127144981
+    },
+    "15": {
+     "model_part_deposited": 0.051907832676079124,
+     "arith_part": 9.712159487243854e-06,
+     "sum": 0.05191754483556637
+    },
+    "16": {
+     "model_part_deposited": 0.05152944225119427,
+     "arith_part": 3.2403315070130754e-06,
+     "sum": 0.051532682582701286
+    },
+    "17": {
+     "model_part_deposited": 0.051205888215918094,
+     "arith_part": 1.2099369358172634e-06,
+     "sum": 0.051207098152853917
+    },
+    "18": {
+     "model_part_deposited": 0.05092611670261249,
+     "arith_part": 4.564267904723486e-07,
+     "sum": 0.05092657312940296
+    }
+   },
+   "max_sum": 0.05238335127144981
+  },
+  "paper_arith_part_K14_via_0p27logN2": 0.00549929838092773
+ },
+ "p09_comparison": {
+  "A_point_K5": 2.722558110703449,
+  "A_point_K18": 3.1866485856318905,
+  "A_point_max_135": 3.5890154824272553,
+  "directions_file_says": {
+   "K5": 3.65,
+   "K18": 3.09,
+   "max_135": 4.12
+  }
+ },
+ "seconds": 56.593838691711426
+}

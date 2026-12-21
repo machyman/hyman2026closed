@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Explicit constants for the RH form of the prime digit law (Theorem 3.1 [thm:rh], part (ii)) and
-the effective bound max_d |Delta_d(10^K)| < 0.06/K (Corollary 3.2 [cor:effective]).
+the effective bound max_d |Delta_d(10^K)| < 0.06/K (Corollary 3.3 [cor:effective]).
 
 Notation (guide v1.4.1). Delta(x) = pi(x) - li(x), li the principal-value logarithmic integral.
 The JSON key E_negative_on_primes_below_2657 predates the rename and means Delta < 0
@@ -126,7 +126,7 @@ def main() -> int:
         K += 1
     out["endpoint_gap_vs_bound"] = rows
 
-    # Corollary 3.2 [cor:effective]: K * max_d |Delta_d| < 0.06 for K >= 15 under RH.
+    # Corollary 3.3 [cor:effective]: K * max_d |Delta_d| < 0.06 for K >= 15 under RH.
     # Model values K * max_d |rho_d - 1/9| for K = 1..kmax, cumulative over decades.
     Id = {d: mp.mpf(0) for d in range(1, 10)}
     model = {}
