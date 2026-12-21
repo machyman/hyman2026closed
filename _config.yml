@@ -1,0 +1,66 @@
+# GitHub Pages configuration for machyman.github.io/hyman2026closed.
+# To turn the site on: Settings > Pages > Source: "Deploy from a branch" > Branch: main > Folder: / (root). Save.
+# The site builds from README.md (home) and the top-level pages listed under defaults below.
+#
+# Theme: Just the Docs, pinned to the release the Learning with AI site uses, for a sidebar and site search.
+# Typeset mathematics: MathJax, loaded by _includes/head_custom.html.
+#
+# Only the top-level pages are built. Every other folder is excluded, so Jekyll never processes the deposited
+# code, data and verbatim records (one proof report contains "{{", which Liquid would delete). The site links to
+# those files on github.com, where they appear exactly as deposited.
+title: "Leading Digits of Primes: code and data"
+description: Code, data and verification records for the paper by James M. Hyman (arXiv:2612.00674)
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-seo-tag
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Back to top"
+aux_links:
+  "Repository on GitHub":
+    - "https://github.com/machyman/hyman2026closed"
+  "Paper on arXiv":
+    - "https://arxiv.org/abs/2612.00674"
+footer_content: >-
+  Code and data for <em>Leading Digits of Primes: Closed Forms to All Orders, Divergence and the Riemann
+  Hypothesis</em> by James M. Hyman. Code under the MIT licence; data and records under CC BY 4.0.
+
+exclude:
+  - data
+  - legacy
+  - records
+  - scripts
+  - tools
+  - LICENSE
+  - LICENSE-DATA
+  - CITATION.cff
+  - NUMBER_LEDGER.csv
+  - NUMBER_LEDGER_SI.csv
+  - requirements.txt
+  - regen_all.sh
+  - compare_outputs.py
+  - test_compare_outputs.py
+
+# Sidebar. Only the pages below appear, in this order. The structure lives here, not in the pages, so no page
+# carries front matter and github.com shows them unchanged.
+defaults:
+  - scope: {path: "", type: pages}
+    values: {nav_exclude: true}
+  - scope: {path: "README.md", type: pages}
+    values: {title: "Home", nav_exclude: false, nav_order: 1}
+  - scope: {path: "CHECKS.md", type: pages}
+    values: {title: "Certificates and checks", nav_exclude: false, nav_order: 2}
+  - scope: {path: "NUMBERS.md", type: pages}
+    values: {title: "Printed numbers", nav_exclude: false, nav_order: 3}
+  - scope: {path: "AI_DOCUMENTATION.md", type: pages}
+    values: {title: "Use of AI", nav_exclude: false, nav_order: 4}
+  - scope: {path: "CHANGELOG.md", type: pages}
+    values: {title: "Changelog", nav_exclude: false, nav_order: 5}

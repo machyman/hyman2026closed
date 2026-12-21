@@ -8,6 +8,8 @@ Every computed number in the paper and its electronic supplementary material (ES
 
 This release reproduces manuscript **v1_44_2** (December 2026). Table, figure and result numbers below refer to that version.
 
+**Start here:** the [paper](paper/hyman2026closed_v1_44_2.pdf) and its [supplement](paper/hyman2026closed_SI_v1_44_2.pdf); [certificates and checks](CHECKS.md); [where each printed number comes from](NUMBERS.md); [use of AI](AI_DOCUMENTATION.md); [changelog](CHANGELOG.md). The same pages, with a sidebar and search, are at https://machyman.github.io/hyman2026closed/.
+
 ## Quick start
 
 Python 3.12 or later (the pinned numpy needs 3.12).
@@ -15,7 +17,7 @@ Python 3.12 or later (the pinned numpy needs 3.12).
 ```
 python3 -m pip install -r requirements.txt
 sh regen_all.sh regen_out                 # about 15 minutes on two cores
-python3 compare_outputs.py data regen_out # 38 JSON outputs and 7 figures; 0 failures expected
+python3 compare_outputs.py data regen_out # 42 JSON outputs and 7 figures; 0 failures expected
 ```
 
 `primecountpy` is required even in the default run: `two_scale_check.py` calls it for the counts between decade cutoffs. `FULL=1 sh regen_all.sh` also recomputes the exact prime counts to $9\cdot10^{18}$ with `primecount` and repeats the independent `sympy` count to $10^{12}$. Both take hours. The half-integer counts of Figure 1 [fig:hero], panel (b) (`data/offgrid_counts.json`) are read as deposited data; `scripts/offgrid_counts.py` recomputes them in about 20 minutes.
@@ -61,7 +63,7 @@ One row per step of `regen_all.sh`, in the order it runs them. Inputs are in `da
 | `sharp_c2` | `scripts/sharp_c2_certificate.py` | `scripts/band_model_certificate.py` | `sharp_c2_cert.json` | Corollary 3.4 [cor:band]: the sharp constant $c_1^{(2)}$ (ball and Taylor arithmetic; planted fault in `records/negative_controls/sharp_c2_cert_planted.json`) |
 | `band_arith` | `scripts/band_arith_certificate.py` | `data/exact_counts.json` | `band_arith_cert.json` | Corollary 3.4 [cor:band], arithmetic part (Theorem 3.1(ii); Johnston; Dusart Theorem 5.1 and (5.4)) |
 | `band_check` | `scripts/band_check.py` | the two band outputs | `band_check.json` | Corollary 3.4 [cor:band]: independent quadrature, the Dusart bound, the constants; planted faults in `records/negative_controls/band_*` (`scripts/build_band.sh` runs all six) |
-| `n3_buthe` | `scripts/n3_buthe_certificate.py` | `data/exact_counts.json` | `n3_buthe_cert.json` | SI Step 4 of the band proof: $\sqrt{N}\max_d|G_d(N)| \le 1.84$ on $[10^4, 10^{19}]$ from Büthe's bound (ball arithmetic; not run by `regen_all.sh`; attack and sieve in `records/n3_arith_bound/`) |
+| `n3_buthe` | `scripts/n3_buthe_certificate.py` | `data/exact_counts.json` | `n3_buthe_cert.json` | SI Step 4 of the band proof: $\sqrt{N}\max_d \lvert G_d(N)\rvert \le 1.84$ on $[10^4, 10^{19}]$ from Büthe's bound (ball arithmetic; not run by `regen_all.sh`; attack and sieve in `records/n3_arith_bound/`) |
 | `scan_G` | `scripts/scan_G.c` | — | `scanG_1e10.json` (via `tools/summarize_external.py`) | §5.1 [sec:open_problems]: exact scan of $G_d$ to $10^{10}$ (C; not run by `regen_all.sh`) |
 | `n1_band_onset` | `records/n1_band_onset/run.sh` | `data/exact_counts.json`, `data/offgrid_counts.json` | `n1_band_onset.json`, `recount_1e14.json` (via `tools/summarize_external.py`, `tools/check_recount.py`) | Remark 3.5 [rem:band_onset] and the recount in Data Accessibility (interval arithmetic and C++; not run by `regen_all.sh`) |
 | `models_gap` | `scripts/models_gap.py` | `data/exact_counts.json` | `models_gap.json` | §3 [sec:rh], gap ranges; SI Figure 1 [SI:fig:esm_rh_gap], $R(x)$-model comparison |
@@ -112,10 +114,12 @@ One row per step of `regen_all.sh`, in the order it runs them. Inputs are in `da
 | `data/` | Inputs and the deposited outputs of the scripts, as JSON |
 | `records/` | Verification records: the claim map, the planted-error runs of the checkers, logs of earlier runs, the band-onset programs (`records/n1_band_onset/`), the checks of the arithmetic bound (`records/n3_arith_bound/`), and in `records/verification/` the packets and verbatim reports of the separate proofs of ESM Propositions A.23–A.27 and A.30, of main Theorem 2.5 [thm:divergence], part (v), and of the partial endpoint converse (SI Section A11 [SI:sec:esm_endpoint]) |
 | `legacy/` | Earlier scripts kept as a record; not needed for any number or figure |
-| `tools/` | `check_ledger.py` (printed numbers against outputs; `NUMBER_LEDGER.csv`), `summarize_external.py` and `check_recount.py` (the external logs as JSON), `check_esm_refs.py` (cross-document numbers, run on the arXiv source) and `check_compare_pi.py` |
+| `tools/` | `check_ledger.py` (printed numbers against outputs; `NUMBER_LEDGER.csv`), `summarize_external.py` and `check_recount.py` (the external logs as JSON), `ledger_page.py` (writes `NUMBERS.md` from the ledger), `check_esm_refs.py` (cross-document numbers, run on the arXiv source) and `check_compare_pi.py` |
 | `regen_all.sh`, `compare_outputs.py` | The driver and the comparator |
 | `requirements.txt` | Pinned package versions |
 | `AI_DOCUMENTATION.md` | How AI tools were used and where the records are |
+| `CHECKS.md`, `NUMBERS.md` | Where each certificate and check is; every printed number with its producer |
+| `_config.yml`, `_includes/` | The GitHub Pages site (Just the Docs theme; MathJax) |
 | `CITATION.cff`, `CHANGELOG.md` | How to cite; changes between releases |
 | `LICENSE`, `LICENSE-DATA` | MIT licence for the code; CC BY 4.0 for the data and records |
 

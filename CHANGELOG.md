@@ -1,5 +1,10 @@
 # Changelog
 
+## v1_44_2 site (prepared 2026-12-20; not yet pushed)
+
+- GitHub Pages site at https://machyman.github.io/hyman2026closed/ (Just the Docs, with MathJax): Home (this README), Certificates and checks (`CHECKS.md`), Printed numbers (`NUMBERS.md`, written by the new `tools/ledger_page.py` from `NUMBER_LEDGER.csv`), Use of AI, Changelog. Only these top-level pages are built; they link to the code, data and records on github.com.
+- README: links to the pages and the PDFs; one table formula rewritten with `\lvert`, `\rvert`, since its bare pipes split the row; the comparator count corrected to 42 JSON outputs.
+
 ## v1_44_2 (prepared 2026-12-20; not yet pushed)
 
 - `paper/`: v1_44_2 replaces v1_42_0 (PDFs only). Corollary 3.4 [cor:band] now has C = 0.0525 for 10^14 <= N < 10^26 with no hypothesis (Büthe's bound below 10^19); new Remark 3.5 [rem:band_onset]: with no hypothesis for N < 1.101 x 10^26, the band with C = 0.06 holds from N = 10 152 722.03. Table 4 gains eta = 9.5; Rubinstein-Sarnak cited; the provenance of the counts above 10^14 stated; SI Steps 3-5 corrected (0.05244 for 14 <= K <= 18; 0.0016 at K = 1000). Use of AI statement revised (quoted in `AI_DOCUMENTATION.md`). Claim map v1_44_2.
